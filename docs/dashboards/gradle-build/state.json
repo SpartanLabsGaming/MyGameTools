@@ -1,0 +1,8 @@
+{
+  "slug": "gradle-build",
+  "version": null,
+  "asIs": {"ref": "master", "sha": "25959c5", "date": "2026-11-23T00:45:23Z"},
+  "lastAmended": {"issue": 40, "title": "5.0.0 umbrella `gametools` publishes an empty -sources.jar", "sha": "20c3406"},
+  "written": {"sha": "25959c5"},
+  "consumers": {"computed": {"sha": "25959c5", "from": "git and the sibling checkouts"}, "checkedAt": "2026-11-30T03:06:56Z", "inside": [], "artifact": null, "org": [{"repo": "WebTools", "sha": "98b7749", "found": []}, {"repo": "KotlinBottools", "sha": "f7d4309", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "OrganizationPage", "sha": "c0da165", "found": []}, {"repo": "MyGameServer", "sha": "cb146a8", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Runs ./gradlew build, a set task, dokkaGeneratePublicationHtml and, by hand, publishAndReleaseToMavenCentral"}, {"kind": "person", "name": "Maintainer", "rel": "Runs ./gradlew :build-logic:integrationTest"}, {"kind": "softwareSystem", "name": "GitHub Actions", "rel": "ci.yml's five jobs, release.yml's verify job and pages.yml run ./gradlew on JDK 23"}, {"kind": "softwareSystem", "name": "GitHub Actions", "rel": "pages.yml deploys the aggregated reference at /api/ of the project site"}], "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}}
+}

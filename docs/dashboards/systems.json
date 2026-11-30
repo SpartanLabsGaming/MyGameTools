@@ -1,0 +1,44 @@
+{
+  "repo": "SpartanLabsGaming/MyGameTools",
+  "updated": "2026-11-23",
+  "systems": [
+    {"slug": "mygametools", "name": "MyGameTools", "kind": "repo", "parent": null, "status": "built",
+     "function": "GameTools, a Kotlin/JVM engine layer for 2D multiplayer games: game objects, stats, spatial indexing, a map and zones, and UDP networking, published to Maven Central as the gametools umbrella, gametools-core and gametools-net (gametools-world new and unreleased) and built by one Gradle build.",
+     "paths": ["."], "version": null,
+     "referenceSite": "https://spartanlabsgaming.github.io/MyGameTools/api/",
+     "asIs": {"ref": "master", "sha": "25959c5", "date": "2026-11-23T00:45:23Z"}, "lastAmended": {"issue": 77, "sha": "0b99f9e"},
+     "board": "index.html", "dsl": "workspace.dsl"},
+
+    {"slug": "gametools-core", "name": "gametools-core", "kind": "system", "parent": "mygametools", "status": "built", "visibility": "internal-org",
+     "function": "The engine's object model and simulation: the GameObject, VisibleObject, Actor and Alive hierarchy with projectiles, players, movement strategies and standing orders, the stat and buff system, World with its entity ids, its optional Space and its opt-in WorldSystem registry, the typed event bus, the seeded deterministic tick and the opt-in fixed-timestep loop, the spatial indexes, the API-stability markers and the serializable geometry snapshots.",
+     "paths": ["gametools-core/"], "version": "5.1.0", "published": "5.1.0",
+     "asIs": {"ref": "master", "sha": "25959c5", "date": "2026-11-23T00:45:23Z"}, "lastAmended": {"issue": 77, "sha": "0b99f9e"},
+     "board": "gametools-core/index.html", "dsl": "gametools-core/workspace.dsl"},
+
+    {"slug": "gametools-net", "name": "gametools-net", "kind": "system", "parent": "mygametools", "status": "built", "visibility": "internal-org",
+     "function": "The UDP GameServer on WebTools' MultiConnectionUDPServer: the name handshake onto one shared socket, a cap on connected players, INPUT datagrams decoded to MouseAction, and COMMAND datagrams decoded to typed ClientCommands that a caller applies to a World.",
+     "paths": ["gametools-net/"], "version": "5.1.0", "published": "5.1.0",
+     "asIs": {"ref": "master", "sha": "25959c5", "date": "2026-11-23T00:45:23Z"}, "lastAmended": {"issue": 42, "sha": "027f847"},
+     "board": "gametools-net/index.html", "dsl": "gametools-net/workspace.dsl"},
+
+    {"slug": "gametools-world", "name": "gametools-world", "kind": "system", "parent": "mygametools", "status": "built", "visibility": "internal-org",
+     "function": "The bounded map and its zones on gametools-core's World: TiledMap, the Space over a terrain grid, static geometry and named spawn points, built from the MapDefinition JSON format by MapLoader; ZoneGrid's uniform grid of named zones over any Space; and ZoneIndex, the zone WorldSystem that publishes EntityChangedZone.",
+     "paths": ["gametools-world/"], "version": "5.1.0", "published": null, "unreleased": true,
+     "partPaths": {"gametools.world.physics": ["gametools-world/src/main/kotlin/com/spartanlabs/gaming/world/physics/"]},
+     "asIs": {"ref": "master", "sha": "25959c5", "date": "2026-11-23T00:45:23Z"}, "lastAmended": {"issue": 77, "sha": "0b99f9e"},
+     "board": "gametools-world/index.html", "dsl": "gametools-world/workspace.dsl"},
+
+    {"slug": "gametools", "name": "gametools", "kind": "system", "parent": "mygametools", "status": "built", "visibility": "internal-org",
+     "function": "The umbrella artifact: no source of its own; it re-exports gametools-core, gametools-net and gametools-world through api, folds their sources and their Dokka HTML into its own -sources.jar and -javadoc.jar, and fails its check when either has regressed.",
+     "paths": ["gametools/"], "version": "5.1.0", "published": "5.1.0",
+     "asIs": {"ref": "master", "sha": "25959c5", "date": "2026-11-23T00:45:23Z"}, "lastAmended": {"issue": 40, "sha": "20c3406"},
+     "board": null, "dsl": null},
+
+    {"slug": "gradle-build", "name": "Gradle build", "kind": "system", "parent": "mygametools", "status": "built", "visibility": "internal-repo",
+     "function": "Build, test and publish every module from one place: the wrapper, the settings, the root project that aggregates the modules' Dokka API reference into one publication, and the included build-logic build whose two convention plugins give each module its Kotlin setup on the Java 23 toolchain, its five set-selected test tasks with one shared lock on the game server's ports, and Maven Central publishing with Dokka.",
+     "paths": ["settings.gradle.kts", "build.gradle.kts", "gradle.properties", "gradle/", "gradlew", "gradlew.bat", "build-logic/"], "version": null,
+     "toolchain": "Gradle 9.7.1 · Kotlin 2.2.0 · Dokka 2.2.0 · Java toolchain 23 · vanniktech maven-publish 0.36.0 · foojay 1.0.0",
+     "asIs": {"ref": "master", "sha": "25959c5", "date": "2026-11-23T00:45:23Z"}, "lastAmended": {"issue": 40, "sha": "20c3406"},
+     "board": "gradle-build/index.html", "dsl": "gradle-build/workspace.dsl"}
+  ]
+}
