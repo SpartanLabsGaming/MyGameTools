@@ -359,6 +359,9 @@ the real Gradle build through Gradle TestKit, verifying the `gametools` umbrella
 
 API documentation is generated with [Dokka](https://kotlinlang.org/docs/dokka-introduction.html) and published as the Javadoc artifact alongside each Maven Central release.
 
+- **State boards:** [`docs/dashboards/`](docs/dashboards/) — what each system is and does, as built; start at the [repository state board](docs/dashboards/index.html).
+- **Plans:** [`docs/plans/`](docs/plans/) — the planning documents of each issue, one folder per issue.
+
 ### Project website
 
 The landing page and the browsable API reference live at
