@@ -100,7 +100,7 @@ Requires JDK 23. The Gradle wrapper pins Gradle 9.7.1.
 ## Versioning
 <!-- {"name":"Versioning","code":"P-O-SLG-MGT-VE","id":1310} -->
 
-The scheme and bump table are on the organization's [R-25 (Versioning)](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md "25-T7") page. In GameTools the
+The scheme and bump table are on the organization's [R-150 (Versioning)](https://github.com/SpartanLaboratories/.github/blob/main/policy/public-surface/versioning.md "150-T4") page. In GameTools the
 version lives only in the `coordinates(...)` call in each published module's
 `build.gradle.kts` (`gametools-core`, `gametools-net`, `gametools-world`, `gametools`) — every
 module releases together on one version, so the release branch bumps them all.
