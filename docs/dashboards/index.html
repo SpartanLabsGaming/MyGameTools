@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);p
 .page{max-width:1280px;margin:0 auto}
 a{color:inherit}
 code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:var(--surface-2);border:1px solid var(--hair);padding:1px 4px;border-radius:3px}
-/* the code label (GUIDANCE.md §12, "Code"; dashboards-skill/42): every inline code drawn as a label of its own,
+/* the code label (GUIDANCE.md §12, "Code"): every inline code drawn as a label of its own,
    in both themes, at normal weight inside bold text; inside a chip, a pill, a tile, a badge or a tag (a label or a figure already: each
    class carries its type word, a tag's a whole part of the class, so .stage, .outage and .tags are not taken) it stays plain mono text */
 :is(b,strong,.name,.nm,dt,th) code{font-weight:400}
@@ -44,7 +44,7 @@ h1,h2,h3{text-wrap:balance}
 .crumbs a{text-decoration:none}
 /* The header's tools right of the breadcrumb: the inspector switch and the theme switch (GUIDANCE.md §6, §12), which the renderer adds to the header. */
 .systools{float:right;display:flex;gap:6px;align-items:center;margin:14px 0 4px 12px}
-/* The header's switches (GUIDANCE.md §12, "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
+/* The header's switches (R-10040 (Subtyped), "Switch"; R-1116 (2. Specific elements), "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
    (role="switch", aria-checked) in the boards' neutrals, never the accent or a status colour. The theme switch's ends are ☀ light and
    ☾ night, its knob at the palette shown; the inspector switch's knob stands right, its track filled, while the inspector is shown. The
    knob slides in a short transition, and jumps under reduced motion. */
@@ -136,11 +136,13 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .linkbtn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:12px var(--mono);padding:5px 8px;border-radius:4px;cursor:pointer;text-align:left}
 .linkbtn:hover{border-color:var(--ink)}
 .tchip{display:inline-block;font:11px var(--mono);padding:3px 6px;border:1px solid var(--line);border-radius:3px;margin:2px 4px 0 0;color:var(--ink-2)}
-.tchip.server{border-left:3px solid var(--server)}.tchip.client{border-left:3px solid var(--client)}
+.tchip.server{border-left:3px solid var(--server)}.tchip.client{border-left:3px solid var(--client)}.tchip.wire{border-left:3px solid var(--wire)}
 /* Legends. Every tab carries one .legend (the C4 tab's is .c4-legend): its colour grouping, then its line and shape encodings,
    ending with planned. check-board.js fails a tab without a visible one. */
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;font-size:12px;color:var(--ink-2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
+/* a Legend entry's text that holds an element of its own (a scan's time): one run of text, not a column per element */
+.legend span.lt{display:inline}
 .legend i{display:inline-block;width:16px;height:11px;border-radius:3px;border:1.5px solid var(--ink-2);background:var(--surface);flex:none}
 .legend i.pub{background:var(--surface-2)}.legend i.std{border-style:dotted}.legend i.pln{border-style:dashed;background:none;opacity:.6}
 .legend i.srv{border-color:var(--server)}.legend i.cli{border-color:var(--client)}.legend i.wir{border-color:var(--wire)}
@@ -176,7 +178,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .node.chip .s{font-family:var(--mono);font-size:8.5px}
 .node.sel rect{stroke:var(--on);stroke-width:3}
 
-/* datagram flow svg */
+/* decision path svg */
 .fnode{cursor:default}
 .fnode rect,.fnode polygon{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
 .fnode.t rect{fill:var(--surface-2)}
@@ -344,6 +346,53 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .states rect.planned{stroke-dasharray:6 4;opacity:.6}
 .states line,.states path{stroke:var(--ink-2);stroke-width:1.5;fill:none}
 
+/* system types and adoption states (system/RULES.md §7): a state's glyph and word in the neutral ramp; delinquent alone marked in the warning
+   colour, under its word and behind its glyph, the text kept in the ink */
+.st-state{display:inline-flex;gap:4px;align-items:baseline;font:600 11.5px/1.3 var(--mono);color:var(--ink);white-space:nowrap}
+.st-state i{font-style:normal;color:var(--ink-2)}
+.st-state.warn{border-bottom:2px solid var(--warning)}
+.st-state.warn i{background:color-mix(in srgb,var(--warning) 35%,transparent);border-radius:3px;padding:0 2px;color:var(--ink)}
+/* in a Legend, the state keeps its own look: its glyph is text, not one of the Legend's swatches (.legend i) */
+.legend .st-state{gap:4px;align-items:baseline}
+.legend .st-state i{display:inline;width:auto;height:auto;border:0}
+.legend .st-state:not(.warn) i{background:none;border-radius:0}
+.st-facts{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.st-facts dt{font:11px/1.5 var(--mono);color:var(--muted)}
+.st-facts dd{margin:0;color:var(--ink)}
+.st-rows{width:100%;border-collapse:collapse;font-size:12px}
+.st-rows th,.st-rows td{text-align:left;font-weight:400;padding:3px 8px 3px 0;border-top:1px solid var(--line);vertical-align:top}
+.st-rows thead th{font:11px/1.4 var(--mono);color:var(--muted);border-top:0}
+.st-typechip{font:600 11px/1 var(--mono);color:var(--ink-2)}
+
+/* A Tab of the board's own (content.json, a Tab with a body): a map's boxes in their system's colour, what is outside the repository
+   neutral, a line's weight its scope; a table row about a system ruled in its colour; how far an input is checked, a status glyph before its word */
+.body-map{min-width:640px}
+.body-map .note{font-size:10.5px;fill:var(--ink-2)}
+.dnode{cursor:pointer}
+.dnode rect{fill:color-mix(in srgb,var(--c,var(--ink-2)) 12%,var(--surface));stroke:var(--c,var(--ink-2));stroke-width:1.5}
+.dnode.lib rect{fill:var(--surface-2);stroke:var(--muted)}
+.dnode.sel rect,.dnode:focus-visible rect{stroke-width:3}
+.dnode.planned{opacity:.6}.dnode.planned rect{stroke-dasharray:6 4}
+.dnode text{fill:var(--ink);font-family:var(--sans)}
+.dnode .t{font:700 11px var(--mono)}
+.dnode .s{font-size:9.5px;fill:var(--ink-2)}
+.ddep path{stroke:var(--ink-2);stroke-width:1.8;fill:none}
+.ddep.api path{stroke-width:2.6}.ddep.impl path{stroke-width:1.2}
+.ddep.planned{opacity:.6}.ddep.planned path{stroke-dasharray:6 4}
+.ddep text{font-size:9px;fill:var(--ink-2);font-family:var(--mono)}
+.ddep .lbg{fill:var(--surface);stroke:none}
+.legend i.lnapi,.legend i.lnimpl{width:18px;height:0;border:0;border-top:2.6px solid var(--ink-2);border-radius:0;background:none}
+.legend i.lnimpl{border-top-width:1.2px}
+.view[data-body] .tbl tr[data-sys]>:first-child{border-left:4px solid var(--c)}
+.view[data-body] .tbl tr.planned{opacity:.6}.view[data-body] .tbl tr.planned>*{border-top-style:dashed}
+.chk{font:10px/1 var(--mono);padding:3px 6px;border-radius:3px;border:1px solid var(--line);white-space:nowrap;display:inline-block;margin:1px 0}
+.chk.ok{border-left:3px solid var(--good)}.chk.gapc{border-left:3px solid var(--serious)}.chk.none{border-left:3px solid var(--critical)}
+.chk.ok::before{content:"✓"}.chk.gapc::before{content:"!!"}.chk.none::before{content:"✕"}
+.chk:not(:empty)::before{margin-right:4px}
+/* a type's group inside its supertype's, when the Systems tab is grouped by system type: indented and ruled at the left, kept narrow for a phone */
+#syscards .sysnest{margin-left:6px;padding-left:10px;border-left:2px solid var(--line)}
+/* the Systems tab's group by switch: in the topbar's Switch look, right of the tab's heading */
+#p-systems>h2 .switch{margin-left:10px;vertical-align:middle;font-weight:600;text-transform:none;letter-spacing:0}
 /* guarantees — always visible under the tab stage, whatever tab is open; one compact titled guarantee card per guarantee */
 .guarantees{margin-top:20px}
 .guarantees>h2{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 10px}
@@ -357,6 +406,12 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .guarantee-card code{color:var(--ink)}
 .guarantee-card .gap{color:var(--muted);font-style:italic}
 .guarantee-card .badge{margin-left:2px}
+/* a planned element in a guarantee card (a card, a row, an item, a badge) is drawn as the Guarantees' legend says, dashed and faded
+   (GUIDANCE.md §1, "Line and fill encodings"; system/RULES.md §5), its dash in --muted, which shows in either theme where the hairline does not */
+.guarantee-card.planned{border-style:dashed;border-color:var(--muted);opacity:.6}
+.guarantee-card tr.planned{opacity:.6}.guarantee-card tr.planned>*{border-top:1px dashed var(--muted)}
+.guarantee-card :is(li,p,span).planned:not(.badge){opacity:.6;outline:1px dashed var(--muted);outline-offset:2px}
+.guarantees .badge.planned{border-style:dashed;border-color:var(--muted);opacity:.6}
 
 /* Wide desktop (16:9 screens, GUIDANCE.md §6): the board uses most of the window, so the C4 canvas, the thread columns, the
    lifecycle cards, the Guarantees and the Context get room; a diagram drawn to a fixed aspect grows to at most 1280 px wide, so it
@@ -381,9 +436,9 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 /* a bug is a label, not an outcome: neutral, told by its ▲ and its word (no status colour, GUIDANCE.md §1) */
 .badge.bug::before{content:"▲ ";color:var(--ink-2)}
 /* a tracking issue's chain on the roadmap (GUIDANCE.md §5): units landed of all units, and its units as a StepBar on a line of its own under
-   the roadmap item (dashboards-skill/54) */
+   the roadmap item */
 .chainprog{display:inline-flex;align-items:center;gap:6px;font:11px var(--mono);color:var(--ink-2);white-space:nowrap}
-/* The StepBar (nomenclature/ui.md, StepBar; dashboards-skill/54): the steps of a sequence in order, each a chevron with its name inside,
+/* The StepBar (docs/nomenclature/ui.md in SpartanUI, StepBar): the steps of a sequence in order, each a chevron with its name inside,
    done, current or to come. An ordered list, the current step aria-current="step", each step's state said in words to a screen reader
    (.sb-st). It stands on a line of its own and wraps inside itself at phone width, never widening the board; a long name wraps inside its
    chevron. Done: solid, the strong neutral with a faint wash; current: solid, in ink and bold; to come: dashed and muted. Each chevron is
@@ -567,7 +622,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 #slot-s65 .part-row.sel>td,#slot-s65 .module-row.sel>td{background:var(--surface-2)}
 #slot-s65 .part-row.sel>td:first-child,#slot-s65 .module-row.sel>td:first-child{box-shadow:inset 3px 0 0 var(--on)}
 #slot-s65 .part-row:focus-visible,#slot-s65 .module-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-#slot-s65 .part-row.planned>td,#slot-s65 .module-row.planned>td{border-top-style:dashed;opacity:.6}
+/* a planned Row is dashed and faded (GUIDANCE.md §1, "Line and fill encodings"), its cells' top dash in --muted, which shows in either theme where
+   the hairline does not; the width stays the cell's own, so the narrow layout's borderless cells draw none */
+#slot-s65 .part-row.planned>td,#slot-s65 .module-row.planned>td{border-top-style:dashed;border-top-color:var(--muted);opacity:.6}
 #slot-s65 .part-row.planned>td:first-child,#slot-s65 .module-row.planned>td:first-child{border-left-style:dashed}
 #slot-s65 .part-row.archived>td,#slot-s65 .module-row.archived>td{opacity:.6}
 #slot-s65 .none-cell{font-style:italic;color:var(--muted)}
@@ -726,7 +783,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 .syscard .meta span{font:11px var(--mono);padding:3px 6px;border:1px solid var(--line);border-radius:3px;color:var(--ink-2)}
 .syscard .meta .role,.legend .role{font:700 10px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink);padding:2px 5px;border:1px solid var(--ink-2);border-radius:3px}
 .syscard .st{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-/* the Systems tab's visibility groups and its panels (dashboards-skill/35): a group heading named by its visibility chip, a neutral ramp from
+/* the Systems tab's visibility groups and its panels (GUIDANCE.md §1, "Visibility"; system/RULES.md §3): a group heading named by its visibility chip, a neutral ramp from
    near (internal · repo, faint) to far (public, full ink), as a dependency's locality; a system with parts is a panel, its parts inside it */
 .sysgroup{margin:14px 0 6px;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #syscards>.sysgroup:first-child{margin-top:0}
@@ -767,7 +824,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 .gtbl tbody th{font:600 11.5px var(--mono);color:var(--ink);white-space:nowrap}
 .gtbl thead th{font:600 10px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:0}
 .gtbl td.n,.gtbl thead th.n{text-align:right;font-variant-numeric:tabular-nums}
-.gtbl tr.planned{opacity:.6}.gtbl tr.planned>*{border-top-style:dashed}
 .tbl td:first-child{white-space:nowrap}
 </style>
 </head>
@@ -1259,6 +1315,200 @@ const utcIso=s=>{ const d=new Date(String(s).replace(" ","T")); return isNaN(d)?
 const LOCAL_FMT={day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"};
 const when=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleString(undefined,LOCAL_FMT))}</time>`:esc(s); };
 const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))}</time>`:esc(s); };
+/* ---------- The content of the board, as data (system/RULES.md §2, "The content of a board, as data") ----------
+   What draws a board from its content block, a verbatim copy of content.json: parts() gives the HTML of each place the template marks
+   <template data-content="…"></template>, the MODEL the renderers below read, and the board's links. It touches no document, so
+   system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
+   here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
+const boardContent=(()=>{
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
+/* ----- A marked text ----- */
+/* the named marks, each with the element that draws it; `dot` stands alone, every other holds words */
+const MARK={gap:["span","gap"],badge:["span","badge"],tier:["span","tier-badge"],archived:["span","archtag"],small:["small",""],kind:["span","k"],plain:["span",""],swatch:["span","sw"],"check-ok":["span","chk ok"],"check-gap":["span","chk gapc"],"check-none":["span","chk none"],planned:["span","badge planned"],dot:["span","dot"]};
+const MARKS=Object.keys(MARK);
+/* where a link leads: { to: "outside" | "at" | "file" | "board" | "issue" | "work-board", target } */
+function linkTarget(t){
+  if(/^(https?:\/\/|mailto:)\S+$/.test(t)) return {to:"outside",target:t};
+  const m=/^(at|file|board|issue|work-board):(.*)$/.exec(t);
+  if(!m) throw new Error(`a link leads to ${q(t)}, which is no address outside and none of at:, file:, board:, issue:, work-board:`);
+  const [,to,target]=m;
+  if(to==="work-board"){ if(target) throw new Error(`work-board: takes nothing after it, not ${q(target)}`); }
+  else if(to==="board"||to==="issue"){ if(!/^[1-9]\d*$/.test(target)) throw new Error(`${to}: takes an issue's number, not ${q(target)}`); }
+  else {
+    const p=target.split("#")[0];
+    if(!p||p.startsWith("/")||/[\s\\]/.test(p)||p.split("/").includes("..")) throw new Error(`${to}: takes a path from the repository's root, not ${q(target)}`);
+    if(to==="at"?/\.html$|\/$/.test(p):/^docs\/(dashboards\/(.*\/)?index|plans\/(.*\/)?(index|dashboard))\.html$/.test(p)) throw new Error(`${q(t)}: a board is named by its folder, at:<folder>, never by its HTML file`);
+  }
+  return {to,target};
+}
+/* the runs of a text: { text } | { code } | { bold: runs } | { stress: runs } | { words: runs, to, target } | { mark, words?: runs, part?, system? } */
+function parseText(s){
+  let i=0;
+  const fail=m=>{ throw new Error(`${m} (character ${i+1})`); };
+  const go=end=>{
+    const out=[]; let t="";
+    const flush=()=>{ if(t) out.push({text:t}); t=""; };
+    for(;;){
+      if(i>=s.length){ if(end) fail(`a mark is not closed: ${q(end)} is missing`); flush(); return out; }
+      if(end&&s.startsWith(end,i)){ flush(); i+=end.length; return out; }
+      const c=s[i];
+      if(c==="\\"){ if(!/[\\`*{}[\]|]/.test(s[i+1]||"")) fail("a backslash stands before no mark"); t+=s[i+1]; i+=2; }
+      else if(c==="`"){ const j=s.indexOf("`",i+1); if(j<0) fail("code is not closed"); if(j===i+1) fail("code holds nothing"); flush(); out.push({code:s.slice(i+1,j)}); i=j+1; }
+      else if(c==="*"){ flush(); const m=s.startsWith("**",i)?"**":"*"; i+=m.length; const words=go(m); if(!words.length) fail("bold or stress holds nothing"); out.push(m==="**"?{bold:words}:{stress:words}); }
+      else if(c==="["){
+        flush(); i++; const words=go("]"); if(!words.length) fail("a link holds no words"); if(s[i]!=="(") fail("a link's words are not followed by its address");
+        let d=1, j=i+1; for(;j<s.length&&d;j++) d+=s[j]==="("?1:s[j]===")"?-1:0;
+        if(d) fail("a link's address is not closed");
+        let at; try{ at=linkTarget(s.slice(i+1,j-1)); }catch(e){ fail(e.message); }
+        out.push({words,...at}); i=j;
+      } else if(c==="{"){
+        flush(); const m=/^\{([a-z-]+)((?: (?:part|system)=[^\s|{}]+)*)([|}])/.exec(s.slice(i));
+        if(!m||!MARKS.includes(m[1])) fail("a brace opens no mark of the set");
+        if((m[1]==="dot")!==(m[3]==="}")) fail(m[1]==="dot"?"{dot} holds no words":`{${m[1]}|…} holds words`);
+        const r={mark:m[1]}; m[2].trim().split(" ").filter(Boolean).forEach(a=>{ const [k,v]=a.split("="); if(has(r,k)) fail(`a mark names its ${k} twice`); r[k]=v; }); i+=m[0].length;
+        if(m[3]==="|") r.words=go("}");
+        out.push(r);
+      } else if(/[\]}|]/.test(c)) fail(`${q(c)} closes nothing: write it with a backslash`);
+      else { t+=c; i++; }
+    }
+  };
+  return go(null);
+}
+const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])).join("");
+const plainText=s=>wordsOf(parseText(s));
+/* ----- A decision path ----- */
+/* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
+const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
+/* ----- Links ----- */
+/* a path from the repository's root as an address from the folder `dir` in it, and a board, named by its folder, as its page's: an issue
+   board's is dashboard.html, any other's index.html */
+function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
+const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+
+/* the parts of the board of content C, standing in the folder `dir` of its repository */
+function parts(C,dir){
+  dir=dir==null?folderOf(C):dir;
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
+  const maps={};
+  /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
+  const runs=R=>R.map(r=>{
+    if(r.text!=null) return E(r.text);
+    if(r.code!=null) return `<code>${E(r.code)}</code>`;
+    if(r.bold) return `<b>${runs(r.bold)}</b>`;
+    if(r.stress) return `<i>${runs(r.stress)}</i>`;
+    if(r.mark){ const [t,c]=MARK[r.mark]; return `<${t}${cls(c)}${tied(r)}${r.system?` data-sys="${A(r.system)}"`:""}>${runs(r.words||[])}</${t}>`; }
+    const w=runs(r.words);
+    if(r.to==="board"||r.to==="issue") return `<a data-${r.to}="${A(r.target)}">${w}</a>`;
+    if(r.to==="work-board") return `<a data-workboard>${w}</a>`;
+    if(r.to==="outside") return `<a href="${A(r.target)}"${/^https?:/.test(r.target)?' target="_blank" rel="noopener"':""}>${w}</a>`;
+    return `<a href="${A(relative(dir,r.to==="at"?boardFile(r.target):r.target))}">${w}</a>`; }).join("");
+  const rich=s=>{ let R; try{ R=parseText(s); }catch(e){ return E(s); } return runs(R); };
+  const swatch=x=>x.system?`<span class="sw" data-sys="${A(x.system)}"></span>`:"";
+  const head=(t,x)=>`<${t}>${swatch(x)}${rich(x.title)}${x.sub!=null?` <small>${rich(x.sub)}</small>`:""}</${t}>`;
+  const lede=x=>`<p class="lede">${rich(x.lede)}</p>`;
+
+  /* ----- Blocks (a Card's body, a Tab's) ----- */
+  const row=r=>`<tr${cls(PH[r.phase],r.planned&&"planned")}${tied(r)}${r.of?` data-sys="${A(r.of)}"`:""}>${r.cells.map((c,i)=>{ const x=typeof c==="string"?{text:c}:c, t=x.head?"th":"td";
+    return `<${t}${cls(x.number&&"n")}${x.span?` colspan="${x.span}"`:""}${x.rows?` rowspan="${x.rows}"`:""}${x.oneLine?' style="white-space:nowrap"':""}>${i===0?swatch(r):""}${rich(x.text)}</${t}>`; }).join("")}</tr>`;
+  const TABLE={facts:"tbl",matrix:"matrix",systems:"gtbl"};
+  const table=b=>{ const h=`<table class="${TABLE[b.use]}">${b.columns?`<thead><tr>${b.columns.map(c=>`<th${cls(c.number&&"n")}>${rich(c.text)}</th>`).join("")}</tr></thead>`:""}<tbody>${b.rows.map(row).join("")}</tbody></table>`; return b.wide?`<div class="scroll">${h}</div>`:h; };
+  const bars=b=>{ const max=Math.max(...b.rows.map(r=>r.count))||1; return `<div class="bars" role="table" aria-label="${A(b.label)}">${b.rows.map(r=>`<span class="lbl">${rich(r.name)}</span><span class="trk"><span class="fil" style="width:${Math.round(1000*r.count/max)/10}%"></span></span><span class="val">${rich(r.text)}</span>`).join("")}</div>`; };
+  const chain=c=>`<span class="chainprog" data-landed="${c.landed}" data-total="${c.total}">${c.units.map(u=>`<span data-unit="${u.state}">${E(u.name)}</span>`).join("")}</span>`;
+  const issue=r=>{
+    if(r.issue==null) return (r.lead!=null?`<small>${rich(r.lead)}</small>`:"")+`<span>${rich(r.text)}</span>`;
+    const said=[r.board?`<a data-board="${r.issue}">${rich(r.title)}</a>`:rich(r.title),r.chain?chain(r.chain):"",r.note!=null?`<small>${rich(r.note)}</small>`:""].filter(Boolean).join(" ");
+    return `<a href="https://github.com/${A(r.repo)}/issues/${r.issue}" target="_blank" rel="noopener">#${r.issue}</a><span>${said}</span>`
+      +(r.badges?`<span class="tags">${r.badges.map(b=>`<span class="badge${b.kind?" "+b.kind:""}"${b.system?` data-sys="${A(b.system)}"`:""}>${rich(b.text)}</span>`).join("")}</span>`:""); };
+  /* an arrow's head, named for the drawing that holds it: two drawings of one board never share it, since one in a hidden Tab draws nothing */
+  const arrow=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>`;
+  const label=(n,c)=>`<text${cls(c)} x="${n.at.x}" y="${n.at.y}"${n.align?` text-anchor="${n.align}"`:""}>${rich(n.text)}</text>`;
+  /* a state machine: its states, then the moves between them, then its notes */
+  const states=(b,at)=>{ const id="arrow-"+at, p=x=>x.x+","+x.y, end=`marker-end="url(#${id})"`;
+    return `<svg class="states" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.states.map(s=>`<rect class="${PH[s.phase]}" x="${s.at.x}" y="${s.at.y}" width="${s.size.width}" height="${s.size.height}" rx="5"/><text x="${s.text.x}" y="${s.text.y}" text-anchor="middle">${rich(s.name)}</text>`).join("")
+      +b.moves.map(m=>{ const P=m.points; return (m.curve?`<path d="M${p(P[0])} C${P.slice(1).map(p).join(" ")}" ${end}/>`:m.path?`<path d="M${p(P[0])} L${p(P[1])}" ${end}/>`:`<line x1="${P[0].x}" y1="${P[0].y}" x2="${P[1].x}" y2="${P[1].y}" ${end}/>`)
+        +(m.text!=null?label({text:m.text,at:m.textAt,align:m.align},"lab"):""); }).join("")
+      +list(b.notes).map(n=>label(n,"lab")).join("")+`</svg>`; };
+  /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
+     scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
+  const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+    return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
+        return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
+  const BLOCK={
+    text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
+    note:b=>`<div${cls("callout",PH[b.phase])}>${rich(b.text)}</div>`,
+    list:b=>`<ul>${b.items.map(x=>`<li${tied(x)}>${rich(x.text)}</li>`).join("")}</ul>`,
+    documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
+    steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
+    issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    table,bars,states,map};
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+
+  /* ----- Legends ----- */
+  const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
+  const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
+  /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+
+  /* ----- The Tabs ----- */
+  const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
+  const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
+  const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
+  const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
+  const slots={
+    header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
+    figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
+    "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
+    "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
+    "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+
+  /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
+  const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
+  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const model={sides:C.sides,
+    structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
+    c4:tab("c4").elements||{},threads:lines,
+    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    ...(C.words?{words:C.words}:{})};
+  const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+    links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
+}
+return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+})();
+/* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
+   its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
+const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},model:{},maps:{},hints:{},links:{repository:"",source:"",boards:{},workBoard:null}}; if(!e) return none;
+  const P=boardContent.parts(JSON.parse(e.textContent)); document.title=P.title;
+  document.querySelectorAll("template[data-content]").forEach(t=>{ t.outerHTML=P.slots[t.dataset.content]||""; });
+  document.querySelectorAll(".view[role=tabpanel]").forEach(v=>{ if(!document.getElementById(v.getAttribute("aria-labelledby"))) v.hidden=true; });
+  return P; })();
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
@@ -1275,7 +1525,7 @@ const REG=JSON.parse(document.getElementById("systems").textContent);
 const REPO="https://github.com/"+REG.repo;
 /* Links to an issue and its board (GUIDANCE.md §5; system/RULES.md §6). BOARDS maps an issue's number to its issue board, relative
    to this board, for every issue the board names whose board is in the repository; it is filled from the folders on disk
-   when the board is written, on its one line, and check-board.js fails an entry whose file is not there. Where an issue's number and
+   when the board is written (content.json, links), and check-board.js fails an entry whose file is not there. Where an issue's number and
    its title appear together they are two links: the number opens the GitHub issue (pair(), or a plain href in hand-written HTML)
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
@@ -1321,12 +1571,12 @@ const pair=(n,title)=>{ const b=boardOf(n); return `<a href="${ghIssue(n)}" targ
 function linkIssues(root){ const r=root||document;
   /* a title written <a data-board="N"> is the issue's own, quoted verbatim, and keeps its mark, data-issue-title, once resolved (a link to
      its board, or plain text while it has none): a sizing named in it is a defect in the issue, flagged by check-board.js,
-     never shown as the board's (GUIDANCE.md §5; dashboards-skill/28) */
+     never shown as the board's (GUIDANCE.md §4, "An issue's title is quoted verbatim") */
   r.querySelectorAll("a[data-board]").forEach(a=>{ const n=a.dataset.board, b=boardOf(n); if(b){ a.href=b; a.title=`#${n}: its issue board`; a.dataset.issueTitle=n; } else { const t=document.createElement("span"); t.dataset.issueTitle=n; t.append(...a.childNodes); a.replaceWith(t); } });
   r.querySelectorAll("a[data-issue]").forEach(a=>{ const n=a.dataset.issue, b=boardOf(n); a.href=b||ghIssue(n); if(b) a.title=`#${n}: its issue board`; else { a.target="_blank"; a.rel="noopener"; } }); }
 window.addEventListener("DOMContentLoaded",()=>linkIssues());
 const SYSTEMS=REG.systems.filter(s=>s.kind!=="repo");
-$("#sys-count").textContent=`${SYSTEMS.filter(s=>s.status==="built").length} built · ${SYSTEMS.filter(s=>s.status==="planned").length} planned`;
+if($("#sys-count")) $("#sys-count").textContent=`${SYSTEMS.filter(s=>s.status==="built").length} built · ${SYSTEMS.filter(s=>s.status==="planned").length} planned`;
 
 /* ---------- System colours ----------
    One categorical slot per top-level system (one whose parent is not itself on this board), by its place in registry order; a child takes its
@@ -1352,16 +1602,83 @@ const isArchivedSys=slug=>{ const s=bySlug(slug); return !!s&&s.status==="archiv
 const sysPlanned=slug=>{ const s=bySlug(slug); return !!s&&s.status==="planned"; };
 const partPlanned=ref=>typeof ref==="string"&&(ref.startsWith("sys:")?sysPlanned(ref.slice(4)):!!el(ref)&&el(ref).tags.includes("Planned"));
 const isPlanned=x=>!!x&&typeof x==="object"&&(x.planned===true||x.kind==="planned"||partPlanned(x.part)||(!!x.sys&&sysPlanned(x.sys)));
-/* an archived system's row (registry status "archived", dashboards-skill/35): solid and faded, with its ⊟ archived tag, never dashed */
+/* an archived system's row (registry status "archived"; GUIDANCE.md §1, "Archived"): solid and faded, with its ⊟ archived tag, never dashed */
 const sysArchived=ref=>typeof ref==="string"&&ref.startsWith("sys:")&&!!bySlug(ref.slice(4))&&bySlug(ref.slice(4)).status==="archived";
 function applyParts(root){ (root||document).querySelectorAll("[data-part]").forEach(e=>{ e.classList.toggle("planned",partPlanned(e.dataset.part)); e.classList.toggle("archived",sysArchived(e.dataset.part)); });
-  document.querySelectorAll(".thread[data-t]").forEach(e=>{ const t=MODEL.threads[e.dataset.t]; if(t) e.classList.toggle("planned",isPlanned(t)); }); }
+  document.querySelectorAll(".thread[data-t]").forEach(e=>{ const t=MODEL.threads[e.dataset.t]; if(t) e.classList.toggle("planned",isPlanned(t)); });
+  threadsKey(); }
 function paintSystems(root){ (root||document).querySelectorAll("[data-sys]").forEach(e=>{ e.style.setProperty("--c",sysColour(e.dataset.sys)); e.classList.toggle("archived",isArchivedSys(e.dataset.sys)); }); }
 /* Legend entries for a set of systems: one per top-level system, in slot order, then "other" when any folded. */
 function sysKey(slugs,cls){ const hs=[...new Set(slugs.map(sysTop).filter(Boolean))].filter(h=>sysSlot(h.slug)).sort((a,b)=>sysSlot(a.slug)-sysSlot(b.slug)), arch=slugs.some(isArchivedSys), more=slugs.some(s=>!sysSlot(s)&&!isArchivedSys(s)&&!sysPlain(s)), plain=[...new Set(slugs.map(sysPlainOf).filter(Boolean))];
   return hs.map(t=>`<span><i class="${cls||"sys"}" style="--c:${sysColour(t.slug)}"></i>${esc(t.name)}</span>`).join("")+plain.map(t=>`<span><i class="${cls||"sys"}" style="--c:var(--ink)"></i>${esc(t.name)}</span>`).join("")+(arch?`<span><i class="${cls||"sys"} archived" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span> neutral, no colour of its own</span>`:"")+(more?`<span><i class="${cls||"sys"}" style="--c:var(--muted)"></i>other systems</span>`:""); }
 
-/* The Systems tab (system/RULES.md §3, §7; dashboards-skill/35, promoted from the WebTools repository state board): the systems
+/* ---------- System types and adoption states (system/RULES.md §7, "System type and adoption state") ----------
+   The same block in the system and the supersystem templates, its values those of system/scripts/systemtypes.js (verify/cases-system-types.js
+   holds them equal); the terms are R-151 (Systems — the system types and the adoption state). A system's type is one node of the tree, drawn
+   as its path from the top. A system of a Traditional type has an adoption state, each drawn with its glyph in the neutral ramp, delinquent
+   alone in the warning colour. Delinquent is never recorded: the board works it out, an intended record whose standard system's latest
+   stable release (the latest GitHub release, no draft and no pre-release, whose tagged commit's build files move the record's artifact's
+   version; its tag's wording decides nothing), at the version those build files give it, as the stamp read it into state.json
+   (standardReleases), is at 1.0 or above with no pre-release suffix; with no reading or a failed one, it draws intended with a gap, never
+   delinquent; the card says when the stamp read it. A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
+   addition's augmentation class is a neutral Badge, a planned one dashed; its ref links where the standard records it. */
+const ST_TYPES=[{id:"traditional",name:"Traditional",parent:null},{id:"novel",name:"Novel",parent:null},{id:"meta",name:"Meta",parent:"traditional"},{id:"build",name:"Build",parent:"meta"},{id:"failure",name:"Failure",parent:"meta"},{id:"logging",name:"Logging",parent:"meta"},{id:"testing",name:"Testing",parent:"meta"},{id:"primitive",name:"Primitive",parent:"traditional"},{id:"common",name:"Common",parent:"traditional"},{id:"networking",name:"Networking",parent:"common"}];
+const ST_CARDS={networking:["dataFormat","apiStyle","protocol"]};
+const ST_PROPERTIES={dataFormat:"Data Format",apiStyle:"API Style",protocol:"Protocol"};
+const ST_STATES=[{k:"standard",g:"≡"},{k:"augmented",g:"≡+"},{k:"declined",g:"⊘"},{k:"unstandardized",g:"∅"},{k:"intended",g:"→≡"},{k:"delinquent",g:"≢",warn:true,derived:true}];
+const ST_AUGMENTATION_CLASSES=["unconsidered","planned","partial","excluded"];
+const stType=id=>ST_TYPES.find(t=>t.id===id)||null;
+const stPath=id=>{ const out=[]; let t=stType(id); while(t&&out.length<ST_TYPES.length){ out.unshift(t); t=stType(t.parent); } return out; };
+const stPathText=id=>stPath(id).map(t=>t.name).join(" › ");
+const stTraditional=id=>stPath(id).some(t=>t.id==="traditional");
+const stEsc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const stStable=v=>{ const m=/^(\d+)\.(\d+)(?:\.(\d+))?([a-z])?([-+].*)?$/.exec(String(v==null?"":v).trim()); return !!m&&Number(m[1])>=1&&!(m[5]&&m[5].startsWith("-")); };
+/* the standard system's latest stable release as the board's stamp read it (state.json standardReleases, by repo, then by artifact): {tag,
+   version} (the version its build files give the system), {tag:null} (none published), {error}, or null */
+const stReleaseOf=a=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, rs=B&&typeof B==="object"&&B.repos&&typeof B.repos==="object"?B.repos:null, sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null, sys=rs&&sd?rs[sd.repo]:null;
+  const r=sys&&typeof sys==="object"&&!Array.isArray(sys)&&typeof sd.artifact==="string"&&Object.prototype.hasOwnProperty.call(sys,sd.artifact)?sys[sd.artifact]:null; return r&&typeof r==="object"&&!Array.isArray(r)?r:null; };
+/* stable (at 1.0 or above), below (below 1.0, a pre-release, or none published) or unread (no reading, a failed one, no version) */
+const stStanding=r=>{ if(!r||typeof r.error==="string"||!Object.prototype.hasOwnProperty.call(r,"tag")) return "unread"; if(r.tag===null) return "below"; return typeof r.version!=="string"||!r.version.trim()?"unread":stStable(r.version)?"stable":"below"; };
+/* the state the board shows: the recorded one, but intended toward a standard system whose latest stable release is at 1.0 or above is delinquent */
+const stShown=a=>{ if(!a||typeof a!=="object"||!ST_STATES.some(S=>S.k===a.state&&!S.derived)) return null; return a.state==="intended"&&a.standard&&stStanding(stReleaseOf(a))==="stable"?"delinquent":a.state; };
+/* what an intended or delinquent record was worked out from: the standard system's latest stable release, or a gap where the stamp did not read it */
+const stReleaseNote=a=>{ const r=stReleaseOf(a), st=stStanding(r), v=r&&typeof r.version==="string"?r.version:null;
+  if(st==="stable") return ` <small>recorded intended; the standard's latest stable release, ${stEsc(v)}, is at 1.0 or above</small>`;
+  if(st==="below") return r.tag===null?` <small>the standard has published no stable release</small>`:` <small>the standard's latest stable release: ${stEsc(v)}</small>`;
+  return ` <span class="gap">the standard's latest stable release not read at the stamp</span>`; };
+/* when the stamp read the latest stable releases of the standard systems a card's intended records name (state.json standardReleases
+   checkedAt), said as the consumers reading says its own; "" where none of them was read */
+const stReleaseRead=recs=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, t=B&&typeof B==="object"&&typeof B.checkedAt==="string"&&!isNaN(Date.parse(B.checkedAt))?B.checkedAt:null; if(!t) return "";
+  const n=new Set((recs||[]).filter(a=>{ if(!a||typeof a!=="object"||a.state!=="intended"||!a.standard) return false; return stStanding(stReleaseOf(a))!=="unread"; }).map(a=>`${a.standard.repo} ${a.standard.artifact}`)).size; if(!n) return "";
+  return `<p class="st-read"><small>${n===1?"the standard's latest stable release":"the standards' latest stable releases"} read ${typeof when==="function"?when(t):stEsc(t)}</small></p>`; };
+const stStateHtml=k=>{ const S=ST_STATES.find(x=>x.k===k); return S?`<span class="st-state${S.warn?" warn":""}"><i aria-hidden="true">${S.g}</i> ${S.k}</span>`:""; };
+/* the standard system as a record names it: its artifact (the repository's name where none is recorded), then its version where one is */
+const stStandard=a=>{ const sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null; if(!sd) return "";
+  const nm=typeof sd.artifact==="string"&&sd.artifact.trim()?sd.artifact:String(sd.repo||"").split("/").pop(); return `<code>${stEsc(nm)}</code>${typeof sd.version==="string"&&sd.version.trim()?` ${stEsc(sd.version)}`:""}`; };
+/* a ref: owner/repo#n opens that issue, an https URL itself; anything else is said as written */
+const stRef=(r,words)=>{ const s=String(r==null?"":r).trim(), m=/^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(s), url=m?`https://github.com/${m[1]}/issues/${m[2]}`:/^https:\/\//.test(s)?s:null;
+  return url?`<a href="${stEsc(url)}" target="_blank" rel="noopener">${stEsc(words)}</a>`:`<code>${stEsc(s)}</code>`; };
+/* an adoption record drawn: its state and the standard system with its version, then the justification or the additions; "" when none is in its form */
+function stAdoptionHtml(a,full){ const k=stShown(a); if(!k) return "";
+  let h=`<p>${stStateHtml(k)}${a.standard?` · ${stStandard(a)}`:""}${a.state==="intended"&&a.standard?stReleaseNote(a):""}</p>`;
+  if(a.state==="declined"&&a.justification) h+=full?`<p>${stEsc(a.justification)}</p>`:"";
+  if(a.state==="augmented"&&Array.isArray(a.additions)&&a.additions.length) h+=full?`<p>additions <small>${a.additions.length}</small></p><ul>${a.additions.map(x=>{ const pl=x&&x.augmentationClass==="planned";
+    return `<li${pl?' class="planned"':""}>${stEsc(x&&x.what)} <span class="badge st-cls${pl?" planned":""}">${stEsc(x&&x.augmentationClass)}</span>${x&&x.ref?` ${stRef(x.ref,pl?"its plan":"its record")}`:""}</li>`; }).join("")}</ul>`:` <small>${a.additions.length} addition${a.additions.length===1?"":"s"}</small>`;
+  return h; }
+/* the Guarantees' Legend entries for what the block drew in the section */
+function stLegend(sec){ if(!sec) return []; const shown=[...new Set([...sec.querySelectorAll(".st-state")].map(e=>e.textContent.trim().split(/\s+/).pop()))];
+  return [shown.length?`<span>${ST_STATES.filter(S=>shown.includes(S.k)).map(S=>stStateHtml(S.k)).join(" ")} the adoption state: where the repository stands on the standard system of its type${shown.includes("delinquent")?"; delinquent, in the warning colour, is worked out by the board: an intended record whose standard system's latest stable release, read at the stamp, is at 1.0 or above":""}</span>`:"",
+    sec.querySelector(".st-cls")?`<span><span class="badge st-cls">augmentation class</span> an addition's augmentation class: where the standard system stands on it, not the repository's own code${sec.querySelector(".st-cls.planned")?"; dashed: planned":""}</span>`:""]; }
+/* ---------- System types and adoption states: end ---------- */
+/* a system's own field or its nearest parent system's (the repository's own entry gives none); whether any system records a type */
+const stOf=(s,k)=>{ let x=s, n=0; while(x&&x[k]==null&&bySlug(x.parent)&&bySlug(x.parent).kind!=="repo"&&n++<64) x=bySlug(x.parent); return x&&x.kind!=="repo"?x[k]:undefined; };
+const stAny=()=>SYSTEMS.some(s=>s.systemType!=null);
+/* what the Adoption state card draws (systemtypes.js adoptionRows(), the same rule): me, the board's supersystem, or null on the repository
+   state board; rows, the live systems under it (on the repository state board, every live one) that record an adoption state of their own */
+const stAdoptionRows=(all,state)=>{ const by=x=>all.find(s=>s.slug===x), me=state&&by(state.slug), sup=me&&me.kind!=="repo"?me:null;
+  const under=s=>{ let x=s, n=0; while(x&&x.parent&&n++<64){ if(x.parent===sup.slug) return true; x=by(x.parent); } return false; };
+  return { me:sup, rows:all.filter(s=>s&&s.kind!=="repo"&&s.status!=="archived"&&s.adoption!=null&&(!sup||under(s))) }; };
+/* The Systems tab (system/RULES.md §3, §7): the systems
    grouped by their visibility (the registry's "visibility": public, consumed by another organization; internal-org, consumed only by other
    repositories of the same GitHub organization; internal-repo, consumed only inside the repository; a system with none yet in an "unset"
    group, which check-board.js warns on), the groups in that order, far to near, each named by its visibility chip (a neutral ramp, as a
@@ -1397,11 +1714,32 @@ function sysCard(s){
 const kidsOf=s=>SYSTEMS.filter(x=>x.parent===s.slug&&x.kind!=="repo");
 function sysBlock(s){ const kids=kidsOf(s); if(!kids.length) return sysCard(s);
   return `<div class="syspanel${s.status==="planned"?" planned":""}" data-slug="${esc(s.slug)}" style="--c:${sysColour(s.slug)}">${sysCard(s)}<div class="sysparts"><div class="sysgroup">${s.kind==="supersystem"?"Its subsystems":"Its parts"} <small>${kids.length} · ${kids.filter(k=>k.status==="built").length} built</small></div><div class="syscards">${kids.map(sysBlock).join("")}</div></div></div>`; }
+/* the Systems tab's group by switch (system/RULES.md §3): off, the present grouping, by visibility; on, by system type. Shown once any system
+   records a type; the choice holds for the page only */
+let SYS_BY_TYPE=false;
+function sysGroupSwitch(){ const h=document.querySelector("#p-systems>h2"); let b=document.getElementById("sys-group");
+  if(!(typeof stAny==="function"&&stAny())){ if(b) b.remove(); SYS_BY_TYPE=false; return; }
+  if(!b&&h){ b=document.createElement("button"); b.id="sys-group"; b.className="switch"; b.type="button"; b.setAttribute("role","switch"); b.innerHTML='<span class="switch-word">group by system type</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>'; h.appendChild(b);
+    b.addEventListener("click",()=>{ SYS_BY_TYPE=!SYS_BY_TYPE; renderSystems(); paintSystems(); }); }
+  if(b) b.setAttribute("aria-checked",String(SYS_BY_TYPE)); }
 function renderSystems(){
+  if(typeof sysGroupSwitch==="function") sysGroupSwitch();
   const top=s=>s.kind!=="repo"&&!(bySlug(s.parent)&&bySlug(s.parent).kind!=="repo");
   /* an archived system leaves the visibility grouping: it sits in an Archived group of its own, last (its visibility may be unset) */
-  const groups=VISIBILITY.map(V=>[V,SYSTEMS.filter(s=>top(s)&&s.status!=="archived"&&visOf(s)===V.k)]).filter(g=>g[1].length), arch=SYSTEMS.filter(s=>top(s)&&s.status==="archived");
-  $("#syscards").outerHTML=`<div id="syscards">${groups.map(([V,list])=>`<div class="sysgroup">${visChip(V.k)} <small>${esc(V.desc)} · ${list.length} system${list.length===1?"":"s"}</small></div><div class="syscards">${list.map(sysBlock).join("")}</div>`).join("")}${arch.length?`<div class="sysgroup"><span class="archtag">⊟ archived</span> <small>no longer developed · ${arch.length} system${arch.length===1?"":"s"}</small></div><div class="syscards">${arch.map(sysBlock).join("")}</div>`:""}</div>`;
+  /* grouped by system type (the tab's group by switch, SYS_BY_TYPE), nested along the type tree (system/RULES.md §3): a system
+     sits under its own type's heading, that heading inside its direct supertype's group, and so on up to Traditional or Novel; every level
+     drawn, a type with no system under it left out; at each level the systems of that type itself first, then its subtypes in the tree's
+     order; a part with its top-level system; a system whose type is not recorded last, outside the tree; each heading the type's name and
+     path, and the systems under it, its subtypes' included */
+  const byType=SYS_BY_TYPE&&typeof ST_TYPES!=="undefined", tyOf=s=>{ let x=s, n=0; while(x&&x.systemType==null&&bySlug(x.parent)&&bySlug(x.parent).kind!=="repo"&&n++<64) x=bySlug(x.parent); return x&&stType(x.systemType)?x.systemType:"unset"; };
+  const live=SYSTEMS.filter(s=>top(s)&&s.status!=="archived"), within=(k,id)=>stPath(id).some(t=>t.id===k);
+  const tyNode=k=>{ const n=live.filter(s=>within(k,tyOf(s))).length; return n?{k,n,own:live.filter(s=>tyOf(s)===k),kids:ST_TYPES.filter(t=>t.parent===k).map(t=>tyNode(t.id)).filter(Boolean)}:null; };
+  const unsetOnes=byType?live.filter(s=>tyOf(s)==="unset"):[];
+  const tyTree=byType?[...ST_TYPES.filter(t=>t.parent==null).map(t=>tyNode(t.id)).filter(Boolean),...(unsetOnes.length?[{k:"unset",n:unsetOnes.length,own:unsetOnes,kids:[]}]:[])]:[];
+  const groups=byType?[]:VISIBILITY.map(V=>[V,live.filter(s=>visOf(s)===V.k)]).filter(g=>g[1].length), arch=SYSTEMS.filter(s=>top(s)&&s.status==="archived");
+  const count=n=>`${n} system${n===1?"":"s"}`;
+  const tyHtml=g=>`<div class="sysgroup"><span class="st-typechip">${g.k==="unset"?"system type not set":stEsc(stType(g.k).name)}</span> <small>${esc(g.k==="unset"?"no system type recorded":stPathText(g.k))} · ${count(g.n)}</small></div>${g.own.length?`<div class="syscards">${g.own.map(sysBlock).join("")}</div>`:""}${g.kids.length?`<div class="sysnest">${g.kids.map(tyHtml).join("")}</div>`:""}`;
+  $("#syscards").outerHTML=`<div id="syscards">${byType?tyTree.map(tyHtml).join(""):groups.map(([V,list])=>`<div class="sysgroup">${visChip(V.k)} <small>${esc(V.desc)} · ${count(list.length)}</small></div><div class="syscards">${list.map(sysBlock).join("")}</div>`).join("")}${arch.length?`<div class="sysgroup"><span class="archtag">⊟ archived</span> <small>no longer developed · ${arch.length} system${arch.length===1?"":"s"}</small></div><div class="syscards">${arch.map(sysBlock).join("")}</div>`:""}</div>`;
   document.querySelectorAll(".syscard").forEach(c=>{ const show=()=>{ const s=SYSTEMS.find(x=>x.slug===c.dataset.slug), pb=s.plannedBy, plan=pb&&pb.issue&&boardOf(pb.issue), role=roleOf(s);
     inspect(`<div class="kicker">${(s.kind==="supersystem"?"SUPERSYSTEM":"SYSTEM")} · ${s.status.toUpperCase()}</div><div class="name">${esc(s.name)}</div><div class="vis">${esc((s.paths||[]).join(" · ")||"no code paths yet")}</div><p>${esc(s.function||"")}</p><dl>`
       +`<dt>Visibility</dt><dd>${visChip(visOf(s))}${!s.visibility&&visOf(s)!=="unset"?" · its parent's":""}</dd>`
@@ -1414,18 +1752,16 @@ function renderSystems(){
       +(unitsOf(s).length?`<dt>Units</dt><dd>${unitsOf(s).map(unitLink).join("<br>")}</dd>`:"")
       +`</dl>`); }; c.addEventListener("mouseenter",show); c.addEventListener("focus",show); });
   const subs=SYSTEMS.filter(s=>bySlug(s.parent)&&bySlug(s.parent).kind==="supersystem"), drawn=groups.map(g=>g[0]);
-  $("#systems-key").innerHTML=drawn.map(V=>`<span>${visChip(V.k)} ${esc(V.desc)}</span>`).join("")+sysKey(SYSTEMS.map(s=>s.slug))+`<span><i></i>built: opens its board, or says no board yet</span>`+(()=>{ const pl=SYSTEMS.filter(s=>s.status==="planned"), pp=pl.filter(s=>s.kind==="supersystem"&&!!(s.board||s.page));
+  $("#systems-key").innerHTML=(byType?`<span><span class="st-typechip">system type</span> grouped by system type, as the switch above sets, each type's group inside its supertype's (indented, ruled at the left); a part sits with its system</span>`:drawn.map(V=>`<span>${visChip(V.k)} ${esc(V.desc)}</span>`).join(""))+sysKey(SYSTEMS.map(s=>s.slug))+`<span><i></i>built: opens its board, or says no board yet</span>`+(()=>{ const pl=SYSTEMS.filter(s=>s.status==="planned"), pp=pl.filter(s=>s.kind==="supersystem"&&!!(s.board||s.page));
     return (SYSTEMS.some(s=>s.status==="archived")?`<span><span class="archtag">⊟ archived</span> no longer developed: a solid, faded card in its own group</span>`:"")+(pl.length?`<span><i class="pln"></i>planned: ${pp.length?(pp.length<pl.length?"no board yet, or built in part: links its built parts' board":"built in part: links its built parts' board"):"no board yet"}</span>`:""); })()
     +(SYSTEMS.some(s=>kidsOf(s).length)?`<span><span class="k">a system's parts sit inside its panel, in its colour</span></span>`:"")+(subs.some(s=>s.core===true)?`<span><b class="role">core subsystem</b> its supersystem cannot exist without it; built once every core one is</span>`:"")+(subs.some(s=>s.core===false)?`<span><b class="role">optional subsystem</b> additive: its supersystem exists without it</span>`:"")+(subs.some(s=>s.core!==true&&s.core!==false)?`<span><b class="role">subsystem · not classified yet</b> its architecture has not been read for it</span>`:"");
 }
 renderSystems();
 paintSystems();
 
-/* =========================================================================
-   MODEL — the hand-placed cross-system views: how the systems compose, the threads and processes they start, a decision that
-   crosses them, an interaction that spans them. The registry and the DSL hold the rest; `c4` maps structure boxes to their
-   DSL elements so the Structure and C4 tabs cross-reference each other.
-   ========================================================================= */
+/* ---------- MODEL ----------
+   What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
+   words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
   // Names for lifeline owners that are not systems; a lifeline with sys:"slug" takes that system's colour instead.
   sides:{consumer:"the game's code",external:"outside the repository"},
@@ -1540,9 +1876,12 @@ function selectThread(id){
   inspect(html+"</dl>");
 }
 document.querySelectorAll(".thread").forEach(x=>{ x.addEventListener("click",()=>selectThread(x.dataset.t)); x.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); selectThread(x.dataset.t); } }); });
-/* the Threads legend: exactly the marks its threads draw (GUIDANCE.md §2) */
-{ const TH=[...document.querySelectorAll("#p-threads .thread")], has=sel=>TH.some(x=>x.querySelector(sel)), planned=TH.some(x=>x.classList.contains("planned")||!!x.querySelector(".pill.planned")||isPlanned(MODEL.threads[x.dataset.t]));
-  $("#threads-key").innerHTML=sysKey(TH.filter(x=>x.dataset.sys).map(x=>x.dataset.sys),"sbar")+(has(".pill.eager")?`<span><span class="pill eager">eager</span>started at construction</span>`:"")+(has(".pill.lazy")?`<span><span class="pill lazy">lazy</span>started on first use</span>`:"")+(has(".pill.cond")?`<span><span class="pill cond">if …</span>only under a condition</span>`:"")+(has(".k")?`<span><span class="k">process</span>a child process, not a thread</span>`:"")+(planned?`<span><span class="pill planned">planned</span>planned, not built</span>`:""); }
+/* The board's own word at a key of MODEL.words ("threads.eager" …), else the template's neutral one (system/RULES.md §2) */
+function boardWord(key,fallback){ const v=String(key).split(".").reduce((o,k)=>o&&typeof o==="object"?o[k]:undefined,MODEL.words); return typeof v==="string"&&v.trim()?v.trim():fallback; }
+/* the Threads legend: exactly the marks its threads draw (GUIDANCE.md §2), in the system board's words unless MODEL.words.threads gives the board's own.
+   Drawn by applyParts(), once the C4 model is read: a thread tied to a DSL element (part) is planned by that element's tag, which el() reads */
+function threadsKey(){ const TH=[...document.querySelectorAll("#p-threads .thread")], has=sel=>TH.some(x=>x.querySelector(sel)), planned=TH.some(x=>x.classList.contains("planned")||!!x.querySelector(".pill.planned")||isPlanned(MODEL.threads[x.dataset.t]));
+  $("#threads-key").innerHTML=sysKey(TH.filter(x=>x.dataset.sys).map(x=>x.dataset.sys),"sbar")+(has(".pill.eager")?`<span><span class="pill eager">eager</span>${esc(boardWord("threads.eager","created at start-up"))}</span>`:"")+(has(".pill.lazy")?`<span><span class="pill lazy">lazy</span>${esc(boardWord("threads.lazy","created on first use"))}</span>`:"")+(has(".pill.cond")?`<span><span class="pill cond">if …</span>${esc(boardWord("threads.cond","only under a condition"))}</span>`:"")+(has(".k")?`<span><span class="k">process</span>${esc(boardWord("threads.process","a process of its own, not a thread"))}</span>`:"")+(planned?`<span><span class="pill planned">planned</span>planned, not built</span>`:""); }
 
 /* =========================================================================
    C4 — a Structurizr DSL reader for the subset this workspace uses (hierarchical
@@ -1590,7 +1929,7 @@ function parseDsl(src){
 /* a count and its noun, "1 view", "2 views" */
 const plural=(n,one,many)=>`${n} ${Number(n)===1?one:(many||one+"s")}`;
 const C4=parseDsl(document.getElementById("dsl").textContent);
-$("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
+if($("#dsl-stats")) $("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
 
 const el=id=>C4.elements[id];
 applyParts();
@@ -1812,8 +2151,14 @@ function openC4(elementId){ show("t-c4"); const vi=["component","container"].map
    The system board's renderer, with one addition: an end with sys:"slug" is coloured and labelled by that system. */
 const CW=138,CH=70,NW=118,NH=50,X0=12,Y0=12;
 const fx=n=>X0+n.c*CW, fy=n=>Y0+n.r*CH;
-const lvlCol=l=>l==="DELIVER"?"var(--good)":l==="WARN"?"var(--serious)":"var(--muted)";
-const endCol=n=>n.sys?sysColour(n.sys):lvlCol(n.lvl), endTag=n=>n.sys?"":(n.lvl||"");
+/* An end's stripe: a system's colour first, then its status colour (system/RULES.md §2, flows; §4): its status when it is one of the five,
+   else its level's, DELIVER good, WARN serious, any other neutral; a status colour drawn with its glyph and a word beside it, the level's,
+   else the status's (GUIDANCE.md §1, "Status"), neutral with no glyph. */
+const END_STATUS={good:["var(--good)","✓"],warning:["var(--warning)","!"],serious:["var(--serious)","!!"],critical:["var(--critical)","✕"],neutral:["var(--muted)",""]};
+const endStatus=n=>Object.prototype.hasOwnProperty.call(END_STATUS,n.status)?n.status:n.lvl==="DELIVER"?"good":n.lvl==="WARN"?"serious":"neutral";
+const endCol=n=>n.sys?sysColour(n.sys):END_STATUS[endStatus(n)][0], endGlyph=n=>n.sys?"":END_STATUS[endStatus(n)][1];
+const endWord=n=>n.sys?"":n.lvl||(endStatus(n)!=="neutral"&&n.status===endStatus(n)?n.status:"");
+const endTag=n=>[endGlyph(n),endWord(n)].filter(Boolean).join(" ");
 const flowState={}; let flowVariant=MODEL.flows[0].id;
 const flowOf=()=>MODEL.flows.find(v=>v.id===flowVariant);
 function flowStateFor(v){ if(!flowState[v.id]){ flowState[v.id]={}; v.controls.forEach(c=>flowState[v.id][c.key]=c.def); } return flowState[v.id]; }
@@ -1849,11 +2194,11 @@ function renderFlow(){
   flowKey(F);
   highlightFlow();
 }
-/* The legend for the flow on screen: shapes, then each end colour with the systems or levels that use it, lit and faded, and planned
-   only where a node is (an edge is drawn planned only beside a planned node). */
+/* The legend for the flow on screen: shapes, then each end colour with the systems or words that use it (a status colour with its glyph),
+   lit and faded, and planned only where a node is (an edge is drawn planned only beside a planned node). */
 function flowKey(F){
-  const ends=new Map(); Object.values(F.nodes).filter(n=>n.k==="t").forEach(n=>{ const c=endCol(n), l=ends.get(c)||[], name=n.sys?((sysPlainOf(n.sys)||sysTop(n.sys)||{}).name||n.sys):n.lvl; if(name&&!l.includes(name)) l.push(name); ends.set(c,l); });
-  $("#flow-key").innerHTML=`<span><i class="hex"></i>decision</span><span><i></i>step</span>`+[...ends].map(([c,l])=>`<span><i class="end" style="border-left-color:${c}"></i>ends · ${esc(l.join(" · ")||"outcome")}</span>`).join("")+`<span><i class="ln on"></i>the path these inputs take</span><span><i class="ln off"></i>not taken</span>`+(Object.values(F.nodes).some(isPlanned)?`<span><i class="pln"></i>planned, not built</span>`:"");
+  const ends=new Map(); Object.values(F.nodes).filter(n=>n.k==="t").forEach(n=>{ const c=endCol(n), e=ends.get(c)||{g:endGlyph(n),l:[]}, name=n.sys?((sysPlainOf(n.sys)||sysTop(n.sys)||{}).name||n.sys):endWord(n); if(name&&!e.l.includes(name)) e.l.push(name); ends.set(c,e); });
+  $("#flow-key").innerHTML=`<span><i class="hex"></i>decision</span><span><i></i>step</span>`+[...ends].map(([c,e])=>`<span><i class="end" style="border-left-color:${c}"></i>ends · ${e.g?esc(e.g)+" ":""}${esc(e.l.join(" · ")||"outcome")}</span>`).join("")+`<span><i class="ln on"></i>the path these inputs take</span><span><i class="ln off"></i>not taken</span>`+(Object.values(F.nodes).some(isPlanned)?`<span><i class="pln"></i>planned, not built</span>`:"");
 }
 function highlightFlow(){
   const F=flowOf(), s=flowStateFor(F), res=F.rules(s), set=new Set(res.path), svg=$("#svg-flow"), irr=new Set(res.irrelevant||[]);
@@ -1921,11 +2266,32 @@ function renderState(){
 }
 renderState();
 
+
+/* the systems' types and adoption states on a supersystem or repository state board (system/RULES.md §3, §5): drawn from the embedded registry,
+   each field a part takes from its parent where it records none, once any system records a type. In the Guarantees Panel, the Adoption state card,
+   one Row per system (a system of no Traditional type says none applies); and the property sheet of each type that has one, one Row per
+   system of that type, each property headed by its name. */
+function renderTypeCards(){ const G=document.querySelector("section.guarantees .guarantee-cards"); if(!G) return;
+  G.querySelectorAll(".st-card").forEach(e=>e.remove()); if(!stAny()) return;
+  const live=SYSTEMS.filter(s=>s.status!=="archived"), nm=s=>`<span data-sys="${stEsc(s.slug)}">${stEsc(s.name||s.slug)}</span>`;
+  Object.keys(ST_CARDS).forEach(t=>{ const of=live.filter(s=>stOf(s,"systemType")===t); if(!of.length) return; const fields=ST_CARDS[t];
+    G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card"><h3>${stEsc(stType(t).name)} property sheet <small>${of.length}</small></h3><table class="st-rows"><thead><tr><th scope="col">system</th>${fields.map(k=>`<th scope="col">${stEsc(ST_PROPERTIES[k]||k)}</th>`).join("")}</tr></thead><tbody>${of.map(s=>{ const f=stOf(s,"propertySheet")||{}; return `<tr><th scope="row">${nm(s)}</th>${fields.map(k=>`<td>${typeof f[k]==="string"&&f[k].trim()?stEsc(f[k]):'<span class="gap">not recorded</span>'}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`); });
+  /* the Adoption state card (system/RULES.md §5): a system has one type and so adopts one standard. A
+     supersystem's board shows its own single state, as a system board does, where its type is Traditional, and lists only the subsystems under
+     it that record an adoption state of their own; the repository state board, which is not a system, lists the systems that record one. A
+     part that only takes its parent's state is not listed, nor a Novel system, which has none; an archived system is left out */
+  const ad=stAdoptionRows(SYSTEMS,STATE), rows=ad.rows.map(s=>`<tr><th scope="row">${nm(s)}</th><td>${stAdoptionHtml(s.adoption,false)}</td></tr>`).join("");
+  const own=ad.me&&stTraditional(stOf(ad.me,"systemType"))?(stAdoptionHtml(stOf(ad.me,"adoption"),true)||'<p><span class="gap">no adoption state recorded</span></p>'):"";
+  const none=!ad.me&&!rows&&live.some(s=>stTraditional(stOf(s,"systemType")))?'<p><span class="gap">no system records an adoption state</span></p>':"";
+  if(own||rows||none) G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-adoption-card"><h3>Adoption state${ad.me?"":` <small>${ad.rows.length}</small>`}</h3>${own}${none}${rows?`${ad.me?`<p><small>subsystems with an adoption state of their own · ${ad.rows.length}</small></p>`:""}<table class="st-rows"><tbody>${rows}</tbody></table>`:""}${stReleaseRead([own?stOf(ad.me,"adoption"):null,...ad.rows.map(s=>s.adoption)])}</div>`);
+  if(typeof paintSystems==="function") paintSystems(G); }
+renderTypeCards();
+
 /* ---------- The Guarantees' and the Context's legends (GUIDANCE.md §2) ----------
    Generated from what each section draws, so a hand-written guarantee card or card needs no legend of its own: the system swatches present, a
    planned (dashed, faded) row, a gap, the one neutral series of the test-set bars, the badges and their meaning, a tracking issue's
    chain's StepBar. A section that draws no encoding shows no legend. */
-/* A tracking issue's chain on the roadmap (dashboards-skill/54; nomenclature/ui.md, StepBar), written <span class="chainprog"
+/* A tracking issue's chain on the roadmap (docs/nomenclature/ui.md in SpartanUI, StepBar), written <span class="chainprog"
    data-landed="n" data-total="m"> holding one <span data-unit="done|current|todo">its name</span> per unit in landing order: drawn
    "chain n of m landed" in its place and, on a line of its own under the roadmap item, a StepBar, one chevron per unit with the unit's name
    inside, done (landed), current (in progress) or to come. A state board draws no work in progress, so the current unit carries no mark.
@@ -1946,7 +2312,7 @@ function sectionKeys(){
     if(!html){ if(k) k.remove(); return; } if(!k){ k=document.createElement("div"); k.className="legend"; k.id=id; sec.appendChild(k); } k.innerHTML=html; };
   const G=document.querySelector("section.guarantees"), C=document.querySelector("section.context"), has=(s,q)=>!!(s&&s.querySelector(q));
   const swatches=(s,cls)=>typeof sysKey==="function"&&s?sysKey([...new Set([...s.querySelectorAll("[data-sys]")].map(e=>e.dataset.sys))],cls):"";
-  put(G,"guarantees-key",[swatches(G,"swk"),
+  put(G,"guarantees-key",[swatches(G,"swk"),...(typeof stLegend==="function"?stLegend(G):[]),
     has(G,".bars")?`<span><i class="barsk"></i>test classes per set: one series, one neutral fill</span>`:"",
     has(G,".planned")?`<span><i class="pln"></i>dashed, faded: about a planned part, nothing built yet</span>`:"",
     has(G,".archived")?`<span><span class="archtag">⊟ archived</span> solid, faded: an archived system, no longer developed</span>`:"",
@@ -1961,6 +2327,23 @@ function sectionKeys(){
       return [st.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"",st.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress</span>`:"",st.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""]; })()]);
 }
 sectionKeys();
+/* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
+   A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
+   far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+  const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+    const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
+      inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
+    g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
+function bodyKeys(){ document.querySelectorAll(".legend[data-drawn]").forEach(k=>{ const v=k.closest(".view"), all=k.dataset.drawn==="all", has=q=>[...v.querySelectorAll(q)].some(e=>!k.contains(e)), at=(q,i,w)=>all&&has(q)?`<span>${i}${w}</span>`:"";
+  const slugs=[...new Set([...v.querySelectorAll("[data-sys]")].filter(e=>!k.contains(e)).map(e=>e.dataset.sys))];
+  k.insertAdjacentHTML("beforeend",(typeof sysKey==="function"&&slugs.length?sysKey(slugs,has("tr[data-sys]")?"sbar":"sys"):"")
+    +at(".dnode.lib",'<i class="ext"></i>',"outside the repository")+at(".ddep.api",'<i class="lnapi"></i>',"api: on the consumer's compile classpath")+at(".ddep.impl",'<i class="lnimpl"></i>',"implementation: at runtime only")
+    +at(".chk.ok",'<span class="chk ok"></span>',"checked")+at(".chk.gapc",'<span class="chk gapc"></span>',"checked, with a known gap")+at(".chk.none",'<span class="chk none"></span>',"not checked")
+    +at(".gap",'<i class="gapk">gap</i>',"italic, muted: not established, said as a gap")+(has(".planned")&&!k.querySelector(".pln")?'<span><i class="pln"></i>planned, not built</span>':""));
+  if(!k.childElementCount) k.remove(); }); }
+bodyMaps(); bodyKeys();
 
 /* labels:begin. The labels of the Tabs the displays bring (verify/slots.json "tabs"): each a decided name, or null while it is undecided (the
    Tab is then never added). In a working copy of the skill an undecided label holds a placeholder, "⟦T-n⟧", which cannot pass for a name: the
@@ -2561,7 +2944,7 @@ function repoLegend(M){ const l=[], rows=M.rows, vis=[...new Set(rows.filter(r=>
   l.push(`<span>✓ on · ✕ off: explicit-API mode; ✓ n lines · ✕ none: its ABI dump, raw lines</span>`);
   if(rows.some(r=>widest(r)&&noDump(r))) l.push(`<span><b>✕ none</b> bold: a public module, consumed by another organization, whose surface no ABI dump checks</span>`);
   if(rows.some(r=>!r.st.n)) l.push(`<span><i class="gapk">no public surface</i>no public declaration at the stamp</span>`);
-  const C=CONS(); l.push(C?`<span>consumers found: ${baseText(C)}</span>`:`<span><i class="gapk">not scanned</i>no scan of the organization's checkouts is recorded</span>`);
+  const C=CONS(); l.push(C?`<span>consumers found: <span class="lt">${baseText(C)}</span></span>`:`<span><i class="gapk">not scanned</i>no scan of the organization's checkouts is recorded</span>`);
   return `<div class="legend">${l.join("")}</div>`; }
 function inspectModule(M,r){ const s=r.sys, st=r.st, m=r.m, pub=centralOf(s), parts=r.slugs.filter(x=>!s||x!==s.slug);
   let h=`<div class="kicker">PUBLISHED MODULE${s&&s.status==="archived"?" · ARCHIVED":""}</div><div class="name">${E(m?m.module:sysName(s&&s.slug))}</div><div class="vis">${s?visCell(s):""}</div><dl>`;
@@ -2945,10 +3328,11 @@ tabs.forEach((t,i)=>{ t.addEventListener("click",()=>show(t.id)); });
 function tabKeys(list,go){ list.forEach((t,i)=>{ t.tabIndex=t.getAttribute("aria-selected")==="true"?0:-1; t.addEventListener("keydown",e=>{ const n=list.length, j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key]; if(j==null) return; e.preventDefault(); list[j].focus(); go(list[j].id); }); }); }
 tabKeys(tabs,id=>show(id));
 let start="t-systems"; try{ const s=localStorage.getItem("dash-tab-"+location.pathname); if(s&&document.getElementById(s)) start=s; }catch(e){}
+if(tabs[0]&&!document.getElementById(start)) start=tabs[0].id;
 const hash=location.hash.replace("#",""); if(hash&&document.getElementById("t-"+hash)) start="t-"+hash;
 show(start);
 
-/* ---------- The theme switch (GUIDANCE.md §1, Themes; §12, "Switch") ----------
+/* ---------- The theme switch (GUIDANCE.md §1, Themes; R-10040 (Subtyped), "Switch") ----------
    A switch in the header (the renderer adds it when the board's header has none): ☀ light at its left end, ☾ night at its right, the
    knob at the palette shown (aria-checked while night). Until it is clicked the board follows the system setting; a click picks the
    other palette and remembers it (localStorage "dashboards-theme", shared by every dashboard of the same origin) across boards and
@@ -2967,7 +3351,7 @@ show(start);
   if(mq&&mq.addEventListener) mq.addEventListener("change",label);
   if(window.MutationObserver) new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   label(); })();
-/* ---------- The inspector switch and the inspector's Hide button (GUIDANCE.md §6, "The inspector switch"; §12, "Switch") ----------
+/* ---------- The inspector switch and the inspector's Hide button (GUIDANCE.md §6, "The inspector switch"; R-10040 (Subtyped), "Switch") ----------
    A switch in the header, left of the theme switch, that shows or hides the inspector (aria-checked while shown), and in the inspector's
    head, right of its heading, the Hide button (an eye struck through and the word "Hide"), which hides it and moves the focus to the switch.
    Both drive one state, so the switch is always in step. Shown when a board opens until hidden; the choice is remembered across boards
