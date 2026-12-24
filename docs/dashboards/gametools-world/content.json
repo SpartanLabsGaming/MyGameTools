@@ -1,0 +1,1201 @@
+{
+  "schema": "state-board/1",
+  "kind": "system",
+  "key": "gametools-world",
+  "header": {
+    "trail": "[MyGameTools](at:docs/dashboards) › gametools-world",
+    "name": "gametools-world",
+    "function": "The bounded map and its zones on gametools-core's World: TiledMap, the Space over a terrain grid, static geometry and named spawn points, built from the MapDefinition JSON format by MapLoader; ZoneGrid's uniform grid of named zones over any Space; and ZoneIndex, the zone WorldSystem that publishes EntityChangedZone.",
+    "chips": [
+      {"from": "version"},
+      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM**"},
+      {"key": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"key": "maven-central", "label": "Maven Central", "value": "**unreleased**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"key": "source", "label": "Source", "value": "16 files", "note": "816 lines · world.map, world.zone"},
+    {"key": "types", "label": "Types", "value": "19 public", "note": "0 internal · 3 top-level toDomain() functions"},
+    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "runs on the thread driving its World"},
+    {"key": "contracts", "label": "Contracts", "value": "4", "note": "MapDefinition JSON · EntityChangedZone · implements Space · extends AbstractWorldSystem"},
+    {"key": "tests", "label": "Tests", "value": "26 classes", "note": "across 5 test sets · 1 shared fixture file"},
+    {"key": "open-issues", "label": "Open issues", "value": "3", "note": "3 on the roadmap · none unscheduled · tracking issues apart · read 2026-11-30"}
+  ],
+  "sides": {
+    "server": "map · world.map",
+    "client": "zones · world.zone",
+    "wire": "physics · world.physics",
+    "consumer": "the consumer's code",
+    "external": "gametools-core"
+  },
+  "tabs": [
+    {
+      "key": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
+      "alt": "Component map of gametools-world",
+      "map": {
+        "h": 612,
+        "lanes": [
+          {"key": "map-com-spartanlabs-gaming-world", "text": "MAP · com.spartanlabs.gaming.world.map", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"key": "zones-com-spartanlabs-gaming-world", "text": "ZONES · com.spartanlabs.gaming.world.zone", "at": {"x": 520, "y": 40}, "align": "start"},
+          {
+            "key": "physics-com-spartanlabs-gaming-world",
+            "text": "PHYSICS · com.spartanlabs.gaming.world.physics · planned, not built",
+            "at": {"x": 30, "y": 470},
+            "align": "start"
+          }
+        ],
+        "notes": [
+          {
+            "key": "built-on-gametools-core-tiledmap",
+            "at": {"x": 30, "y": 418},
+            "lines": [
+              "Built on gametools-core: TiledMap implements Space and is assigned to World.space; ZoneGrid reads Space.bounds once;",
+              "ZoneIndex extends AbstractWorldSystem, claims CoreWorldSystemSlot.ZONE and publishes on World.events. Geometry is GeneralTools'."
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "tiledmap",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 30,
+            "y": 56,
+            "w": 460,
+            "h": 250,
+            "t": "TiledMap",
+            "s": "the Space implementation · isWalkable · tileAt · terrainAt · spawnPoint",
+            "d": {
+              "role": "The bounded, tiled playfield and the framework's Space implementation: a terrain grid, static-geometry obstacles and named spawn points in one object, assigned to World.space. isWalkable is in bounds, over walkable terrain and outside every obstacle. World space is y-down. Purely data: nothing enforces it against World.tick or any Movement. Not thread-safe.",
+              "vis": "public · final class · implements Space",
+              "files": ["com/spartanlabs/gaming/world/map/TiledMap.kt"],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "terrain",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 108,
+            "w": 200,
+            "h": 56,
+            "t": "TerrainLayer",
+            "s": ["row-major grid over a palette", "terrainAt(TileIndex) → Result"],
+            "d": {
+              "role": "A widthTiles x heightTiles grid of TerrainTypes, stored as a flat, row-major list of indices into a shared palette, the shape of Tiled's TMX layer. Its constructor checks the grid; terrainAt returns OutOfGridException in a failed Result for a tile off the grid. TerrainType carries walkable, a movement cost, a height level and blocksVision; TileIndex is the integer grid coordinate.",
+              "vis": "public · final class, with the data classes TerrainType and TileIndex",
+              "files": [
+                "com/spartanlabs/gaming/world/map/TerrainLayer.kt",
+                "com/spartanlabs/gaming/world/map/TerrainType.kt",
+                "com/spartanlabs/gaming/world/map/TileIndex.kt"
+              ],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "geometry",
+            "side": "server",
+            "vis": "pub",
+            "x": 270,
+            "y": 108,
+            "w": 200,
+            "h": 56,
+            "t": "StaticGeometry",
+            "s": ["AABB obstacles · CenteredBox", "blocksPoint(point)"],
+            "d": {
+              "role": "The obstacles carved out of the walkable area, independent of the terrain grid: AABB only, every obstacle a GeneralTools CenteredBox; blocksPoint answers whether a point is inside or on the edge of any of them.",
+              "vis": "public · final class",
+              "files": ["com/spartanlabs/gaming/world/map/StaticGeometry.kt"],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "spawns",
+            "side": "server",
+            "vis": "pub",
+            "x": 50,
+            "y": 176,
+            "w": 200,
+            "h": 56,
+            "t": "SpawnPoint",
+            "s": ["named · facing · team", "spawnPoint(name) · addSpawnPoint"],
+            "d": {
+              "role": "A named location a map can place a unit at, with an optional facing in degrees and team. TiledMap owns the ones it was built with, names unique, and a game may add more at runtime with addSpawnPoint.",
+              "vis": "public · data class",
+              "files": ["com/spartanlabs/gaming/world/map/SpawnPoint.kt"],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "mapfail",
+            "side": "server",
+            "vis": "pub",
+            "x": 270,
+            "y": 176,
+            "w": 200,
+            "h": 56,
+            "t": "Lookup failures",
+            "s": ["OutOfGridException", "MissingSpawnPointException"],
+            "d": {
+              "role": "The values of the map's expected misses: terrainAt for a tile off the grid (an IndexOutOfBoundsException) and spawnPoint for an unknown name (a NoSuchElementException). Returned inside Result.failure, never thrown by the lookup; stackless, so a miss walks no stack.",
+              "vis": "public · final exception classes",
+              "files": ["com/spartanlabs/gaming/world/map/OutOfGridException.kt", "com/spartanlabs/gaming/world/map/MissingSpawnPointException.kt"],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "loader",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 326,
+            "w": 220,
+            "h": 60,
+            "t": "MapLoader",
+            "s": ["object · fromJson / fromDefinition", "→ Result<TiledMap> · no file IO"],
+            "d": {
+              "role": "Builds a TiledMap from a MapDefinition or its JSON text, returning a Result: a failure when the JSON does not decode or the map fails its checks. It decodes with ignoreUnknownKeys, so an unknown or misspelt key is dropped silently. No file IO: the consumer reads the file. Stateless and safe from any thread.",
+              "vis": "public · object",
+              "files": ["com/spartanlabs/gaming/world/map/MapLoader.kt"],
+              "threads": []
+            }
+          },
+          {
+            "id": "definition",
+            "side": "server",
+            "vis": "pub",
+            "x": 270,
+            "y": 326,
+            "w": 220,
+            "h": 60,
+            "t": "MapDefinition",
+            "s": ["@Serializable JSON · 3 snapshots", "toDomain() conversions"],
+            "d": {
+              "role": "The pure-data, wire and file shape of a map: widthTiles, heightTiles, tileSize, flat row-major tiles indexing a terrain palette, obstacles and spawn points in world units. TerrainTypeSnapshot, ObstacleSnapshot and SpawnPointSnapshot are its parts, and three top-level toDomain() functions turn each into its domain type with fresh geometry.",
+              "vis": "public · @Serializable data classes, 3 top-level functions",
+              "files": ["com/spartanlabs/gaming/world/map/MapDefinition.kt"],
+              "threads": []
+            }
+          },
+          {
+            "id": "grid",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 520,
+            "y": 56,
+            "w": 450,
+            "h": 130,
+            "t": "ZoneGrid",
+            "s": "columns × rows over a Space's bounds, copied once · zoneAt(point, clamped)",
+            "d": {
+              "role": "A static, uniform columns x rows partition of a Space's bounds into named Zones, covering it with no gaps or overlaps. It copies the origin and cell size at construction and does not follow the Space afterwards. zoneAt clamps a point outside the grid to the nearest edge zone by default; with clamped = false it fails instead. One grid can back any number of ZoneIndexes.",
+              "vis": "public · final class",
+              "files": ["com/spartanlabs/gaming/world/zone/ZoneGrid.kt"],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "zone",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 108,
+            "w": 200,
+            "h": 56,
+            "t": "Zone",
+            "s": ["named cell \"zone-<column>-<row>\"", "identity: name, column, row"],
+            "d": {
+              "role": "One cell of a ZoneGrid: a named, axis-aligned region. Its equality and hash use its name, column and row only; its bounds are shared, mutable GeneralTools geometry outside equality, which callers should not mutate.",
+              "vis": "public · data class",
+              "files": ["com/spartanlabs/gaming/world/zone/Zone.kt"],
+              "threads": []
+            }
+          },
+          {
+            "id": "pointfail",
+            "side": "client",
+            "vis": "pub",
+            "x": 760,
+            "y": 108,
+            "w": 190,
+            "h": 56,
+            "t": "UnzonedPointException",
+            "s": ["unclamped zoneAt miss", "stackless · copies the point"],
+            "d": {
+              "role": "The failure of zoneAt(point, clamped = false) for a point outside the grid: an IndexOutOfBoundsException returned inside Result.failure, never thrown by the lookup, stackless, holding its own copy of the point.",
+              "vis": "public · final exception class",
+              "files": ["com/spartanlabs/gaming/world/zone/UnzonedPointException.kt"],
+              "threads": []
+            }
+          },
+          {
+            "id": "zoneindex",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 520,
+            "y": 206,
+            "w": 450,
+            "h": 180,
+            "t": "ZoneIndex",
+            "s": "the zone WorldSystem · ZONE slot · one World for life · Experimental",
+            "d": {
+              "role": "The zone system. Installed on a World with installSystem, it steps on every World.stepSystems() from the ZONE slot, after any PHYSICS-slot system: it recomputes every numbered entity's zone against its grid and publishes EntityChangedZone for each change. zoneOf returns the zone the last step placed an entity in, as a Result; entitiesIn a fresh set. Its EntityId-keyed bookkeeping is never reset, so it serves one World for life; world.systemOf<ZoneIndex>() finds it. Not thread-safe. Using it needs the @ExperimentalGameToolsApi opt-in.",
+              "vis": "public · final class · extends AbstractWorldSystem · @ExperimentalGameToolsApi",
+              "files": ["com/spartanlabs/gaming/world/zone/ZoneIndex.kt"],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "changed",
+            "side": "client",
+            "vis": "pub",
+            "x": 540,
+            "y": 262,
+            "w": 200,
+            "h": 56,
+            "t": "EntityChangedZone",
+            "s": ["GameEvent on World.events", "entity · from · to"],
+            "d": {
+              "role": "Published by ZoneIndex.step when an entity enters a zone (from null), crosses between zones, leaves the grid's extent or leaves the World (to null in both: World.byId tells them apart). Published raw: no damping of border flicker.",
+              "vis": "public · data class · implements GameEvent",
+              "files": ["com/spartanlabs/gaming/world/zone/EntityChangedZone.kt"],
+              "threads": ["world-driver"]
+            }
+          },
+          {
+            "id": "entityfail",
+            "side": "client",
+            "vis": "pub",
+            "x": 760,
+            "y": 262,
+            "w": 190,
+            "h": 56,
+            "t": "UnzonedEntityException",
+            "s": ["zoneOf miss · stackless", "Experimental"],
+            "d": {
+              "role": "The failure of zoneOf for an entity the last step placed in no zone: outside the grid, gone from the World, not yet numbered, never seen, or no step yet. A NoSuchElementException returned inside Result.failure, never thrown by the lookup; stackless.",
+              "vis": "public · final exception class · @ExperimentalGameToolsApi",
+              "files": ["com/spartanlabs/gaming/world/zone/UnzonedEntityException.kt"],
+              "threads": []
+            }
+          },
+          {
+            "id": "physics",
+            "side": "wire",
+            "vis": "pub",
+            "x": 30,
+            "y": 482,
+            "w": 940,
+            "h": 96,
+            "t": "Physics",
+            "s": [
+              "PhysicsSystem: the physics WorldSystem on the PHYSICS slot, stepping before ZoneIndex",
+              "Shape (Circle, Aabb) · PhysicsBody · Contact · CollisionResolver and its default resolver"
+            ],
+            "d": {
+              "role": "Planned, not built: its package, com.spartanlabs.gaming.world.physics, is not in the tree at this commit. Its architecture, as revised by its opening callout: PhysicsSystem is itself the physics WorldSystem, extending AbstractWorldSystem and claiming CoreWorldSystemSlot.PHYSICS, with no aggregator around it; it holds the bodies attached to VisibleObjects and, per step, integrates, finds contacts against other bodies, the map bounds, the static geometry and the terrain, and resolves them through an injected CollisionResolver (a @SupportedExtension seam) whose default is PositionalCorrectionResolver.",
+              "vis": "planned · the package's public types and one internal index",
+              "files": [],
+              "threads": []
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"key": "public-map-world-map", "mark": {"side": "server", "visibility": "public"}, "text": "public · map (world.map)"},
+        {"key": "public-zones-world-zone", "mark": {"side": "client", "visibility": "public"}, "text": "public · zones (world.zone)"},
+        {
+          "key": "physics-world-physics-planned-not",
+          "mark": {"side": "wire", "visibility": "public", "state": "planned"},
+          "text": "physics (world.physics) · planned, not built"
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "tiledmap": "gametools.world.tiledmap",
+        "terrain": "gametools.world.terrain",
+        "geometry": "gametools.world.geometry",
+        "spawns": "gametools.world.spawns",
+        "mapfail": "gametools.world.mapfail",
+        "loader": "gametools.world.loader",
+        "definition": "gametools.world.definition",
+        "grid": "gametools.world.grid",
+        "zone": "gametools.world.zone",
+        "pointfail": "gametools.world.pointfail",
+        "zoneindex": "gametools.world.zoneindex",
+        "changed": "gametools.world.changed",
+        "entityfail": "gametools.world.entityfail",
+        "physics": "gametools.world.physics"
+      }
+    },
+    {
+      "key": "threads",
+      "label": "Threads",
+      "title": "Thread inventory",
+      "lede": "gametools-world starts no thread: everything runs on the thread that drives its World. Click one for what runs there.",
+      "groups": [
+        {"key": "consumer-s-drives-world", "title": "The consumer's · drives the World", "threads": ["world-driver"]},
+        {"key": "gametools-core-s-opt-in", "title": "gametools-core's · opt-in loop", "threads": ["gametools-sim-loop"]}
+      ],
+      "threads": [
+        {
+          "name": "world-driver",
+          "side": "consumer",
+          "daemon": false,
+          "created": "by the consumer: whatever thread calls World.tick() and World.stepSystems()",
+          "runs": "World.tick() and World.stepSystems(), so ZoneIndex.step; every TiledMap query and addSpawnPoint on a map assigned to World.space; ZoneIndex.zoneOf and entitiesIn; and, synchronously inside the step, every EntityChangedZone listener.",
+          "sends": [],
+          "note": "Nothing in gametools-world synchronises: TiledMap and ZoneIndex are confined to this thread.",
+          "start": {"kind": "cond", "word": "the caller's"},
+          "short": "World.tick() · World.stepSystems() → ZoneIndex.step · every TiledMap and ZoneIndex read · the EntityChangedZone listeners",
+          "shown": "the World's driving thread",
+          "plainRow": true
+        },
+        {
+          "name": "gametools-sim-loop",
+          "side": "external",
+          "created": "by gametools-core's SimulationLoop.start(), only where the consumer drives the World with it",
+          "runs": "World.tick() at the loop's tick rate, then its onTick callback: SimulationLoop(world, onTick = { world.stepSystems() }) makes it the World's driving thread.",
+          "sends": [],
+          "note": "gametools-core's thread, not this system's.",
+          "start": {"kind": "cond", "word": "if SimulationLoop drives the World"},
+          "short": "becomes the driving thread: World.tick(), then onTick, e.g. world.stepSystems()",
+          "plainRow": true
+        }
+      ],
+      "after": [
+        {
+          "key": "who-does-what",
+          "title": "Who does what",
+          "lede": "MapLoader alone may be called from any thread; the rest belongs to the World's thread.",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [
+                {"key": "work", "text": "Work"},
+                {"key": "any-thread", "text": "Any thread"},
+                {"key": "world-s-driving-thread", "text": "The World's driving thread"}
+              ],
+              "rows": [
+                {
+                  "key": "maploader-fromjson-fromdefinition-stateless-each",
+                  "cells": ["`MapLoader.fromJson` / `fromDefinition`: stateless, each call builds a fresh `TiledMap`", "{dot}", ""]
+                },
+                {
+                  "key": "tiledmap-queries-addspawnpoint-on-map",
+                  "cells": ["`TiledMap` queries and `addSpawnPoint` on a map assigned to `World.space`", "", "{dot}"]
+                },
+                {"key": "zoneindex-step-run-by-world", "cells": ["`ZoneIndex.step`, run by `World.stepSystems()`", "", "{dot}"]},
+                {
+                  "key": "entitychangedzone-listeners-called-synchronously-inside",
+                  "cells": ["The `EntityChangedZone` listeners, called synchronously inside the step", "", "{dot}"]
+                },
+                {"key": "zoneindex-zoneof-entitiesin", "cells": ["`ZoneIndex.zoneOf` / `entitiesIn`", "", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "thread-this-system-does-not", "mark": {"shape": "plain"}, "text": "a thread this system does not create: the consumer's, or gametools-core's"},
+        {"key": "only-where-consumer-sets-it", "mark": {"start": "cond", "word": "if …"}, "text": "only where the consumer sets it up"},
+        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+      ]
+    },
+    {
+      "key": "datagrams",
+      "label": "Decision paths",
+      "title": "Decision paths",
+      "lede": "Pick a variant and its inputs; the path the code takes lights up.",
+      "alt": "Decision paths",
+      "flows": [
+        {
+          "key": "zone",
+          "label": "zone step",
+          "kicker": "DECISION PATH",
+          "runsOn": "the World's driving thread",
+          "foot": "ZoneIndex.step, once per entity of a snapshot of World.gameObjects",
+          "controls": [
+            {"key": "id", "label": "Entity id", "def": "numbered", "options": [["numbered", "numbered"], ["unassigned", "UNASSIGNED"]]},
+            {
+              "key": "where",
+              "label": "Position",
+              "def": "other",
+              "options": [["same", "same zone as last step"], ["other", "another zone"], ["outside", "outside the grid"]]
+            }
+          ],
+          "names": {"numbered": "a numbered entity", "unassigned": "an entity not yet numbered"},
+          "nodes": {
+            "SS": {"c": 0, "r": 0, "k": "p", "t": ["World.", "stepSystems()"]},
+            "PH": {"c": 0, "r": 1, "k": "p", "t": ["PhysicsSystem.step", "PHYSICS slot"], "part": "gametools.world.physics"},
+            "ZI": {"c": 1, "r": 0, "k": "p", "t": ["ZoneIndex.step", "ZONE slot"]},
+            "ID": {"c": 2, "r": 0, "k": "d", "t": ["numbered?"]},
+            "SKIP": {"c": 2, "r": 1, "k": "t", "lvl": "SKIP", "t": ["skipped"]},
+            "Z": {"c": 3, "r": 0, "k": "d", "t": ["zoneAt(location,", "clamped = false)"]},
+            "OUT": {"c": 3, "r": 1, "k": "t", "lvl": "DELIVER", "t": ["EntityChangedZone", "(from, null)"]},
+            "CMP": {"c": 4, "r": 0, "k": "d", "t": ["zone changed?"]},
+            "NO": {"c": 4, "r": 1, "k": "t", "lvl": "NO-OP", "t": ["nothing", "published"]},
+            "PUB": {"c": 5, "r": 0, "k": "t", "lvl": "DELIVER", "t": ["EntityChangedZone", "(from, to)"]}
+          },
+          "edges": [
+            ["SS", "PH", "planned"],
+            ["PH", "ZI"],
+            ["SS", "ZI", "no PHYSICS system"],
+            ["ZI", "ID"],
+            ["ID", "SKIP", "UNASSIGNED"],
+            ["ID", "Z", "yes"],
+            ["Z", "CMP", "a zone"],
+            ["CMP", "NO", "no"],
+            ["CMP", "PUB", "yes"],
+            ["Z", "OUT", "none: left the grid"]
+          ],
+          "paths": [
+            {
+              "key": "numbered-same",
+              "when": {"id": "numbered", "where": "same"},
+              "path": ["SS", "ZI", "ID", "Z", "CMP", "NO"],
+              "outcome": "Same zone as the last step: nothing is published.",
+              "irrelevant": []
+            },
+            {
+              "key": "numbered-other",
+              "when": {"id": "numbered", "where": "other"},
+              "path": ["SS", "ZI", "ID", "Z", "CMP", "PUB"],
+              "outcome": "EntityChangedZone(entity, from, to) is published on World.events, synchronously; from is null on its first zone.",
+              "irrelevant": []
+            },
+            {
+              "key": "numbered-outside",
+              "when": {"id": "numbered", "where": "outside"},
+              "path": ["SS", "ZI", "ID", "Z", "OUT"],
+              "outcome": "It left the grid's extent: EntityChangedZone(entity, from, null) is published and it is unindexed; an entity never zoned publishes nothing.",
+              "irrelevant": []
+            },
+            {
+              "key": "unassigned",
+              "when": {"id": "unassigned"},
+              "path": ["SS", "ZI", "ID", "SKIP"],
+              "outcome": "An entity not yet numbered by the World is skipped, as World.byId does.",
+              "irrelevant": ["where"]
+            }
+          ]
+        },
+        {
+          "key": "walk",
+          "label": "isWalkable",
+          "kicker": "DECISION PATH",
+          "runsOn": "the World's driving thread",
+          "foot": "TiledMap.isWalkable(point)",
+          "controls": [
+            {"key": "bounds", "label": "In bounds", "def": "yes", "options": [["yes", "yes"], ["no", "no"]]},
+            {
+              "key": "tile",
+              "label": "Its tile",
+              "def": "walk",
+              "options": [["walk", "walkable terrain"], ["block", "non-walkable terrain"], ["off", "off the grid (far edge)"]]
+            },
+            {"key": "obst", "label": "Obstacle", "def": "no", "options": [["no", "none"], ["yes", "inside one"]]}
+          ],
+          "names": {"yes": "isWalkable(point)", "no": "isWalkable(point)"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["isWalkable(point)"]},
+            "B": {"c": 1, "r": 0, "k": "d", "t": ["contains(point)?"]},
+            "T": {"c": 2, "r": 0, "k": "d", "t": ["terrainAt(point)"]},
+            "O": {"c": 3, "r": 0, "k": "d", "t": ["blocksPoint?"]},
+            "YES": {"c": 4, "r": 0, "k": "t", "lvl": "TRUE", "t": ["walkable"]},
+            "NB": {"c": 1, "r": 1, "k": "t", "lvl": "FALSE", "t": ["not walkable"]},
+            "NT": {"c": 2, "r": 1, "k": "t", "lvl": "FALSE", "t": ["not walkable"]},
+            "NO": {"c": 3, "r": 1, "k": "t", "lvl": "FALSE", "t": ["not walkable"]}
+          },
+          "edges": [
+            ["IN", "B"],
+            ["B", "NB", "no"],
+            ["B", "T", "yes"],
+            ["T", "NT", "not walkable / failure"],
+            ["T", "O", "walkable"],
+            ["O", "NO", "yes"],
+            ["O", "YES", "no"]
+          ],
+          "paths": [
+            {
+              "key": "yes-walk-no",
+              "when": {"bounds": "yes", "tile": "walk", "obst": "no"},
+              "path": ["IN", "B", "T", "O", "YES"],
+              "outcome": "In bounds, over walkable terrain, outside every obstacle: true.",
+              "irrelevant": []
+            },
+            {
+              "key": "yes-walk-yes",
+              "when": {"bounds": "yes", "tile": "walk", "obst": "yes"},
+              "path": ["IN", "B", "T", "O", "NO"],
+              "outcome": "Inside or on the edge of an obstacle: false.",
+              "irrelevant": []
+            },
+            {
+              "key": "yes-block",
+              "when": {"bounds": "yes", "tile": "block"},
+              "path": ["IN", "B", "T", "NT"],
+              "outcome": "Non-walkable terrain: false.",
+              "irrelevant": ["obst"]
+            },
+            {
+              "key": "yes-off",
+              "when": {"bounds": "yes", "tile": "off"},
+              "path": ["IN", "B", "T", "NT"],
+              "outcome": "A point on the far edge is in bounds but floors to a tile off the grid: terrainAt fails with OutOfGridException, read as false.",
+              "irrelevant": ["obst"]
+            },
+            {"key": "no", "when": {"bounds": "no"}, "path": ["IN", "B", "NB"], "outcome": "Outside the bounds: false.", "irrelevant": ["tile", "obst"]}
+          ]
+        },
+        {
+          "key": "load",
+          "label": "MapLoader",
+          "kicker": "DECISION PATH",
+          "runsOn": "any thread",
+          "foot": "MapLoader.fromJson(source)",
+          "controls": [
+            {"key": "json", "label": "JSON", "def": "ok", "options": [["ok", "decodes"], ["bad", "does not decode"]]},
+            {"key": "checks", "label": "The map's checks", "def": "pass", "options": [["pass", "pass"], ["fail", "fail"]]}
+          ],
+          "names": {"ok": "fromJson(source)", "bad": "fromJson(source)"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["fromJson(source)"]},
+            "D": {"c": 1, "r": 0, "k": "d", "t": ["decode", "MapDefinition"]},
+            "F1": {"c": 1, "r": 1, "k": "t", "lvl": "FAILURE", "t": ["Result.failure"]},
+            "C": {"c": 2, "r": 0, "k": "d", "t": ["TerrainLayer and", "TiledMap checks"]},
+            "F2": {"c": 2, "r": 1, "k": "t", "lvl": "FAILURE", "t": ["Result.failure"]},
+            "OK": {"c": 3, "r": 0, "k": "t", "lvl": "SUCCESS", "t": ["Result.success", "TiledMap"]}
+          },
+          "edges": [["IN", "D"], ["D", "F1", "no"], ["D", "C", "yes · unknown keys dropped"], ["C", "F2", "fail"], ["C", "OK", "pass"]],
+          "paths": [
+            {
+              "key": "ok-pass",
+              "when": {"json": "ok", "checks": "pass"},
+              "path": ["IN", "D", "C", "OK"],
+              "outcome": "The TiledMap is built: Result.success.",
+              "irrelevant": []
+            },
+            {
+              "key": "ok-fail",
+              "when": {"json": "ok", "checks": "fail"},
+              "path": ["IN", "D", "C", "F2"],
+              "outcome": "A require check fails (a grid size, the palette, a tile index, a duplicate spawn name): Result.failure carrying the IllegalArgumentException.",
+              "irrelevant": []
+            },
+            {
+              "key": "bad",
+              "when": {"json": "bad"},
+              "path": ["IN", "D", "F1"],
+              "outcome": "The decode throws inside runCatching: Result.failure carrying it.",
+              "irrelevant": ["checks"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reliable",
+      "label": "Zone step",
+      "title": "One frame's zone step",
+      "lede": "The driver's frame, from World.tick() to the EntityChangedZone listeners: step through it, or click any message.",
+      "alt": "Zone step sequence diagram",
+      "sequence": {
+        "kicker": "ZONE STEP",
+        "lifelines": [
+          {"key": "driver", "n": "driver", "side": "consumer"},
+          {"key": "world", "n": "World", "side": "external"},
+          {"key": "physicssystem", "n": "PhysicsSystem", "side": "wire", "part": "gametools.world.physics"},
+          {"key": "zoneindex", "n": "ZoneIndex", "side": "client"},
+          {"key": "zonegrid", "n": "ZoneGrid", "side": "client"},
+          {"key": "world-events", "n": "World.events", "side": "external"},
+          {"key": "listener", "n": "listener", "side": "consumer"}
+        ],
+        "steps": [
+          {
+            "key": "tick",
+            "from": "driver",
+            "to": "world",
+            "label": "tick()",
+            "n": "The World ticks its objects first; World.tick() never steps the installed systems."
+          },
+          {
+            "key": "stepsystems",
+            "from": "driver",
+            "to": "world",
+            "label": "stepSystems()",
+            "n": "Once per frame, after tick(), from the consumer's own driver or SimulationLoop's onTick."
+          },
+          {
+            "key": "step",
+            "from": "world",
+            "to": "physicssystem",
+            "label": "step()",
+            "n": "Planned: the physics system on the PHYSICS slot steps first, moving bodies before zones are computed. Nothing claims the slot at this commit.",
+            "part": "gametools.world.physics"
+          },
+          {
+            "key": "step-2",
+            "from": "world",
+            "to": "zoneindex",
+            "label": "step()",
+            "n": "The ZONE slot: after any PHYSICS-slot system, whatever the install order; tier-2 systems follow."
+          },
+          {
+            "key": "zoneat-location",
+            "from": "zoneindex",
+            "to": "zonegrid",
+            "label": "zoneAt(location)",
+            "n": "zoneAt(location, clamped = false), for each numbered entity of a snapshot of World.gameObjects; an entity outside the grid gets no zone."
+          },
+          {
+            "key": "result-zone",
+            "from": "zonegrid",
+            "to": "zoneindex",
+            "label": "Result<Zone>",
+            "ret": true,
+            "n": "A zone, or a failure carrying UnzonedPointException, read as no zone."
+          },
+          {
+            "key": "publish-entitychangedzone",
+            "from": "zoneindex",
+            "to": "world-events",
+            "label": "publish(EntityChangedZone)",
+            "n": "For each entity whose zone changed: owned entities in World.gameObjects order, then those that left the World."
+          },
+          {
+            "key": "listener-event",
+            "from": "world-events",
+            "to": "listener",
+            "label": "listener(event)",
+            "n": "Synchronously, on the thread driving the World; a listener may add or remove objects, seen on the next step."
+          }
+        ],
+        "phases": [{"key": "tick", "label": "TICK", "from": "tick", "to": "tick"}, {"key": "systems", "label": "SYSTEMS", "from": "stepsystems", "to": "listener-event"}]
+      }
+    },
+    {
+      "key": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and rules",
+      "lede": "Building a map, a ZoneIndex's life on its World, the rules a step keeps, and the planned physics step.",
+      "cards": [
+        {
+          "key": "building-map",
+          "title": "Building a map",
+          "sub": "no file IO in the library",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "consumer-reads-map-s-file", "text": "The consumer reads the map's file or asset itself"},
+                {
+                  "key": "maploader-fromjson-text-decodes-mapdefinition",
+                  "text": "`MapLoader.fromJson(text)` decodes a `MapDefinition`, unknown keys dropped (or `fromDefinition` takes one already decoded)"
+                },
+                {
+                  "key": "terrainlayer-checks-its-grid-positive",
+                  "text": "`TerrainLayer` checks its grid: positive size, a non-empty palette, every index in range"
+                },
+                {
+                  "key": "staticgeometry-spawnpoints-are-built-tiledmap",
+                  "text": "`StaticGeometry` and the `SpawnPoint`s are built; `TiledMap` checks the grid matches and every spawn name is unique"
+                },
+                {"key": "world-space-map-descriptive-only", "text": "`world.space = map`: descriptive only, `World.tick()` never reads it"},
+                {"key": "zonegrid-map-columns-rows-copies", "text": "`ZoneGrid(map, columns, rows)` copies the bounds once"}
+              ]
+            },
+            {
+              "key": "nothing-is-thrown-by-loader",
+              "kind": "note",
+              "text": "**Nothing is thrown by the loader.** A decode failure or a failed check in steps 2 to 4 comes back as `Result.failure`; the constructors used directly throw `IllegalArgumentException`."
+            }
+          ]
+        },
+        {
+          "key": "zoneindex-install-to-uninstall",
+          "title": "`ZoneIndex`: install to uninstall",
+          "sub": "one World, for life",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "state", "text": "State"}, {"key": "what-holds", "text": "What holds"}],
+              "rows": [
+                {
+                  "key": "constructed",
+                  "phase": "start",
+                  "cells": ["Constructed", "`ZoneIndex(grid)`, unbound: `zoneOf` fails, `entitiesIn` is empty, a direct `step()` throws `IllegalStateException`"]
+                },
+                {
+                  "key": "installed",
+                  "phase": "start",
+                  "cells": [
+                    "Installed",
+                    "`World.installSystem` checks (already installed, binding, the `ZONE` slot, the role), binds it to that World for life and records it; installing publishes nothing"
+                  ]
+                },
+                {"key": "stepping", "phase": "run", "cells": ["Stepping", "every `World.stepSystems()` places every numbered entity and publishes each change"]},
+                {
+                  "key": "uninstalled",
+                  "phase": "stop",
+                  "cells": ["Uninstalled", "`World.uninstallSystem` removes it; its bookkeeping is kept and its World stays reachable from it"]
+                },
+                {
+                  "key": "installed-again",
+                  "phase": "stop",
+                  "cells": ["Installed again", "on the same World: its next step publishes what changed meanwhile · on another World: `IllegalArgumentException`"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "rules-step-keeps",
+          "title": "Rules a step keeps",
+          "phase": "run",
+          "body": [
+            {
+              "key": "physics-before-zones-coreworldsystemslot-physics",
+              "kind": "note",
+              "text": "**Physics before zones.** `CoreWorldSystemSlot.PHYSICS` (order 0) steps before `ZONE` (order 1), whatever the install order. {plain part=gametools.world.physics|The planned physics system is to claim `PHYSICS` {badge part=gametools.world.physics|planned}}; nothing claims it at this commit."
+            },
+            {
+              "key": "one-thread-zoneindex-tiledmap-are",
+              "kind": "note",
+              "text": "**One thread.** `ZoneIndex` and `TiledMap` are not thread-safe: the thread that drives the World calls them."
+            },
+            {
+              "key": "snapshot-per-step-step-iterates",
+              "kind": "note",
+              "text": "**A snapshot per step.** The step iterates a copy of `World.gameObjects`; a listener may add or remove objects, and the next step sees it. An entity not yet numbered (`EntityId.UNASSIGNED`) is skipped."
+            },
+            {
+              "key": "event-order-owned-entities-first",
+              "kind": "note",
+              "text": "**Event order.** Owned entities first, in `World.gameObjects` order, then those that left the World, in an unspecified but deterministic order. Publishing is raw: an entity on a zone border publishes on every crossing."
+            }
+          ]
+        },
+        {
+          "key": "physics-step",
+          "title": "The physics step",
+          "sub": "planned, not built: its package is not in the tree at this commit · [its architecture](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/49-physics/architecture.md)",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {
+                  "key": "integrate-each-attached-body-velocity",
+                  "text": "**Integrate** each attached body: velocity += acceleration; a proposed new position",
+                  "part": "gametools.world.physics"
+                },
+                {
+                  "key": "broad-phase-once-over-world",
+                  "text": "**Broad phase**, once, over `World.spatialIndex`, the map bounds, its static geometry and its terrain",
+                  "part": "gametools.world.physics"
+                },
+                {"key": "narrow-phase-tick-s-contacts", "text": "**Narrow phase**: the tick's contacts", "part": "gametools.world.physics"},
+                {"key": "sort-contacts-by-stable-key", "text": "**Sort** the contacts by a stable key", "part": "gametools.world.physics"},
+                {
+                  "key": "resolve-once-through-injected-collisionresolver",
+                  "text": "**Resolve once** through the injected `CollisionResolver`",
+                  "part": "gametools.world.physics"
+                },
+                {
+                  "key": "commit-bodies-positions-moved-in",
+                  "text": "**Commit**: bodies' positions moved in place, before `ZoneIndex` steps",
+                  "part": "gametools.world.physics"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "start-building-installing", "mark": {"phase": "start"}, "text": "start · building and installing"},
+        {"key": "run-each-step-rules-it", "mark": {"phase": "run"}, "text": "run · each step and the rules it keeps"},
+        {"key": "stop-uninstall-after", "mark": {"phase": "stop"}, "text": "stop · uninstall and after"},
+        {"key": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "key": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "keyed-lookups-return-kotlin-result",
+              "text": "Keyed lookups return `kotlin.Result`: `terrainAt` fails with `OutOfGridException`, `spawnPoint` with `MissingSpawnPointException`, an unclamped `zoneAt` with `UnzonedPointException`, `zoneOf` with `UnzonedEntityException`; each is stackless."
+            },
+            {
+              "key": "maploader-fromjson-fromdefinition-return-result",
+              "text": "`MapLoader.fromJson` / `fromDefinition` return `Result.failure` for JSON that does not decode or a map that fails its checks; an unknown JSON key, a typo among them, is dropped silently."
+            },
+            {
+              "key": "thrown-illegalargumentexception-from-terrainlayer-tiledmap",
+              "text": "Thrown: `IllegalArgumentException` from the `TerrainLayer`, `TiledMap` and `ZoneGrid` constructors and a duplicate `addSpawnPoint`; installing a `ZoneIndex` on a second World, or a second one on the same World, is rejected the same way."
+            },
+            {"key": "nothing-is-retried-nothing-is", "text": "Nothing is retried; nothing is logged."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "no-seam-its-own-every",
+              "text": "No seam of its own: every public type is final (classes, data classes, an object, exception classes), so nothing here is implemented or subclassed."
+            },
+            {
+              "key": "zoneindex-unzonedentityexception-call-experimental-closed",
+              "text": "`ZoneIndex`, `UnzonedEntityException` {badge|call · Experimental} {badge|closed} — opt-in marker `@ExperimentalGameToolsApi`."
+            },
+            {"key": "every-other-type-call-not", "text": "Every other type {badge|call · ? not marked} {badge|closed}: no tier sentence or marker in its KDoc."},
+            {
+              "key": "seams-gametools-core-it-takes",
+              "text": "Seams of gametools-core it takes: `TiledMap` implements `Space`; `ZoneIndex` extends `AbstractWorldSystem` {badge|subclass · Experimental} and claims `CoreWorldSystemSlot.ZONE`."
+            },
+            {
+              "key": "planned-collisionresolver-seam-marked-supportedextension",
+              "text": "Planned: a `CollisionResolver` seam marked `@SupportedExtension` {badge part=gametools.world.physics|planned}",
+              "part": "gametools.world.physics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-sets",
+      "title": "Test sets",
+      "sub": "26 classes",
+      "body": [
+        {
+          "key": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"key": "component", "name": "component", "count": 13, "text": "13"},
+            {"key": "integration", "name": "integration", "count": 3, "text": "3"},
+            {"key": "deterministic", "name": "deterministic", "count": 4, "text": "4"},
+            {"key": "e2e", "name": "e2e", "count": 3, "text": "3"},
+            {"key": "nonfunctional", "name": "nonfunctional", "count": 3, "text": "3"}
+          ]
+        },
+        {
+          "key": "packages-com-spartanlabs-gaming-testing",
+          "kind": "text",
+          "text": "Packages `com.spartanlabs.gaming.testing.<set>.world.…`, plus one shared fixture file in component; `./gradlew componentTest`, `integrationTest`, … run one set. The test sources opt in to `@ExperimentalGameToolsApi` module-wide; the main sources do not. The test report is a build output under `build/reports/tests/`, not committed."
+        }
+      ]
+    },
+    {
+      "key": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "5-1-0-in-its", "text": "`5.1.0` in its build file, never published: the `v5.1.0` release predates the module."},
+            {
+              "key": "major-feature-minorchange-trailing-letter",
+              "text": "`Major.Feature.MinorChange`, a trailing letter for a bug fix; every module releases together on one version. An incompatible change limited to `@ExperimentalGameToolsApi` surface is a Feature release."
+            },
+            {
+              "key": "not-checked-no-abi-dump",
+              "text": "{gap|Not checked: no ABI dump and no explicit-API mode.} {gap|Deprecation policy: not stated in the repository's own documents.}"
+            },
+            {"key": "runtime-floor-java-23-toolchain", "text": "Runtime floor: the Java 23 toolchain."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "safe-from-any-thread-maploader", "text": "Safe from any thread: `MapLoader`, stateless, each call building a fresh `TiledMap`."},
+            {
+              "key": "confined-to-thread-driving-world",
+              "text": "Confined to the thread driving the World: `TiledMap` (`addSpawnPoint` mutates with no synchronisation) and `ZoneIndex` (`zoneOf` and `entitiesIn` included)."
+            },
+            {
+              "key": "callbacks-entitychangedzone-listeners-run-synchronously",
+              "text": "Callbacks: the `EntityChangedZone` listeners run synchronously inside `ZoneIndex.step`, on that thread."
+            },
+            {
+              "key": "sharing-one-zonegrid-across-threads",
+              "text": "{gap|Sharing one `ZoneGrid` across threads: not documented.} A `Zone`'s `bounds` are shared, mutable geometry: never mutate them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "nothing-to-close-no-thread",
+              "text": "Nothing to close: no thread, socket or file; `MapLoader` does no IO, and no type is `AutoCloseable`."
+            },
+            {
+              "key": "world-uninstallsystem-index-stops-zoneindex",
+              "text": "`World.uninstallSystem(index)` stops a `ZoneIndex` stepping; it keeps its World reachable afterwards, so create one per World and never keep one in a static."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "io-github-spartanlabsgaming-gametools-core",
+              "text": "`io.github.spartanlabsgaming:gametools-core:5.1.0` — `api` in its build file: its types extend and take core's."
+            },
+            {
+              "key": "io-github-spartanlaboratories-generaltools-2",
+              "text": "`io.github.spartanlaboratories:GeneralTools:2.2.0`, `org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3`, `org.slf4j:slf4j-api:2.0.16` — `api` through the shared convention plugin."
+            },
+            {
+              "key": "its-own-coordinate-io-github",
+              "text": "Its own coordinate, `io.github.spartanlabsgaming:gametools-world:5.1.0`, is not yet on Maven Central; the `gametools` umbrella's build re-exports it through `api`. Consumed only by this organization's repositories."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "key": "roadmap",
+      "title": "Roadmap",
+      "sub": "2 items · the tracking issues and the roadmap document · 2026-11-30",
+      "body": [
+        {
+          "key": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "key": "mygametools-86",
+              "issue": 86,
+              "repo": "SpartanLabsGaming/MyGameTools",
+              "title": "Phase 1: Map & space (tracking)",
+              "board": true,
+              "note": "tracking issue · 3 of 5 closed",
+              "badges": [{"key": "open", "text": "open"}],
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "mygametools-46",
+                      "issue": 46,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "Phase 1: bounded tiled map model (terrain, static geometry, spawn points)",
+                      "board": true,
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    },
+                    {
+                      "key": "mygametools-47",
+                      "issue": 47,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "Phase 1: zones / chunks — map partition + entity↔zone index",
+                      "board": true,
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    },
+                    {
+                      "key": "mygametools-48",
+                      "issue": 48,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "Phase 1: spatial-index rework — SpatialIndex interface, incremental update, uniform grid",
+                      "board": true,
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    },
+                    {
+                      "key": "mygametools-49",
+                      "issue": 49,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "Phase 1: physics — motion integration + collision resolution (push-out / slide)",
+                      "board": true,
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "mygametools-50",
+                      "issue": 50,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "Phase 1: vision / line-of-sight — sight radius, terrain occlusion, per-team vision",
+                      "board": true,
+                      "badges": [{"key": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "module-s-build-file-says",
+                  "kind": "text",
+                  "text": "The module's build file says [#48](issue:48) bootstrapped it empty; the rework itself is gametools-core's, which it touches too. [#49](issue:49) is the planned physics part.",
+                  "role": "more"
+                }
+              ]
+            },
+            {
+              "key": "mygametools-87",
+              "issue": 87,
+              "repo": "SpartanLabsGaming/MyGameTools",
+              "title": "World Systems: opt-in per-World system registry (tracking)",
+              "board": true,
+              "note": "tracking issue · 3 of 5 closed",
+              "badges": [{"key": "open", "text": "open"}],
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "mygametools-77",
+                      "issue": 77,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "World Systems Stage 2: wrap ZoneIndex as a WorldSystem",
+                      "board": true,
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    },
+                    {
+                      "key": "mygametools-79",
+                      "issue": 79,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "World Systems Stage 4: graduate WorldSystem from Experimental to @SupportedExtension",
+                      "board": true,
+                      "badges": [{"key": "open", "text": "open"}]
+                    },
+                    {
+                      "key": "mygametools-80",
+                      "issue": 80,
+                      "repo": "SpartanLabsGaming/MyGameTools",
+                      "title": "World Systems Stage 5: physics WorldSystem adapter",
+                      "board": true,
+                      "badges": [{"key": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {
+                  "key": "80-is-resolved-by-49",
+                  "kind": "text",
+                  "text": "[#80](issue:80) is resolved by [#49](issue:49), as the physics architecture's callout says. 2 more of its issues, [#76](issue:76) and [#78](issue:78), touch gametools-core.",
+                  "role": "more"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "none open · 2026-11-30",
+      "body": [{"key": "no-open-issue-touching-gametools", "kind": "text", "text": "No open issue touching gametools-world is outside the roadmap.", "role": "more"}]
+    },
+    {
+      "key": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "key": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "key": "readme-md-modules-map-space",
+              "text": "[README.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/README.md) — Modules; Map & Space"
+            },
+            {
+              "key": "changelog-md-module-s-entries",
+              "text": "[CHANGELOG.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/CHANGELOG.md) — the module's entries under Unreleased"
+            },
+            {
+              "key": "framework-vision-roadmap-md-3",
+              "text": "[framework-vision-and-roadmap.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/framework-vision-and-roadmap.md) — §3, Phase 1: map & space"
+            },
+            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {
+              "key": "phase-1-plan-module-s",
+              "text": "[Phase 1 plan](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/plan.md) — the module's layout, with its callouts on the world systems"
+            },
+            {
+              "key": "plans-that-shaped-system-46",
+              "text": "Plans that shaped the system: [#46](issue:46) [map model](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/46-map-model/plan.md) · [#47](issue:47) [zones](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/47-zones/plan.md) · [#77](issue:77) [zone world system](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/77-zone-world-system/architecture.md), [as built](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/77-zone-world-system/final-implementation.md)"
+            },
+            {
+              "key": "planned-physics-part-49-physics",
+              "text": "The planned physics part: [#49](issue:49) [physics architecture](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/49-physics/architecture.md) — partly superseded: read its opening callout first"
+            },
+            {
+              "key": "world-systems-architecture-worldsystem-registry",
+              "text": "[World Systems architecture](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/architecture.md) — the WorldSystem registry the zone system and the physics system sit on"
+            },
+            {
+              "key": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "structure": "Click a component for its role, source files, threads and its place in the C4 model.",
+    "threads": "Click a thread for who creates it and what of this system runs on it."
+  },
+  "links": {
+    "repository": "https://github.com/SpartanLabsGaming/MyGameTools",
+    "source": "https://github.com/SpartanLabsGaming/MyGameTools/blob/master/gametools-world/src/main/kotlin/"
+  }
+}
