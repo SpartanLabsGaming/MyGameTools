@@ -161,6 +161,8 @@ bug-fix release. Releases are tagged `vX.Y.Z` and published to
   workflow copies `docs/brand/` into the site); the README carries the logo and brand badge
   colours; and the Dokka footer, website footer and README credit Spartan Laboratories as the
   parent company. Documentation only; no API change.
+- The Spartan Gaming logo on the README, the project site and the API reference is the redrawn
+  one.
 
 ### Deprecated
 - `World.quadtree` — use `World.spatialIndex` instead; see the `Added` entry above. (#48)
