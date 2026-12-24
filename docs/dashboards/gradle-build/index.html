@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="template" content="system/template/system.html">
-<title>Gradle build · MyGameTools</title>
+<meta name="template" content="templates/state/system.html">
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);p
 .page{max-width:1280px;margin:0 auto}
 a{color:inherit}
 code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:var(--surface-2);border:1px solid var(--hair);padding:1px 4px;border-radius:3px}
-/* the code label (GUIDANCE.md §12, "Code"; dashboards-skill/42): every inline code drawn as a label of its own,
+/* the code label (GUIDANCE.md §12, "Code"): every inline code drawn as a label of its own,
    in both themes, at normal weight inside bold text; inside a chip, a pill, a tile, a badge or a tag (a label or a figure already: each
    class carries its type word, a tag's a whole part of the class, so .stage, .outage and .tags are not taken) it stays plain mono text */
 :is(b,strong,.name,.nm,dt,th) code{font-weight:400}
@@ -43,7 +43,7 @@ h1,h2,h3{text-wrap:balance}
 .crumbs a{text-decoration:none}
 /* The header's tools right of the breadcrumb: the inspector switch and the theme switch (GUIDANCE.md §6, §12), which the renderer adds to the header. */
 .systools{float:right;display:flex;gap:6px;align-items:center;margin:14px 0 4px 12px}
-/* The header's switches (GUIDANCE.md §12, "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
+/* The header's switches (R-10040 (Subtyped), "Switch"; R-1116 (2. Specific elements), "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
    (role="switch", aria-checked) in the boards' neutrals, never the accent or a status colour. The theme switch's ends are ☀ light and
    ☾ night, its knob at the palette shown; the inspector switch's knob stands right, its track filled, while the inspector is shown. The
    knob slides in a short transition, and jumps under reduced motion. */
@@ -135,7 +135,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .linkbtn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:12px var(--mono);padding:5px 8px;border-radius:4px;cursor:pointer;text-align:left}
 .linkbtn:hover{border-color:var(--ink)}
 .tchip{display:inline-block;font:11px var(--mono);padding:3px 6px;border:1px solid var(--line);border-radius:3px;margin:2px 4px 0 0;color:var(--ink-2)}
-.tchip.server{border-left:3px solid var(--server)}.tchip.client{border-left:3px solid var(--client)}
+.tchip.server{border-left:3px solid var(--server)}.tchip.client{border-left:3px solid var(--client)}.tchip.wire{border-left:3px solid var(--wire)}
 /* Legends. Every tab carries one .legend (the C4 tab's is .c4-legend): its colour grouping, then its line and shape encodings,
    ending with planned. check-board.js fails a tab without a visible one. */
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;font-size:12px;color:var(--ink-2)}
@@ -175,7 +175,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .node.chip .s{font-family:var(--mono);font-size:8.5px}
 .node.sel rect{stroke:var(--on);stroke-width:3}
 
-/* datagram flow svg */
+/* decision path svg */
 .fnode{cursor:default}
 .fnode rect,.fnode polygon{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
 .fnode.t rect{fill:var(--surface-2)}
@@ -343,6 +343,49 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .states rect.planned{stroke-dasharray:6 4;opacity:.6}
 .states line,.states path{stroke:var(--ink-2);stroke-width:1.5;fill:none}
 
+/* system types and adoption states (system/RULES.md §7): a state's glyph and word in the neutral ramp; delinquent alone marked in the warning
+   colour, under its word and behind its glyph, the text kept in the ink */
+.st-state{display:inline-flex;gap:4px;align-items:baseline;font:600 11.5px/1.3 var(--mono);color:var(--ink);white-space:nowrap}
+.st-state i{font-style:normal;color:var(--ink-2)}
+.st-state.warn{border-bottom:2px solid var(--warning)}
+.st-state.warn i{background:color-mix(in srgb,var(--warning) 35%,transparent);border-radius:3px;padding:0 2px;color:var(--ink)}
+/* in a Legend, the state keeps its own look: its glyph is text, not one of the Legend's swatches (.legend i) */
+.legend .st-state{gap:4px;align-items:baseline}
+.legend .st-state i{display:inline;width:auto;height:auto;border:0}
+.legend .st-state:not(.warn) i{background:none;border-radius:0}
+.st-facts{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.st-facts dt{font:11px/1.5 var(--mono);color:var(--muted)}
+.st-facts dd{margin:0;color:var(--ink)}
+.st-rows{width:100%;border-collapse:collapse;font-size:12px}
+.st-rows th,.st-rows td{text-align:left;font-weight:400;padding:3px 8px 3px 0;border-top:1px solid var(--line);vertical-align:top}
+.st-rows thead th{font:11px/1.4 var(--mono);color:var(--muted);border-top:0}
+.st-typechip{font:600 11px/1 var(--mono);color:var(--ink-2)}
+
+/* A Tab of the board's own (content.json, a Tab with a body): a map's boxes in their system's colour, what is outside the repository
+   neutral, a line's weight its scope; a table row about a system ruled in its colour; how far an input is checked, a status glyph before its word */
+.body-map{min-width:640px}
+.body-map .note{font-size:10.5px;fill:var(--ink-2)}
+.dnode{cursor:pointer}
+.dnode rect{fill:color-mix(in srgb,var(--c,var(--ink-2)) 12%,var(--surface));stroke:var(--c,var(--ink-2));stroke-width:1.5}
+.dnode.lib rect{fill:var(--surface-2);stroke:var(--muted)}
+.dnode.sel rect,.dnode:focus-visible rect{stroke-width:3}
+.dnode.planned{opacity:.6}.dnode.planned rect{stroke-dasharray:6 4}
+.dnode text{fill:var(--ink);font-family:var(--sans)}
+.dnode .t{font:700 11px var(--mono)}
+.dnode .s{font-size:9.5px;fill:var(--ink-2)}
+.ddep path{stroke:var(--ink-2);stroke-width:1.8;fill:none}
+.ddep.api path{stroke-width:2.6}.ddep.impl path{stroke-width:1.2}
+.ddep.planned{opacity:.6}.ddep.planned path{stroke-dasharray:6 4}
+.ddep text{font-size:9px;fill:var(--ink-2);font-family:var(--mono)}
+.ddep .lbg{fill:var(--surface);stroke:none}
+.legend i.lnapi,.legend i.lnimpl{width:18px;height:0;border:0;border-top:2.6px solid var(--ink-2);border-radius:0;background:none}
+.legend i.lnimpl{border-top-width:1.2px}
+.view[data-body] .tbl tr[data-sys]>:first-child{border-left:4px solid var(--c)}
+.view[data-body] .tbl tr.planned{opacity:.6}.view[data-body] .tbl tr.planned>*{border-top-style:dashed}
+.chk{font:10px/1 var(--mono);padding:3px 6px;border-radius:3px;border:1px solid var(--line);white-space:nowrap;display:inline-block;margin:1px 0}
+.chk.ok{border-left:3px solid var(--good)}.chk.gapc{border-left:3px solid var(--serious)}.chk.none{border-left:3px solid var(--critical)}
+.chk.ok::before{content:"✓"}.chk.gapc::before{content:"!!"}.chk.none::before{content:"✕"}
+.chk:not(:empty)::before{margin-right:4px}
 /* guarantees — always visible under the tab stage, whatever tab is open; one compact titled guarantee card per guarantee */
 .guarantees{margin-top:20px}
 .guarantees>h2{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 10px}
@@ -356,6 +399,12 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .guarantee-card code{color:var(--ink)}
 .guarantee-card .gap{color:var(--muted);font-style:italic}
 .guarantee-card .badge{margin-left:2px}
+/* a planned element in a guarantee card (a card, a row, an item, a badge) is drawn as the Guarantees' legend says, dashed and faded
+   (GUIDANCE.md §1, "Line and fill encodings"; system/RULES.md §5), its dash in --muted, which shows in either theme where the hairline does not */
+.guarantee-card.planned{border-style:dashed;border-color:var(--muted);opacity:.6}
+.guarantee-card tr.planned{opacity:.6}.guarantee-card tr.planned>*{border-top:1px dashed var(--muted)}
+.guarantee-card :is(li,p,span).planned:not(.badge){opacity:.6;outline:1px dashed var(--muted);outline-offset:2px}
+.guarantees .badge.planned{border-style:dashed;border-color:var(--muted);opacity:.6}
 
 /* Wide desktop (16:9 screens, GUIDANCE.md §6): the board uses most of the window, so the C4 canvas, the thread columns, the
    lifecycle cards, the Guarantees and the Context get room; a diagram drawn to a fixed aspect grows to at most 1280 px wide, so it
@@ -380,9 +429,9 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 /* a bug is a label, not an outcome: neutral, told by its ▲ and its word (no status colour, GUIDANCE.md §1) */
 .badge.bug::before{content:"▲ ";color:var(--ink-2)}
 /* a tracking issue's chain on the roadmap (GUIDANCE.md §5): units landed of all units, and its units as a StepBar on a line of its own under
-   the roadmap item (dashboards-skill/54) */
+   the roadmap item */
 .chainprog{display:inline-flex;align-items:center;gap:6px;font:11px var(--mono);color:var(--ink-2);white-space:nowrap}
-/* The StepBar (nomenclature/ui.md, StepBar; dashboards-skill/54): the steps of a sequence in order, each a chevron with its name inside,
+/* The StepBar (docs/nomenclature/ui.md in SpartanUI, StepBar): the steps of a sequence in order, each a chevron with its name inside,
    done, current or to come. An ordered list, the current step aria-current="step", each step's state said in words to a screen reader
    (.sb-st). It stands on a line of its own and wraps inside itself at phone width, never widening the board; a long name wraps inside its
    chevron. Done: solid, the strong neutral with a faint wash; current: solid, in ink and bold; to come: dashed and muted. Each chevron is
@@ -640,55 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">MyGameTools</a> › gradle-build</div>
-  <h1>Gradle build</h1>
-  <p class="function">Builds, tests and publishes every GameTools module from one place: the wrapper and the settings, the root project that aggregates the modules' Dokka API reference into one publication, and the included <code>build-logic</code> build whose two convention plugins give each module its Kotlin setup on the Java 23 toolchain, its five package-selected set tasks with one shared lock on the game server's UDP port, and Maven Central publishing with a Dokka javadoc jar.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">Gradle</span> <b>9.7.1</b></span>
-    <span class="chip"><span class="ck">Kotlin Gradle plugin</span> <b>2.2.0</b></span>
-    <span class="chip"><span class="ck">Dokka</span> <b>2.2.0</b> · V2 mode</span>
-    <span class="chip"><span class="ck">Java toolchain</span> <b>23</b> · foojay 1.0.0</span>
-    <span class="chip"><span class="ck">visibility</span> <b>internal · repo</b></span>
-    <span class="chip"><span class="ck">publishes</span> <b>nothing</b> of its own</span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Build scripts</div><div class="v">8 files</div><div class="s">296 lines · settings, root, properties and build-logic's own; wrapper and tests apart</div></div>
-  <div class="kpi-tile"><div class="l">Plugins</div><div class="v">2 ids</div><div class="s">gametools.kotlin-library · gametools.published-library · applied by id, with no version</div></div>
-  <div class="kpi-tile"><div class="l">Set tasks</div><div class="v">5 + test</div><div class="s">selected by package · 3 of the 5 and test take the port lock · none of the 5 in check</div></div>
-  <div class="kpi-tile"><div class="l">Processes</div><div class="v">4 kinds</div><div class="s">Gradle daemon · module test JVM · build-logic test JVM · TestKit daemon · 1 one-permit lock</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">2 classes</div><div class="s">9 tests · integration · build-logic's own, run only by :build-logic:integrationTest</div></div>
-  <div class="kpi-tile"><div class="l">Workflows</div><div class="v">3</div><div class="s">9 jobs: ci.yml 5 · release.yml 2 · pages.yml 2 · 7 run ./gradlew on JDK 23</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">3</div><div class="s">none on the roadmap · 3 unscheduled · read 2026-11-30</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Processes</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Test selection</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Set task run</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership; the modules' own build files, at the bottom left, apply the plugins. Click a box for its role and files.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of the Gradle build"></svg>
-    <div class="legend"><span><i class="pub cli"></i>used by a maintainer or CI · repository build scripts</span><span><i class="cli"></i>internal · repository build scripts</span><span><i class="pub srv"></i>applied by a module · build-logic</span><span><i class="srv"></i>internal · build-logic</span><span><i class="wir"></i>internal · build-logic's own tests</span><span><i class="std"></i>a module's own build file, outside this system</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -701,175 +717,1240 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>Processes and the port lock</h2>
-    <p class="lede">The build starts no thread at a consumer's runtime: these are a build run's processes and its one lock. Click one for details.</p>
-    <div class="threads">
-      <div class="tside"><h3>Repository build · ./gradlew</h3>
-        <div class="thread client" data-t="Gradle daemon" tabindex="0" role="button"><span class="n">Gradle daemon</span><span class="pill eager">./gradlew</span><span class="r">configures the settings, build-logic and the four modules; runs the task graph</span></div>
-        <div class="thread server" data-t="module test JVM" tabindex="0" role="button"><span class="n">module test JVM</span><span class="pill lazy">per Test task</span><span class="r">a module's test or set task: the selected classes on the JUnit Platform</span></div>
-        <div class="thread server" data-t="gameServerPortsLock" tabindex="0" role="button"><span class="n">gameServerPortsLock</span><span class="pill cond">port-binding tasks</span><span class="r">build service, one permit: test, integrationTest, e2eTest and nonfunctionalTest, one at a time across every module</span></div>
-      </div>
-      <div class="tside"><h3>build-logic's tests · nested builds</h3>
-        <div class="thread wire" data-t="build-logic test JVM" tabindex="0" role="button"><span class="n">build-logic test JVM</span><span class="pill lazy">per :build-logic task</span><span class="r">build-logic's two TestKit classes on the JUnit Platform</span></div>
-        <div class="thread wire" data-t="TestKit daemon" tabindex="0" role="button"><span class="n">TestKit daemon</span><span class="pill cond">integrationTest only</span><span class="r">the nested Gradle builds: the real repository, and throwaway projects</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bc"></i>repository build scripts</span><span><i class="bs"></i>build-logic</span><span><i class="bw"></i>build-logic's own tests</span><span><span class="pill eager">./gradlew</span>started by every run</span><span><span class="pill lazy">per …</span>started when a task needs it</span><span><span class="pill cond">only …</span>only under a condition</span><span><i class="dot"></i>runs that work (table below)</span></div>
-    <h2 style="margin-top:16px">Which process runs what</h2>
-    <p class="lede">Read from the build scripts and build-logic's two test classes.</p>
-    <div class="scroll"><table class="matrix">
-      <thead><tr><th>Work</th><th>Gradle daemon</th><th>Module test JVM</th><th>build-logic test JVM</th><th>TestKit daemon</th></tr></thead>
-      <tbody>
-        <tr><td>Configuring the settings, build-logic and the four modules</td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
-        <tr><td>A module's <code>test</code> or set task: its test bodies</td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-        <tr><td><code>:build-logic:integrationTest</code>: the two TestKit classes</td><td></td><td></td><td><span class="dot"></span></td><td></td></tr>
-        <tr><td>The nested builds those classes start: the repository's umbrella and module jars, and the throwaway projects</td><td></td><td></td><td></td><td><span class="dot"></span></td></tr>
-        <tr><td><code>dokkaGeneratePublicationHtml</code>, the jars, the umbrella's two guards in <code>check</code></td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
-        <tr><td><code>publishAndReleaseToMavenCentral</code> and the signing of each publication</td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
-      </tbody>
-    </table></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Which tests a task runs</h2>
-    <p class="lede">Pick a task and a test class; the path Gradle takes lights up. Two variants: a module's tasks, and build-logic's own.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Test selection decision path"></svg>
+    <template data-content="datagrams-path"></template>
+    <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>How <code>./gradlew integrationTest</code> configures and runs a module's set task</h2>
-    <p class="lede">From the wrapper to gametools-net's integration tests, through the included build. Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Set task run sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
+    <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and rules</h2>
-    <p class="lede">The order a build configures in, the path from source to a release, and the rules the scripts hold to.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>Configuration order <small>every <code>./gradlew</code> run</small></h3>
-        <ol class="steps"><li>the wrapper starts Gradle 9.7.1</li><li>settings: <code>pluginManagement</code> resolves from the Plugin Portal and Maven Central and names Kotlin 2.2.0, serialization 2.2.0 and Dokka 2.2.0</li><li>the foojay resolver 1.0.0 · dependencies from Maven Central · root project <code>MyGameTools</code></li><li><code>includeBuild("build-logic")</code> · include the four modules</li><li>root: the two Kotlin plugins <code>apply false</code>, Dokka, <code>dokka(project(…))</code> for core, net and world</li><li>a module requests <code>gametools.published-library</code>: build-logic compiles, then is cached</li><li>the plugin applies <code>gametools.kotlin-library</code>: Kotlin/JVM on toolchain 23, the shared api, the port lock, the five set tasks</li><li>then Dokka, vanniktech's publishing, the shared POM and theme</li><li>the module's own lines: its dependencies, coordinates and POM name, its Dokka source link</li></ol>
-        <div class="callout"><b>Plugin versions live in two files.</b> <code>settings.gradle.kts</code> names Kotlin, serialization and Dokka at 2.2.0 for the root and the modules; <code>build-logic/build.gradle.kts</code> repeats them as plugin markers, with vanniktech 0.36.0. The settings' comment says the three stay on one version, matching the markers; <span class="gap">no test or task checks that they agree.</span></div></div>
-      <div class="card"><h3>Source to release <small>the path every module takes</small></h3>
-        <ol class="steps"><li class="ph2">compile with the Java 23 toolchain</li><li class="ph2"><code>test</code>, in <code>check</code>: every class</li><li class="ph2">the five set tasks, on demand and in CI</li><li class="ph2"><code>dokkaGeneratePublicationHtml</code>: each module's javadoc jar; the root's aggregated reference</li><li class="ph2">the umbrella's <code>check</code>: its two jar guards</li><li class="ph3">a <code>v*</code> tag: <code>release.yml</code> runs <code>./gradlew build</code>, then cuts the GitHub Release</li><li class="ph3"><code>publishAndReleaseToMavenCentral</code>, by hand: signed</li></ol>
-        <div class="callout"><b>CI checks, release publishes nothing.</b> <code>ci.yml</code> runs five jobs on a push or pull request to master: the component and deterministic sets, the three port-binding sets, the Dokka task, <code>assemble</code> with the umbrella's two guards, and <code>:build-logic:integrationTest</code>. <code>release.yml</code>'s comment says publishing to Maven Central is run by hand; <code>pages.yml</code> deploys the project site with the aggregated reference at <code>/api/</code>.</div></div>
-      <div class="card ph2"><h3>Rules the scripts hold to</h3>
-        <div class="callout"><b>Set tasks select by package</b> <code>com.spartanlabs.gaming.testing.&lt;set&gt;.*</code> over the module's test source set; none is part of <code>check</code>, and each passes when nothing matches (<code>isFailOnNoMatchingTests = false</code>). <code>test</code> runs every class.</div>
-        <div class="callout"><b>One permit for the game server's port.</b> <code>gameServerPortsLock</code> is registered once per build (<code>registerIfAbsent</code>, <code>maxParallelUsages = 1</code>); <code>test</code>, <code>integrationTest</code>, <code>e2eTest</code> and <code>nonfunctionalTest</code> use it, in every module, so no two of them run at once. <code>componentTest</code> and <code>deterministicTest</code> do not take it.</div>
-        <div class="callout"><b>One plugin classloader for Dokka.</b> The root applies the Kotlin and serialization plugins with <code>apply false</code>, so every module shares one plugin classloader with Dokka; the root's comment says Dokka otherwise renders an empty site.</div>
-        <div class="callout"><b>build-logic's TestKit classes run only when named.</b> Its <code>test</code> task excludes <code>gametools.testing.integration.*</code>, which holds both classes, and passes with nothing left; <code>:build-logic:integrationTest</code> runs them with a 15-minute timeout and the repository root as a system property. <code>./gradlew build</code> runs neither.</div>
-        <div class="callout"><b>The version lives in each module's <code>coordinates(…)</code>,</b> 5.1.0 in all four: no root, <code>gradle.properties</code> or plugin sets one, and every module releases together on one version.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>configure · creation</span><span><i class="ph2"></i>build and verify · the rules that hold</span><span><i class="ph3"></i>release</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
   <div class="insp-head"><h2>Inspector</h2><button class="hide-button" id="inspector-hide" type="button" aria-controls="inspector" aria-label="Hide the inspector"><svg class="hide-eye" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M1.5 8s2.4-4.5 6.5-4.5 6.5 4.5 6.5 4.5-2.4 4.5-6.5 4.5S1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 2.5l11 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="hide-word">Hide</span></button></div>
-  <div id="insp-body"><p>Select a component, C4 element, process, decision or sequence step to see its details here.</p></div>
+  <div id="insp-body"><p>Select a component, a C4 element, a thread, a decision or a sequence step to see its details here.</p></div>
 </aside>
 </div>
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul>
-        <li>A failing compile or test fails its task and the build; nothing in the build retries a test.</li>
-        <li>A set task passes when it selects nothing; so does build-logic's <code>test</code>, which has nothing left after its exclusion. <code>:build-logic:integrationTest</code> fails after 15 minutes.</li>
-        <li>The umbrella's two guards, in its <code>check</code>, fail the build when its sources or javadoc jar has regressed to empty.</li>
-        <li>The port-binding tests fail with <code>java.net.BindException</code> when another process holds the common UDP port: an environment problem, as <code>CONTRIBUTING.md</code> says.</li>
-        <li>The wrapper does not retry its download (<code>retries=0</code>). <span class="gap">Whether a broken KDoc link fails the Dokka task is not set in the build: no <code>failOnWarning</code> is configured.</span></li>
-      </ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul>
-        <li>For a module's build file: the plugin ids <code>gametools.published-library</code> (all four modules) and <code>gametools.kotlin-library</code> (for a module that is not published; none applies it alone).</li>
-        <li>A module adds its own dependencies, <code>coordinates(…)</code>, POM name and description, and Dokka source link; gametools-core and gametools-world opt their test compilation into <code>ExperimentalGameToolsApi</code>.</li>
-        <li><code>GameServerPortsLock</code>, an abstract build service in the default package; a task takes it with <code>usesService(…)</code> on the registered <code>gameServerPortsLock</code>.</li>
-        <li>Unpublished, used only inside this repository: no stability tier or opt-in marker is marked on any of it.</li>
-      </ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>2 classes · build-logic</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">2</span>
-      </div>
-      <p>9 tests in <code>gametools.testing.integration</code>: <code>UmbrellaArtifactAggregationTest</code> (6) and <code>UmbrellaVerifyTaskContractTest</code> (3), run only by <code>./gradlew :build-logic:integrationTest</code> and CI's build-logic job; the report is written under <code>build-logic/build/reports/tests/</code>, which CI uploads on a failure. The modules' own tests run through the five set tasks this build registers and are counted on their boards. <span class="gap">build-logic has no test in any other set: its plugins are exercised only by the nested build of the real repository's documentation jars, and no test covers the set tasks' selection or the port lock.</span></p></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul>
-        <li>The build has no version; it publishes nothing of its own. Each module's version lives only in its <code>coordinates(…)</code>: 5.1.0 in all four, released together.</li>
-        <li>Every module compiles on the Java 23 toolchain, which foojay 1.0.0 resolves; no other JVM target is set. <code>CONTRIBUTING.md</code> says the build requires JDK 23.</li>
-        <li>Checked: nothing of the modules' binary surface. No ABI dump and no explicit-API mode is configured.</li>
-        <li>Gradle 9.7.1 · Kotlin Gradle plugin 2.2.0 · Dokka 2.2.0 · vanniktech 0.36.0 · foojay 1.0.0; build-logic's tests take JUnit 5.11.4. Dependabot proposes Gradle and Actions updates weekly.</li>
-      </ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul>
-        <li>No runtime threads: build-logic is never on a module's runtime classpath.</li>
-        <li><code>gameServerPortsLock</code> (one permit) runs every module's <code>test</code>, <code>integrationTest</code>, <code>e2eTest</code> and <code>nonfunctionalTest</code> one at a time, so no two bind the common UDP port at once.</li>
-        <li><code>componentTest</code> and <code>deterministicTest</code> bind no port and take no lock.</li>
-      </ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul>
-        <li>Nothing a module or a consumer holds.</li>
-        <li>A stray game server or an earlier test run that still holds the common UDP port must be stopped before the port-binding sets are run again.</li>
-        <li>The aggregation test leaves the jars it builds under each module's <code>build/libs</code>; the contract test's throwaway projects sit in JUnit temporary directories. <span class="gap">No TestKit directory is configured, so the nested builds use GradleRunner's default.</span></li>
-      </ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul>
-        <li>Who consumes it: this repository only (visibility internal · repo).</li>
-        <li>Nothing from the build itself: build-logic is never published.</li>
-        <li>Through <code>gametools.kotlin-library</code>, every module's api carries <code>io.github.spartanlaboratories:GeneralTools:2.2.0</code>, <code>kotlinx-serialization-json:1.7.3</code> and <code>slf4j-api:2.0.16</code>, and the Kotlin standard library of the 2.2.0 plugin.</li>
-        <li>Test-only, from the plugin: <code>kotlin-test</code> and <code>logback-classic:1.5.18</code>. A module's own api (gametools-core, WebTools 2.0.0c) is its own build file's.</li>
-      </ul></div>
-    <div class="guarantee-card"><h3>Releasing</h3>
-      <ul>
-        <li><code>publishToMavenCentral()</code> with <code>signAllPublications()</code>: every publication is signed.</li>
-        <li>Each module ships a sources jar and a javadoc jar built from its own Dokka output; the umbrella's fold in the three modules'.</li>
-        <li>Publishing runs by hand, <code>./gradlew publishAndReleaseToMavenCentral</code>, as <code>release.yml</code>'s comment says; on a <code>v*</code> tag that workflow only runs <code>./gradlew build</code> and cuts the GitHub Release.</li>
-        <li>No Maven Central credentials or signing key are in the repository. gametools-world, at 5.1.0, is not published yet.</li>
-      </ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>no item · the tracking issues and the roadmap document · 2026-11-30</small></h3>
-      <p class="more">No roadmap item claims an issue that touches the build. The modules the roadmap document's Phases 2 to 6 name (gametools-combat, gametools-session and gametools-protocol, gametools-ai, gametools-persistence, gametools-abilities and gametools-items) would join this build as gametools-world did: an <code>include</code> in the settings and a build file that applies a convention plugin (<code>CONTRIBUTING.md</code>, Module layout).</p></div>
-    <div class="card"><h3>Unscheduled issues <small>3 open · 2026-11-30</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLabsGaming/MyGameTools/issues/133" target="_blank" rel="noopener">#133</a><span><a data-board="133">Define test Level 1 as process-only and add a selective Level-5 testing.uat level</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLabsGaming/MyGameTools/issues/146" target="_blank" rel="noopener">#146</a><span><a data-board="146">Log through kotlin-logging instead of slf4j directly</a></span><span class="tags"><span class="badge">open</span></span></li>
-        <li><a href="https://github.com/SpartanLabsGaming/MyGameTools/issues/147" target="_blank" rel="noopener">#147</a><span><a data-board="147">Set a Java floor apart from the toolchain</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul>
-      <p class="more"><a data-issue="146">#146</a> touches gametools-core and gametools-net too. Two open issues on the CI workflows, which are no system of the registry, are on the <a href="../index.html">repository state board</a>.</p></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="../../plans/32-module-split/plan.md">Module split plan</a> — §2.2, the Gradle structure: build-logic's convention plugins in place of a root <code>subprojects</code> block; §2.4, the Dokka multi-module aggregation</li>
-        <li><a href="../../plans/40-umbrella-empty-sources-jar/plan.md">Umbrella documentation jars plan</a> (<a data-issue="40">#40</a>) — §2.0, the one plugin classloader for Dokka; the umbrella's two guards and build-logic's TestKit coverage</li>
-        <li><a href="../../../CONTRIBUTING.md">CONTRIBUTING.md</a> — "Module layout", "Running the build and tests" and "Versioning": the commands, the port lock, one version for every module</li>
-        <li><a href="../../../README.md">README</a> — "Testing", "Building &amp; Documentation" and "Tech Stack"</li>
-        <li><a href="../../framework-vision-and-roadmap.md">Roadmap</a> — §2.1, the target module layout; §3, the phases</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it · the modules it builds: <a href="../gametools-core/index.html">gametools-core</a>, <a href="../gametools-net/index.html">gametools-net</a>, <a href="../gametools-world/index.html">gametools-world</a>, and the umbrella on the <a href="../index.html">repository state board</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.<!-- Divergences from the system template: none in its CSS, Tab set or renderer. What the board fills in names a build's facts:
-     1. The core tabs are named for what they show: "Processes" (the Threads tab: the build starts no runtime thread, so it lists a build run's processes and its one build-service lock, with a "which process runs what" matrix), "Test selection" (the decision path, two variants: a module's tasks and build-logic's own) and "Set task run" (the sequence).
-     2. The KPI Tiles count a build's facts: build scripts, plugins, set tasks, processes, tests, workflows.
-     3. An eighth guarantee card, "Releasing": what a publish does and needs.
-     4. The structure map draws the four modules' own build files, dotted, outside this system, because they are where the plugins are applied.
-     Nothing is removed. --></footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/1",
+  "kind": "system",
+  "key": "gradle-build",
+  "header": {
+    "trail": "[MyGameTools](at:docs/dashboards) › gradle-build",
+    "name": "Gradle build",
+    "function": "Builds, tests and publishes every GameTools module from one place: the wrapper and the settings, the root project that aggregates the modules' Dokka API reference into one publication, and the included `build-logic` build whose two convention plugins give each module its Kotlin setup on the Java 23 toolchain, its five package-selected set tasks with one shared lock on the game server's UDP port, and Maven Central publishing with a Dokka javadoc jar.",
+    "chips": [
+      {"from": "version"},
+      {"key": "gradle", "label": "Gradle", "value": "**9.7.1**"},
+      {"key": "kotlin-gradle-plugin", "label": "Kotlin Gradle plugin", "value": "**2.2.0**"},
+      {"key": "dokka", "label": "Dokka", "value": "**2.2.0** · V2 mode"},
+      {"key": "java-toolchain", "label": "Java toolchain", "value": "**23** · foojay 1.0.0"},
+      {"key": "visibility", "label": "visibility", "value": "**internal · repo**"},
+      {"key": "publishes", "label": "publishes", "value": "**nothing** of its own"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {
+      "key": "build-scripts",
+      "label": "Build scripts",
+      "value": "8 files",
+      "note": "296 lines · settings, root, properties and build-logic's own; wrapper and tests apart"
+    },
+    {"key": "plugins", "label": "Plugins", "value": "2 ids", "note": "gametools.kotlin-library · gametools.published-library · applied by id, with no version"},
+    {
+      "key": "set-tasks",
+      "label": "Set tasks",
+      "value": "5 + test",
+      "note": "selected by package · 3 of the 5 and test take the port lock · none of the 5 in check"
+    },
+    {
+      "key": "processes",
+      "label": "Processes",
+      "value": "4 kinds",
+      "note": "Gradle daemon · module test JVM · build-logic test JVM · TestKit daemon · 1 one-permit lock"
+    },
+    {"key": "tests", "label": "Tests", "value": "2 classes", "note": "9 tests · integration · build-logic's own, run only by :build-logic:integrationTest"},
+    {"key": "workflows", "label": "Workflows", "value": "3", "note": "9 jobs: ci.yml 5 · release.yml 2 · pages.yml 2 · 7 run ./gradlew on JDK 23"},
+    {"key": "open-issues", "label": "Open issues", "value": "3", "note": "none on the roadmap · 3 unscheduled · read 2026-11-30"}
+  ],
+  "sides": {
+    "server": "build-logic",
+    "client": "repository build scripts",
+    "wire": "build-logic's own tests",
+    "consumer": "the maintainer",
+    "external": "outside the build: the modules, Maven Central"
+  },
+  "tabs": [
+    {
+      "key": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership; the modules' own build files, at the bottom left, apply the plugins. Click a box for its role and files.",
+      "alt": "Component map of the Gradle build",
+      "map": {
+        "h": 530,
+        "lanes": [
+          {"key": "repository-build-scripts", "text": "REPOSITORY BUILD SCRIPTS", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"key": "included-build", "text": "INCLUDED BUILD", "at": {"x": 960, "y": 44}, "align": "end"},
+          {"key": "modules-own-build-files", "text": "THE MODULES' OWN BUILD FILES", "at": {"x": 40, "y": 330}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "key": "outside-this-system-ci-ci",
+            "at": {"x": 40, "y": 482},
+            "lines": [
+              "Outside this system, CI: ci.yml's five jobs run the set tasks, the Dokka task, assemble with the umbrella's two guards and :build-logic:integrationTest;",
+              "release.yml builds a v* tag and cuts the GitHub Release; pages.yml deploys the aggregated reference. Publishing to Maven Central is run by hand."
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "wrapper",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 56,
+            "w": 182,
+            "h": 50,
+            "t": "Gradle wrapper",
+            "s": ["Gradle 9.7.1", "gradlew · gradlew.bat"],
+            "d": {
+              "role": "gradlew, gradlew.bat and gradle/wrapper pin Gradle 9.7.1 (gradle-9.7.1-bin), with a 10-second network timeout, no download retry and the distribution URL validated. A maintainer and every CI job that builds run it.",
+              "vis": "internal · build script",
+              "files": ["gradle/wrapper/gradle-wrapper.properties", "gradlew", "gradlew.bat"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "gradleProps",
+            "side": "client",
+            "vis": "int",
+            "x": 238,
+            "y": 56,
+            "w": 182,
+            "h": 50,
+            "t": "gradle.properties",
+            "s": ["code style official", "Dokka V2 plugin mode"],
+            "d": {
+              "role": "Sets kotlin.code.style=official and opts into Dokka 2's rewritten V2 Gradle plugin (the dokka { } DSL and its dokkaGenerate tasks), with its warning off. It sets no version, group or Gradle option.",
+              "vis": "internal · build script",
+              "files": ["gradle.properties"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "settings",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 118,
+            "w": 380,
+            "h": 50,
+            "t": "settings.gradle.kts",
+            "s": ["plugin versions once · foojay 1.0.0 · Maven Central", "includeBuild(build-logic) · 4 modules"],
+            "d": {
+              "role": "Its pluginManagement resolves from the Gradle Plugin Portal and Maven Central and names org.jetbrains.kotlin.jvm, the serialization plugin and Dokka at 2.2.0, so the root and the modules apply them with no version; its comment says the three stay on one version, matching build-logic's markers. It applies foojay-resolver-convention 1.0.0, which resolves the Java toolchain, resolves every module's dependencies from Maven Central, names the root project MyGameTools, includes build-logic and includes gametools-core, gametools-net, gametools-world and the gametools umbrella.",
+              "vis": "internal · build script",
+              "files": ["settings.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "root",
+            "side": "client",
+            "vis": "int",
+            "x": 40,
+            "y": 180,
+            "w": 380,
+            "h": 50,
+            "t": "build.gradle.kts (root)",
+            "s": ["Kotlin plugins apply false · Dokka", "no source · aggregates core, net, world"],
+            "d": {
+              "role": "The root project holds no source and exists to aggregate the modules' API reference. It applies the Kotlin/JVM and serialization plugins with apply false, only so every module shares one plugin classloader with Dokka (its comment: otherwise each module's Dokka renders an empty site), and Dokka itself; declares dokka(project(...)) for gametools-core, gametools-net and gametools-world; names the publication GameTools and themes it with docs/dokka/styles/dokka-styles.css, the two brand logos and a footer. No subprojects block, no group or version.",
+              "vis": "internal · build script",
+              "files": ["build.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "apiDocs",
+            "side": "client",
+            "vis": "pub",
+            "x": 40,
+            "y": 242,
+            "w": 380,
+            "h": 50,
+            "t": "API reference",
+            "s": ["dokkaGeneratePublicationHtml · Dokka 2.2.0", "each module's javadoc jar · one aggregated site"],
+            "d": {
+              "role": "Dokka 2.2.0, in its V2 plugin mode, runs on each published module, applied by gametools.published-library and themed the same way; that output is the module's javadoc jar. At the root, dokkaGeneratePublicationHtml aggregates the three content modules into one publication, which pages.yml copies under /api/ of the project site and ci.yml's docs job builds on every push and pull request to master. The umbrella suppresses its own source sets and folds the three modules' pages into its javadoc jar.",
+              "vis": "public · Gradle tasks · build output",
+              "files": ["build.gradle.kts", "build-logic/src/main/kotlin/gametools.published-library.gradle.kts", "gradle.properties"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "coreB",
+            "side": "client",
+            "vis": "int",
+            "kind": "standalone",
+            "x": 40,
+            "y": 342,
+            "w": 182,
+            "h": 44,
+            "t": "gametools-core",
+            "s": "published-library · 5.1.0",
+            "d": {
+              "role": "gametools-core's own build file, outside this system: it applies id(\"gametools.published-library\"), sets its coordinates io.github.spartanlabsgaming:gametools-core:5.1.0 and its POM name, opts its test compilation into ExperimentalGameToolsApi and sets its Dokka source link.",
+              "vis": "owned by gametools-core",
+              "files": ["gametools-core/build.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "netB",
+            "side": "client",
+            "vis": "int",
+            "kind": "standalone",
+            "x": 238,
+            "y": 342,
+            "w": 182,
+            "h": 44,
+            "t": "gametools-net",
+            "s": "+ core, WebTools 2.0.0c",
+            "d": {
+              "role": "gametools-net's own build file, outside this system: it applies id(\"gametools.published-library\"), adds gametools-core and io.github.spartanlaboratories:WebTools:2.0.0c as api, sets its coordinates at 5.1.0 and its POM name, and sets its Dokka source link.",
+              "vis": "owned by gametools-net",
+              "files": ["gametools-net/build.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "worldB",
+            "side": "client",
+            "vis": "int",
+            "kind": "standalone",
+            "x": 40,
+            "y": 396,
+            "w": 182,
+            "h": 44,
+            "t": "gametools-world",
+            "s": "+ core · 5.1.0 unreleased",
+            "d": {
+              "role": "gametools-world's own build file, outside this system: it applies id(\"gametools.published-library\"), adds gametools-core as api, sets its coordinates at 5.1.0 (not published yet) and its POM name, opts its test compilation into ExperimentalGameToolsApi and sets its Dokka source link.",
+              "vis": "owned by gametools-world",
+              "files": ["gametools-world/build.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "umbB",
+            "side": "client",
+            "vis": "int",
+            "kind": "standalone",
+            "x": 238,
+            "y": 396,
+            "w": 182,
+            "h": 44,
+            "t": "gametools (umbrella)",
+            "s": "folds sources, docs · 2 guards",
+            "d": {
+              "role": "The umbrella's own build file, outside this system: it applies id(\"gametools.published-library\"), re-exports the three modules through api, folds their sources archives into its sources jar and their Dokka pages into its javadoc jar, and adds verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar to its check. build-logic's TestKit tests build and check these jars.",
+              "vis": "owned by the umbrella",
+              "files": ["gametools/build.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "logic",
+            "side": "server",
+            "vis": "int",
+            "container": true,
+            "x": 460,
+            "y": 56,
+            "w": 500,
+            "h": 400,
+            "t": "build-logic",
+            "s": "included build · kotlin-dsl · never published",
+            "d": {
+              "role": "An included build, standalone, with its own settings: it resolves from Maven Central and the Gradle Plugin Portal, and its precompiled script plugins and GameServerPortsLock sit in the default package. It compiles when a module first requests one of its plugins and is cached afterwards. It is never published and never on a module's runtime classpath.",
+              "vis": "internal · included build",
+              "files": ["build-logic/settings.gradle.kts", "build-logic/build.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "logicBuild",
+            "side": "server",
+            "vis": "int",
+            "x": 476,
+            "y": 100,
+            "w": 468,
+            "h": 50,
+            "t": "build-logic/build.gradle.kts",
+            "s": ["4 plugin markers · JUnit 5.11.4 · Gradle TestKit", "integrationTest, 15 min · test excludes its classes"],
+            "d": {
+              "role": "A kotlin-dsl build. Its dependencies are the plugin markers of Kotlin/JVM 2.2.0, the serialization plugin 2.2.0, vanniktech maven-publish 0.36.0 and Dokka 2.2.0 at literal versions, so the convention plugins apply them by id; for its tests, JUnit 5.11.4 through its BOM and Gradle TestKit. It registers integrationTest (selecting gametools.testing.integration.*, passing on an empty match, the repository root as the gametools.repoRoot system property, a 15-minute timeout) and makes test exclude that package, so ./gradlew build never starts a nested build.",
+              "vis": "internal · build script",
+              "files": ["build-logic/build.gradle.kts", "build-logic/settings.gradle.kts"],
+              "threads": ["Gradle daemon", "build-logic test JVM"]
+            }
+          },
+          {
+            "id": "kotlinLib",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 476,
+            "y": 162,
+            "w": 468,
+            "h": 134,
+            "t": "gametools.kotlin-library",
+            "s": "Kotlin/JVM 2.2.0 · serialization · toolchain 23 · shared api",
+            "d": {
+              "role": "Applies java-library, Kotlin/JVM and the serialization plugin, and sets jvmToolchain(23). Puts GeneralTools 2.2.0, kotlinx-serialization-json 1.7.3 and slf4j-api 2.0.16 on every module's api, and kotlin-test and logback-classic 1.5.18 on its tests. Registers gameServerPortsLock, puts test on the JUnit Platform with that lock, and registers the five set tasks. Its header says it can be applied alone to a module that is not published; no module does.",
+              "vis": "public · plugin id",
+              "files": ["build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts"],
+              "threads": ["Gradle daemon", "module test JVM", "gameServerPortsLock"]
+            }
+          },
+          {
+            "id": "setTasks",
+            "side": "server",
+            "vis": "pub",
+            "x": 492,
+            "y": 206,
+            "w": 250,
+            "h": 78,
+            "t": "five set tasks",
+            "s": ["componentTest · integrationTest", "deterministicTest · e2eTest", "nonfunctionalTest", "by package · none in check"],
+            "d": {
+              "role": "registerLevelTest registers one Test task per set, in the verification group, over the module's test source set and on the JUnit Platform: each selects com.spartanlabs.gaming.testing.<set>.* and passes when nothing matches. integrationTest, e2eTest and nonfunctionalTest bind the game server's port and use gameServerPortsLock; componentTest and deterministicTest do not. None is added to check. Their descriptions still number the sets; the sets are component, integration, deterministic, e2e and nonfunctional.",
+              "vis": "public · Gradle tasks",
+              "files": ["build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts"],
+              "threads": ["module test JVM", "gameServerPortsLock"]
+            }
+          },
+          {
+            "id": "portsLock",
+            "side": "server",
+            "vis": "int",
+            "x": 754,
+            "y": 206,
+            "w": 174,
+            "h": 78,
+            "t": "GameServerPortsLock",
+            "s": ["gameServerPortsLock", "one permit · test and", "3 set tasks use it"],
+            "d": {
+              "role": "An abstract BuildService with no parameters; its KDoc: every test task that starts a GameServer binds the one fixed common UDP port, so no two may run at the same time. gametools.kotlin-library registers it once per build with registerIfAbsent and maxParallelUsages = 1; test, integrationTest, e2eTest and nonfunctionalTest declare usesService, so Gradle runs them one at a time across every module.",
+              "vis": "internal · Kotlin class · default package",
+              "files": ["build-logic/src/main/kotlin/GameServerPortsLock.kt", "build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts"],
+              "threads": ["gameServerPortsLock"]
+            }
+          },
+          {
+            "id": "published",
+            "side": "server",
+            "vis": "pub",
+            "x": 476,
+            "y": 308,
+            "w": 468,
+            "h": 50,
+            "t": "gametools.published-library",
+            "s": ["applies kotlin-library · Dokka 2.2.0 · vanniktech 0.36.0", "Central · signed · sources and javadoc jars · shared POM"],
+            "d": {
+              "role": "Applies gametools.kotlin-library, Dokka and com.vanniktech.maven.publish: publishToMavenCentral(), signAllPublications(), and a JavaLibrary platform whose javadoc jar is the module's dokkaGeneratePublicationHtml output, with a sources jar. Sets the shared POM (inception year, URL, the Apache 2.0 licence, the developer, the SCM) and the Dokka theme, from the root project's files. Each module adds its own coordinates, POM name and description, and Dokka source link. All four modules apply it.",
+              "vis": "public · plugin id",
+              "files": ["build-logic/src/main/kotlin/gametools.published-library.gradle.kts"],
+              "threads": ["Gradle daemon"]
+            }
+          },
+          {
+            "id": "testkit",
+            "side": "wire",
+            "vis": "int",
+            "x": 476,
+            "y": 370,
+            "w": 468,
+            "h": 74,
+            "t": "TestKit tests · 2 classes · 9 tests",
+            "s": [
+              "gametools.testing.integration",
+              "UmbrellaArtifactAggregationTest · 6: the real repository",
+              "UmbrellaVerifyTaskContractTest · 3: throwaway projects"
+            ],
+            "d": {
+              "role": "UmbrellaArtifactAggregationTest runs one nested build of the real repository (sourcesJar and dokkaJavadocJar of the umbrella, dokkaJavadocJar of gametools-core and gametools-net, and the umbrella's two guards) and reads the jars under each module's build/libs. UmbrellaVerifyTaskContractTest builds throwaway projects in temporary directories that prove each guard fails on an empty or chrome-only jar, and fails when the umbrella's build file no longer holds the guards' contract text. Only :build-logic:integrationTest runs them.",
+              "vis": "internal · test sources",
+              "files": [
+                "build-logic/src/test/kotlin/gametools/testing/integration/UmbrellaArtifactAggregationTest.kt",
+                "build-logic/src/test/kotlin/gametools/testing/integration/UmbrellaVerifyTaskContractTest.kt"
+              ],
+              "threads": ["build-logic test JVM", "TestKit daemon"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"key": "used-by-maintainer-or-ci", "mark": {"side": "client", "visibility": "public"}, "text": "used by a maintainer or CI · repository build scripts"},
+        {"key": "internal-repository-build-scripts", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · repository build scripts"},
+        {"key": "applied-by-module-build-logic", "mark": {"side": "server", "visibility": "public"}, "text": "applied by a module · build-logic"},
+        {"key": "internal-build-logic", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · build-logic"},
+        {"key": "internal-build-logic-s-own", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · build-logic's own tests"},
+        {"key": "module-s-own-build-file", "mark": {"shape": "standalone"}, "text": "a module's own build file, outside this system"}
+      ]
+    },
+    {
+      "key": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "wrapper": "gametools.build.wrapper",
+        "gradleProps": "gametools.build.gradleProps",
+        "settings": "gametools.build.settings",
+        "root": "gametools.build.root",
+        "apiDocs": "gametools.build.apiDocs",
+        "logic": "gametools.build.logicBuild",
+        "logicBuild": "gametools.build.logicBuild",
+        "kotlinLib": "gametools.build.kotlinLibrary",
+        "setTasks": "gametools.build.setTasks",
+        "portsLock": "gametools.build.portsLock",
+        "published": "gametools.build.publishedLibrary",
+        "testkit": "gametools.build.testkit",
+        "coreB": "gametools.core",
+        "netB": "gametools.net",
+        "worldB": "gametools.world",
+        "umbB": "gametools.umbrella"
+      }
+    },
+    {
+      "key": "threads",
+      "label": "Processes",
+      "title": "Processes and the port lock",
+      "lede": "The build starts no thread at a consumer's runtime: these are a build run's processes and its one lock. Click one for details.",
+      "groups": [
+        {"key": "repository-build-gradlew", "title": "Repository build · ./gradlew", "threads": ["Gradle daemon", "module test JVM", "gameServerPortsLock"]},
+        {"key": "build-logic-s-tests-nested", "title": "build-logic's tests · nested builds", "threads": ["build-logic test JVM", "TestKit daemon"]}
+      ],
+      "threads": [
+        {
+          "name": "Gradle daemon",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "when ./gradlew runs: the wrapper starts Gradle 9.7.1, or reuses a running daemon",
+          "runs": "configures the settings, build-logic (compiling it on first use) and the four modules; runs the task graph: compiling, the jars, Dokka, the umbrella's guards, signing and publishing.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "eager", "word": "./gradlew"},
+          "short": "configures the settings, build-logic and the four modules; runs the task graph"
+        },
+        {
+          "name": "module test JVM",
+          "side": "server",
+          "kind": "process",
+          "daemon": false,
+          "created": "when a module's test or set task runs: Gradle's test worker for that task",
+          "runs": "the selected classes of that module on the JUnit Platform, with kotlin-test and logback-classic on the classpath.",
+          "sends": [],
+          "note": "test, integrationTest, e2eTest and nonfunctionalTest hold gameServerPortsLock while they run.",
+          "start": {"kind": "lazy", "word": "per Test task"},
+          "short": "a module's test or set task: the selected classes on the JUnit Platform"
+        },
+        {
+          "name": "gameServerPortsLock",
+          "side": "server",
+          "kind": "build service",
+          "daemon": false,
+          "created": "at configuration, once per build, by gametools.kotlin-library (registerIfAbsent)",
+          "runs": "nothing itself: a BuildService with maxParallelUsages = 1 that every module's test, integrationTest, e2eTest and nonfunctionalTest use, so Gradle never runs two of them at once and none hits a BindException on the common UDP port.",
+          "sends": [],
+          "note": "componentTest and deterministicTest do not use it.",
+          "start": {"kind": "cond", "word": "port-binding tasks"},
+          "short": "build service, one permit: test, integrationTest, e2eTest and nonfunctionalTest, one at a time across every module"
+        },
+        {
+          "name": "build-logic test JVM",
+          "side": "wire",
+          "kind": "process",
+          "daemon": false,
+          "created": "when :build-logic:integrationTest runs (build-logic's test runs nothing after its exclusion)",
+          "runs": "build-logic's two TestKit classes on the JUnit Platform, with the repository root as the gametools.repoRoot system property and a 15-minute timeout.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "lazy", "word": "per :build-logic task"},
+          "short": "build-logic's two TestKit classes on the JUnit Platform"
+        },
+        {
+          "name": "TestKit daemon",
+          "side": "wire",
+          "kind": "process",
+          "daemon": false,
+          "created": "by GradleRunner, for each nested build a TestKit class starts",
+          "runs": "the nested Gradle builds: one of the real repository, building the umbrella's and two modules' documentation jars and running the umbrella's guards, and throwaway projects in temporary directories.",
+          "sends": [],
+          "note": "No TestKit directory is configured: GradleRunner's default is used.",
+          "start": {"kind": "cond", "word": "integrationTest only"},
+          "short": "the nested Gradle builds: the real repository, and throwaway projects"
+        }
+      ],
+      "after": [
+        {
+          "key": "which-process-runs-what",
+          "title": "Which process runs what",
+          "lede": "Read from the build scripts and build-logic's two test classes.",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [
+                {"key": "work", "text": "Work"},
+                {"key": "gradle-daemon", "text": "Gradle daemon"},
+                {"key": "module-test-jvm", "text": "Module test JVM"},
+                {"key": "build-logic-test-jvm", "text": "build-logic test JVM"},
+                {"key": "testkit-daemon", "text": "TestKit daemon"}
+              ],
+              "rows": [
+                {"key": "configuring-settings-build-logic-four", "cells": ["Configuring the settings, build-logic and the four modules", "{dot}", "", "", ""]},
+                {"key": "module-s-test-or-set", "cells": ["A module's `test` or set task: its test bodies", "", "{dot}", "", ""]},
+                {"key": "build-logic-integrationtest-two-testkit", "cells": ["`:build-logic:integrationTest`: the two TestKit classes", "", "", "{dot}", ""]},
+                {
+                  "key": "nested-builds-those-classes-start",
+                  "cells": ["The nested builds those classes start: the repository's umbrella and module jars, and the throwaway projects", "", "", "", "{dot}"]
+                },
+                {
+                  "key": "dokkageneratepublicationhtml-jars-umbrella-s-two",
+                  "cells": ["`dokkaGeneratePublicationHtml`, the jars, the umbrella's two guards in `check`", "{dot}", "", "", ""]
+                },
+                {
+                  "key": "publishandreleasetomavencentral-signing-each-publication",
+                  "cells": ["`publishAndReleaseToMavenCentral` and the signing of each publication", "{dot}", "", "", ""]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "repository-build-scripts", "mark": {"thread": "client"}, "text": "repository build scripts"},
+        {"key": "build-logic", "mark": {"thread": "server"}, "text": "build-logic"},
+        {"key": "build-logic-s-own-tests", "mark": {"thread": "wire"}, "text": "build-logic's own tests"},
+        {"key": "started-by-every-run", "mark": {"start": "eager", "word": "./gradlew"}, "text": "started by every run"},
+        {"key": "started-when-task-needs-it", "mark": {"start": "lazy", "word": "per …"}, "text": "started when a task needs it"},
+        {"key": "only-under-condition", "mark": {"start": "cond", "word": "only …"}, "text": "only under a condition"},
+        {"key": "runs-that-work-table-below", "mark": {"shape": "dot"}, "text": "runs that work (table below)"}
+      ]
+    },
+    {
+      "key": "datagrams",
+      "label": "Test selection",
+      "title": "Which tests a task runs",
+      "lede": "Pick a task and a test class; the path Gradle takes lights up. Two variants: a module's tasks, and build-logic's own.",
+      "alt": "Test selection decision path",
+      "flows": [
+        {
+          "key": "module",
+          "label": "a module's tasks",
+          "kicker": "TEST SELECTION",
+          "runsOn": "the Gradle daemon, then the module test JVM",
+          "foot": "none of the five set tasks is part of check; ./gradlew build runs test, which runs every class",
+          "controls": [
+            {
+              "key": "task",
+              "label": "Task run",
+              "def": "ports",
+              "options": [["fast", "componentTest · deterministicTest"], ["ports", "integrationTest · e2eTest · nonfunctionalTest"], ["test", "test"]]
+            },
+            {"key": "pkg", "label": "Test class package", "def": "own", "options": [["own", "the task's own set"], ["other", "another set"]]}
+          ],
+          "names": {"fast": "a set task that binds no port", "ports": "a port-binding set task", "test": "test"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a test class", "in a module"]},
+            "T": {"c": 1, "r": 0, "k": "d", "t": ["which", "task?"]},
+            "M": {"c": 2, "r": 0, "k": "d", "t": ["class in the", "task's set?"]},
+            "B": {"c": 3, "r": 0, "k": "d", "t": ["a port-", "binding set?"]},
+            "L": {"c": 4, "r": 0, "k": "p", "t": ["takes", "gameServerPortsLock"]},
+            "RUN": {"c": 5, "r": 0, "k": "t", "lvl": "✓ RUNS", "t": ["runs, holding", "the lock"]},
+            "SKIP": {"c": 2, "r": 1, "k": "t", "lvl": "– NOT RUN", "t": ["not selected;", "the task passes"]},
+            "F": {"c": 3, "r": 1, "k": "t", "lvl": "✓ RUNS", "t": ["runs with", "no lock"]},
+            "TL": {"c": 1, "r": 1, "k": "p", "t": ["takes", "gameServerPortsLock"]},
+            "TR": {"c": 1, "r": 2, "k": "t", "lvl": "✓ RUNS", "t": ["test runs", "every class"]}
+          },
+          "edges": [
+            ["IN", "T"],
+            ["T", "M", "set"],
+            ["T", "TL", "test"],
+            ["M", "B", "yes"],
+            ["M", "SKIP", "no"],
+            ["B", "L", "yes"],
+            ["B", "F", "no"],
+            ["L", "RUN"],
+            ["TL", "TR"]
+          ],
+          "paths": [
+            {
+              "key": "fast-own",
+              "when": {"task": "fast", "pkg": "own"},
+              "path": ["IN", "T", "M", "B", "F"],
+              "outcome": "componentTest and deterministicTest run their set with no lock: their tests start no GameServer.",
+              "irrelevant": []
+            },
+            {
+              "key": "fast-ports-other",
+              "when": {"task": ["fast", "ports"], "pkg": "other"},
+              "path": ["IN", "T", "M", "SKIP"],
+              "outcome": "Each set task selects only com.spartanlabs.gaming.testing.<its set>.*, so this class does not run; the task passes even when it selects nothing (isFailOnNoMatchingTests = false).",
+              "irrelevant": []
+            },
+            {
+              "key": "ports-own",
+              "when": {"task": "ports", "pkg": "own"},
+              "path": ["IN", "T", "M", "B", "L", "RUN"],
+              "outcome": "integrationTest, e2eTest and nonfunctionalTest take the one permit of gameServerPortsLock, so no other port-binding task of any module runs meanwhile; then the class runs.",
+              "irrelevant": []
+            },
+            {
+              "key": "test",
+              "when": {"task": "test"},
+              "path": ["IN", "T", "TL", "TR"],
+              "outcome": "test runs every class of the module's test source set, this one included, holding gameServerPortsLock; check depends on it, so ./gradlew build runs it.",
+              "irrelevant": ["pkg"]
+            }
+          ]
+        },
+        {
+          "key": "buildlogic",
+          "label": "build-logic's own tasks",
+          "kicker": "TEST SELECTION",
+          "runsOn": "the build-logic test JVM; nested builds on the TestKit daemon",
+          "foot": "CI runs :build-logic:integrationTest in its build-logic job",
+          "controls": [
+            {
+              "key": "task",
+              "label": "Task run",
+              "def": "it",
+              "options": [["it", ":build-logic:integrationTest"], ["test", ":build-logic:test"], ["build", "./gradlew build from the root"]]
+            }
+          ],
+          "names": {"it": ":build-logic:integrationTest", "test": ":build-logic:test", "build": "./gradlew build from the root"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["./gradlew", "a task"]},
+            "Q": {"c": 1, "r": 0, "k": "d", "t": ["names a", "build-logic task?"]},
+            "NR": {"c": 1, "r": 1, "k": "t", "lvl": "– NOT RUN", "t": ["build-logic's", "tests not run"]},
+            "K": {"c": 2, "r": 0, "k": "d", "t": ["integrationTest", "or test?"]},
+            "NONE": {"c": 2, "r": 1, "k": "t", "lvl": "– NOT RUN", "t": ["nothing left;", "the task passes"]},
+            "NEST": {"c": 3, "r": 0, "k": "p", "t": ["nested builds", "via GradleRunner"]},
+            "RUN": {"c": 4, "r": 0, "k": "t", "lvl": "✓ RUNS", "t": ["2 classes,", "9 tests"]}
+          },
+          "edges": [["IN", "Q"], ["Q", "K", "yes"], ["Q", "NR", "no"], ["K", "NEST"], ["K", "NONE", "test"], ["NEST", "RUN"]],
+          "paths": [
+            {
+              "key": "it",
+              "when": {"task": "it"},
+              "path": ["IN", "Q", "K", "NEST", "RUN"],
+              "outcome": "Both classes run, with a 15-minute timeout: UmbrellaArtifactAggregationTest's nested build of the real repository builds the umbrella's sources and javadoc jars and two modules' javadoc jars and runs the umbrella's two guards; UmbrellaVerifyTaskContractTest's throwaway projects prove the guards fail on empty jars and that their copied contract still matches the umbrella's build file.",
+              "irrelevant": []
+            },
+            {
+              "key": "test",
+              "when": {"task": "test"},
+              "path": ["IN", "Q", "K", "NONE"],
+              "outcome": "build-logic's test excludes gametools.testing.integration.*, which holds both classes, and passes with nothing to run (isFailOnNoMatchingTests = false).",
+              "irrelevant": []
+            },
+            {
+              "key": "build",
+              "when": {"task": "build"},
+              "path": ["IN", "Q", "NR"],
+              "outcome": "./gradlew build from the root runs the root build's own tasks; build-logic is an included build, so its tests run only when named, as :build-logic:integrationTest.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reliable",
+      "label": "Set task run",
+      "title": "How `./gradlew integrationTest` configures and runs a module's set task",
+      "lede": "From the wrapper to gametools-net's integration tests, through the included build. Step through it, or click any message.",
+      "alt": "Set task run sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE · SET TASK RUN",
+        "lifelines": [
+          {"key": "maintainer", "n": "maintainer", "side": "consumer"},
+          {"key": "gradle", "n": "Gradle", "side": "client"},
+          {"key": "settings", "n": "settings", "side": "client"},
+          {"key": "build-logic", "n": "build-logic", "side": "server"},
+          {"key": "gameserverportslock", "n": "gameServerPortsLock", "side": "server"},
+          {"key": "gametools-net", "n": "gametools-net", "side": "external"}
+        ],
+        "steps": [
+          {
+            "key": "gradlew-integrationtest",
+            "from": "maintainer",
+            "to": "gradle",
+            "label": "./gradlew integrationTest",
+            "n": "The wrapper starts Gradle 9.7.1. An unqualified task name runs in every module that has it: all four apply the plugin that registers it, and the umbrella has no tests, so its task has nothing to run."
+          },
+          {
+            "key": "evaluate-settings",
+            "from": "gradle",
+            "to": "settings",
+            "label": "evaluate settings",
+            "n": "settings.gradle.kts: the plugin versions in pluginManagement, the foojay resolver 1.0.0, Maven Central for dependencies, the root project MyGameTools, the included build-logic and the four modules."
+          },
+          {
+            "key": "includebuild-build-logic",
+            "from": "settings",
+            "to": "build-logic",
+            "label": "includeBuild(build-logic)",
+            "n": "build-logic is included; it compiles, with its four plugin markers on its classpath, when a module first requests one of its plugins, and is cached afterwards."
+          },
+          {
+            "key": "id-gametools-published-library",
+            "from": "gametools-net",
+            "to": "build-logic",
+            "label": "id(gametools.published-library)",
+            "n": "gametools-net's plugins block applies the convention plugin by id, with no version."
+          },
+          {
+            "key": "kotlin-jvm-toolchain-23-shared",
+            "from": "build-logic",
+            "to": "gametools-net",
+            "label": "Kotlin/JVM · toolchain 23 · shared api",
+            "n": "gametools.published-library applies gametools.kotlin-library: java-library, Kotlin/JVM 2.2.0 and serialization on jvmToolchain(23), GeneralTools 2.2.0, kotlinx-serialization-json 1.7.3 and slf4j-api 2.0.16 as api, the test dependencies; then Dokka, vanniktech's publishing, the shared POM and the theme."
+          },
+          {
+            "key": "registerifabsent-lock",
+            "from": "build-logic",
+            "to": "gameserverportslock",
+            "label": "registerIfAbsent(lock)",
+            "n": "One service per build: the first module to configure registers it with maxParallelUsages = 1, and every other module gets the same one."
+          },
+          {
+            "key": "registerleveltest-5",
+            "from": "build-logic",
+            "to": "gametools-net",
+            "label": "registerLevelTest × 5",
+            "n": "The five set tasks over the test source set, each selecting com.spartanlabs.gaming.testing.<set>.*; integrationTest, e2eTest and nonfunctionalTest declare usesService(gameServerPortsLock), and test does too."
+          },
+          {
+            "key": "api-core-webtools-2-0",
+            "from": "gametools-net",
+            "to": "gametools-net",
+            "label": "api core · WebTools 2.0.0c · 5.1.0",
+            "self": true,
+            "n": "gametools-net's own lines: gametools-core and WebTools 2.0.0c as api, its coordinates at 5.1.0, its POM name and description, its Dokka source link."
+          },
+          {
+            "key": "integrationtest-asks-for-permit",
+            "from": "gradle",
+            "to": "gameserverportslock",
+            "label": "integrationTest asks for the permit",
+            "n": "Before the task runs, Gradle takes the lock's one permit."
+          },
+          {
+            "key": "permit-held",
+            "from": "gameserverportslock",
+            "to": "gradle",
+            "label": "permit held",
+            "ret": true,
+            "n": "While it is held, no other task that uses the lock runs, in this module or another."
+          },
+          {
+            "key": "testing-integration-on-test-jvm",
+            "from": "gradle",
+            "to": "gametools-net",
+            "label": "testing.integration.* on the test JVM",
+            "n": "Gradle's test worker runs gametools-net's integration classes on the JUnit Platform; they start a GameServer on the common UDP port."
+          },
+          {
+            "key": "results",
+            "from": "gametools-net",
+            "to": "gradle",
+            "label": "results",
+            "ret": true,
+            "n": "A failing test fails the task and the build; nothing retries it."
+          },
+          {
+            "key": "permit-released",
+            "from": "gradle",
+            "to": "gameserverportslock",
+            "label": "permit released",
+            "n": "The next port-binding task, in this module or another, can take it."
+          }
+        ],
+        "phases": [
+          {"key": "configure", "label": "CONFIGURE", "from": "gradlew-integrationtest", "to": "api-core-webtools-2-0"},
+          {"key": "run", "label": "RUN", "from": "integrationtest-asks-for-permit", "to": "permit-released"}
+        ]
+      }
+    },
+    {
+      "key": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and rules",
+      "lede": "The order a build configures in, the path from source to a release, and the rules the scripts hold to.",
+      "cards": [
+        {
+          "key": "configuration-order",
+          "title": "Configuration order",
+          "sub": "every `./gradlew` run",
+          "phase": "start",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "wrapper-starts-gradle-9-7", "text": "the wrapper starts Gradle 9.7.1"},
+                {
+                  "key": "settings-pluginmanagement-resolves-from-plugin",
+                  "text": "settings: `pluginManagement` resolves from the Plugin Portal and Maven Central and names Kotlin 2.2.0, serialization 2.2.0 and Dokka 2.2.0"
+                },
+                {"key": "foojay-resolver-1-0-0", "text": "the foojay resolver 1.0.0 · dependencies from Maven Central · root project `MyGameTools`"},
+                {"key": "includebuild-build-logic-include-four", "text": "`includeBuild(\"build-logic\")` · include the four modules"},
+                {
+                  "key": "root-two-kotlin-plugins-apply",
+                  "text": "root: the two Kotlin plugins `apply false`, Dokka, `dokka(project(…))` for core, net and world"
+                },
+                {
+                  "key": "module-requests-gametools-published-library",
+                  "text": "a module requests `gametools.published-library`: build-logic compiles, then is cached"
+                },
+                {
+                  "key": "plugin-applies-gametools-kotlin-library",
+                  "text": "the plugin applies `gametools.kotlin-library`: Kotlin/JVM on toolchain 23, the shared api, the port lock, the five set tasks"
+                },
+                {"key": "then-dokka-vanniktech-s-publishing", "text": "then Dokka, vanniktech's publishing, the shared POM and theme"},
+                {"key": "module-s-own-lines-its", "text": "the module's own lines: its dependencies, coordinates and POM name, its Dokka source link"}
+              ]
+            },
+            {
+              "key": "plugin-versions-live-in-two",
+              "kind": "note",
+              "text": "**Plugin versions live in two files.** `settings.gradle.kts` names Kotlin, serialization and Dokka at 2.2.0 for the root and the modules; `build-logic/build.gradle.kts` repeats them as plugin markers, with vanniktech 0.36.0. The settings' comment says the three stay on one version, matching the markers; {gap|no test or task checks that they agree.}"
+            }
+          ]
+        },
+        {
+          "key": "source-to-release",
+          "title": "Source to release",
+          "sub": "the path every module takes",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "compile-with-java-23-toolchain", "text": "compile with the Java 23 toolchain", "phase": "run"},
+                {"key": "test-in-check-every-class", "text": "`test`, in `check`: every class", "phase": "run"},
+                {"key": "five-set-tasks-on-demand", "text": "the five set tasks, on demand and in CI", "phase": "run"},
+                {
+                  "key": "dokkageneratepublicationhtml-each-module-s-javadoc",
+                  "text": "`dokkaGeneratePublicationHtml`: each module's javadoc jar; the root's aggregated reference",
+                  "phase": "run"
+                },
+                {"key": "umbrella-s-check-its-two", "text": "the umbrella's `check`: its two jar guards", "phase": "run"},
+                {"key": "v-tag-release-yml-runs", "text": "a `v*` tag: `release.yml` runs `./gradlew build`, then cuts the GitHub Release", "phase": "stop"},
+                {"key": "publishandreleasetomavencentral-by-hand-signed", "text": "`publishAndReleaseToMavenCentral`, by hand: signed", "phase": "stop"}
+              ]
+            },
+            {
+              "key": "ci-checks-release-publishes-nothing",
+              "kind": "note",
+              "text": "**CI checks, release publishes nothing.** `ci.yml` runs five jobs on a push or pull request to master: the component and deterministic sets, the three port-binding sets, the Dokka task, `assemble` with the umbrella's two guards, and `:build-logic:integrationTest`. `release.yml`'s comment says publishing to Maven Central is run by hand; `pages.yml` deploys the project site with the aggregated reference at `/api/`."
+            }
+          ]
+        },
+        {
+          "key": "rules-scripts-hold-to",
+          "title": "Rules the scripts hold to",
+          "phase": "run",
+          "body": [
+            {
+              "key": "set-tasks-select-by-package",
+              "kind": "note",
+              "text": "**Set tasks select by package** `com.spartanlabs.gaming.testing.<set>.*` over the module's test source set; none is part of `check`, and each passes when nothing matches (`isFailOnNoMatchingTests = false`). `test` runs every class."
+            },
+            {
+              "key": "one-permit-for-game-server",
+              "kind": "note",
+              "text": "**One permit for the game server's port.** `gameServerPortsLock` is registered once per build (`registerIfAbsent`, `maxParallelUsages = 1`); `test`, `integrationTest`, `e2eTest` and `nonfunctionalTest` use it, in every module, so no two of them run at once. `componentTest` and `deterministicTest` do not take it."
+            },
+            {
+              "key": "one-plugin-classloader-for-dokka",
+              "kind": "note",
+              "text": "**One plugin classloader for Dokka.** The root applies the Kotlin and serialization plugins with `apply false`, so every module shares one plugin classloader with Dokka; the root's comment says Dokka otherwise renders an empty site."
+            },
+            {
+              "key": "build-logic-s-testkit-classes",
+              "kind": "note",
+              "text": "**build-logic's TestKit classes run only when named.** Its `test` task excludes `gametools.testing.integration.*`, which holds both classes, and passes with nothing left; `:build-logic:integrationTest` runs them with a 15-minute timeout and the repository root as a system property. `./gradlew build` runs neither."
+            },
+            {
+              "key": "version-lives-in-each-module",
+              "kind": "note",
+              "text": "**The version lives in each module's `coordinates(…)`,** 5.1.0 in all four: no root, `gradle.properties` or plugin sets one, and every module releases together on one version."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "configure-creation", "mark": {"phase": "start"}, "text": "configure · creation"},
+        {"key": "build-verify-rules-that-hold", "mark": {"phase": "run"}, "text": "build and verify · the rules that hold"},
+        {"key": "release", "mark": {"phase": "stop"}, "text": "release"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "key": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "failing-compile-or-test-fails", "text": "A failing compile or test fails its task and the build; nothing in the build retries a test."},
+            {
+              "key": "set-task-passes-when-it",
+              "text": "A set task passes when it selects nothing; so does build-logic's `test`, which has nothing left after its exclusion. `:build-logic:integrationTest` fails after 15 minutes."
+            },
+            {
+              "key": "umbrella-s-two-guards-in",
+              "text": "The umbrella's two guards, in its `check`, fail the build when its sources or javadoc jar has regressed to empty."
+            },
+            {
+              "key": "port-binding-tests-fail-with",
+              "text": "The port-binding tests fail with `java.net.BindException` when another process holds the common UDP port: an environment problem, as `CONTRIBUTING.md` says."
+            },
+            {
+              "key": "wrapper-does-not-retry-its",
+              "text": "The wrapper does not retry its download (`retries=0`). {gap|Whether a broken KDoc link fails the Dokka task is not set in the build: no `failOnWarning` is configured.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "for-module-s-build-file",
+              "text": "For a module's build file: the plugin ids `gametools.published-library` (all four modules) and `gametools.kotlin-library` (for a module that is not published; none applies it alone)."
+            },
+            {
+              "key": "module-adds-its-own-dependencies",
+              "text": "A module adds its own dependencies, `coordinates(…)`, POM name and description, and Dokka source link; gametools-core and gametools-world opt their test compilation into `ExperimentalGameToolsApi`."
+            },
+            {
+              "key": "gameserverportslock-abstract-build-service-in",
+              "text": "`GameServerPortsLock`, an abstract build service in the default package; a task takes it with `usesService(…)` on the registered `gameServerPortsLock`."
+            },
+            {
+              "key": "unpublished-used-only-inside-this",
+              "text": "Unpublished, used only inside this repository: no stability tier or opt-in marker is marked on any of it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-sets",
+      "title": "Test sets",
+      "sub": "2 classes · build-logic",
+      "body": [
+        {"key": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"key": "integration", "name": "integration", "count": 2, "text": "2"}]},
+        {
+          "key": "9-tests-in-gametools-testing",
+          "kind": "text",
+          "text": "9 tests in `gametools.testing.integration`: `UmbrellaArtifactAggregationTest` (6) and `UmbrellaVerifyTaskContractTest` (3), run only by `./gradlew :build-logic:integrationTest` and CI's build-logic job; the report is written under `build-logic/build/reports/tests/`, which CI uploads on a failure. The modules' own tests run through the five set tasks this build registers and are counted on their boards. {gap|build-logic has no test in any other set: its plugins are exercised only by the nested build of the real repository's documentation jars, and no test covers the set tasks' selection or the port lock.}"
+        }
+      ]
+    },
+    {
+      "key": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "build-has-no-version-it",
+              "text": "The build has no version; it publishes nothing of its own. Each module's version lives only in its `coordinates(…)`: 5.1.0 in all four, released together."
+            },
+            {
+              "key": "every-module-compiles-on-java",
+              "text": "Every module compiles on the Java 23 toolchain, which foojay 1.0.0 resolves; no other JVM target is set. `CONTRIBUTING.md` says the build requires JDK 23."
+            },
+            {
+              "key": "checked-nothing-modules-binary-surface",
+              "text": "Checked: nothing of the modules' binary surface. No ABI dump and no explicit-API mode is configured."
+            },
+            {
+              "key": "gradle-9-7-1-kotlin",
+              "text": "Gradle 9.7.1 · Kotlin Gradle plugin 2.2.0 · Dokka 2.2.0 · vanniktech 0.36.0 · foojay 1.0.0; build-logic's tests take JUnit 5.11.4. Dependabot proposes Gradle and Actions updates weekly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "no-runtime-threads-build-logic", "text": "No runtime threads: build-logic is never on a module's runtime classpath."},
+            {
+              "key": "gameserverportslock-one-permit-runs-every",
+              "text": "`gameServerPortsLock` (one permit) runs every module's `test`, `integrationTest`, `e2eTest` and `nonfunctionalTest` one at a time, so no two bind the common UDP port at once."
+            },
+            {"key": "componenttest-deterministictest-bind-no-port", "text": "`componentTest` and `deterministicTest` bind no port and take no lock."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "nothing-module-or-consumer-holds", "text": "Nothing a module or a consumer holds."},
+            {
+              "key": "stray-game-server-or-earlier",
+              "text": "A stray game server or an earlier test run that still holds the common UDP port must be stopped before the port-binding sets are run again."
+            },
+            {
+              "key": "aggregation-test-leaves-jars-it",
+              "text": "The aggregation test leaves the jars it builds under each module's `build/libs`; the contract test's throwaway projects sit in JUnit temporary directories. {gap|No TestKit directory is configured, so the nested builds use GradleRunner's default.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {"key": "who-consumes-it-this-repository", "text": "Who consumes it: this repository only (visibility internal · repo)."},
+            {"key": "nothing-from-build-itself-build", "text": "Nothing from the build itself: build-logic is never published."},
+            {
+              "key": "through-gametools-kotlin-library-every",
+              "text": "Through `gametools.kotlin-library`, every module's api carries `io.github.spartanlaboratories:GeneralTools:2.2.0`, `kotlinx-serialization-json:1.7.3` and `slf4j-api:2.0.16`, and the Kotlin standard library of the 2.2.0 plugin."
+            },
+            {
+              "key": "test-only-from-plugin-kotlin",
+              "text": "Test-only, from the plugin: `kotlin-test` and `logback-classic:1.5.18`. A module's own api (gametools-core, WebTools 2.0.0c) is its own build file's."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "releasing",
+      "title": "Releasing",
+      "body": [
+        {
+          "key": "list",
+          "kind": "list",
+          "items": [
+            {
+              "key": "publishtomavencentral-with-signallpublications-every-publication",
+              "text": "`publishToMavenCentral()` with `signAllPublications()`: every publication is signed."
+            },
+            {
+              "key": "each-module-ships-sources-jar",
+              "text": "Each module ships a sources jar and a javadoc jar built from its own Dokka output; the umbrella's fold in the three modules'."
+            },
+            {
+              "key": "publishing-runs-by-hand-gradlew",
+              "text": "Publishing runs by hand, `./gradlew publishAndReleaseToMavenCentral`, as `release.yml`'s comment says; on a `v*` tag that workflow only runs `./gradlew build` and cuts the GitHub Release."
+            },
+            {
+              "key": "no-maven-central-credentials-or",
+              "text": "No Maven Central credentials or signing key are in the repository. gametools-world, at 5.1.0, is not published yet."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "key": "roadmap",
+      "title": "Roadmap",
+      "sub": "no item · the tracking issues and the roadmap document · 2026-11-30",
+      "body": [
+        {
+          "key": "no-roadmap-item-claims-issue",
+          "kind": "text",
+          "text": "No roadmap item claims an issue that touches the build. The modules the roadmap document's Phases 2 to 6 name (gametools-combat, gametools-session and gametools-protocol, gametools-ai, gametools-persistence, gametools-abilities and gametools-items) would join this build as gametools-world did: an `include` in the settings and a build file that applies a convention plugin (`CONTRIBUTING.md`, Module layout).",
+          "role": "more"
+        }
+      ]
+    },
+    {
+      "key": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "3 open · 2026-11-30",
+      "body": [
+        {
+          "key": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "key": "mygametools-133",
+              "issue": 133,
+              "repo": "SpartanLabsGaming/MyGameTools",
+              "title": "Define test Level 1 as process-only and add a selective Level-5 testing.uat level",
+              "board": true,
+              "badges": [{"key": "open", "text": "open"}]
+            },
+            {
+              "key": "mygametools-146",
+              "issue": 146,
+              "repo": "SpartanLabsGaming/MyGameTools",
+              "title": "Log through kotlin-logging instead of slf4j directly",
+              "board": true,
+              "badges": [{"key": "open", "text": "open"}]
+            },
+            {
+              "key": "mygametools-147",
+              "issue": 147,
+              "repo": "SpartanLabsGaming/MyGameTools",
+              "title": "Set a Java floor apart from the toolchain",
+              "board": true,
+              "badges": [{"key": "open", "text": "open"}]
+            }
+          ]
+        },
+        {
+          "key": "146-touches-gametools-core-gametools",
+          "kind": "text",
+          "text": "[#146](issue:146) touches gametools-core and gametools-net too. Two open issues on the CI workflows, which are no system of the registry, are on the [repository state board](at:docs/dashboards).",
+          "role": "more"
+        }
+      ]
+    },
+    {
+      "key": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "key": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "key": "module-split-plan-2-2",
+              "text": "[Module split plan](file:docs/plans/32-module-split/plan.md) — §2.2, the Gradle structure: build-logic's convention plugins in place of a root `subprojects` block; §2.4, the Dokka multi-module aggregation"
+            },
+            {
+              "key": "umbrella-documentation-jars-plan-40",
+              "text": "[Umbrella documentation jars plan](file:docs/plans/40-umbrella-empty-sources-jar/plan.md) ([#40](issue:40)) — §2.0, the one plugin classloader for Dokka; the umbrella's two guards and build-logic's TestKit coverage"
+            },
+            {
+              "key": "contributing-md-module-layout-running",
+              "text": "[CONTRIBUTING.md](file:CONTRIBUTING.md) — \"Module layout\", \"Running the build and tests\" and \"Versioning\": the commands, the port lock, one version for every module"
+            },
+            {
+              "key": "readme-testing-building-documentation-tech",
+              "text": "[README](file:README.md) — \"Testing\", \"Building & Documentation\" and \"Tech Stack\""
+            },
+            {
+              "key": "roadmap-2-1-target-module",
+              "text": "[Roadmap](file:docs/framework-vision-and-roadmap.md) — §2.1, the target module layout; §3, the phases"
+            },
+            {
+              "key": "workspace-dsl-c4-model-beside",
+              "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it · the modules it builds: [gametools-core](at:docs/dashboards/gametools-core), [gametools-net](at:docs/dashboards/gametools-net), [gametools-world](at:docs/dashboards/gametools-world), and the umbrella on the [repository state board](at:docs/dashboards)"
+            },
+            {
+              "key": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "structure": "Click a component or a datagram tag for its role, source files, threads and its place in the C4 model.",
+    "threads": "Click a thread for when it is created, what runs on it and what it puts on the wire."
+  },
+  "links": {"repository": "https://github.com/SpartanLabsGaming/MyGameTools", "source": "https://github.com/SpartanLabsGaming/MyGameTools/blob/master/"},
+  "record": [
+    "Divergences from the system template: none in its CSS, Tab set or renderer. What the board fills in names a build's facts: 1. The core tabs are named for what they show: \"Processes\" (the Threads tab: the build starts no runtime thread, so it lists a build run's processes and its one build-service lock, with a \"which process runs what\" matrix), \"Test selection\" (the decision path, two variants: a module's tasks and build-logic's own) and \"Set task run\" (the sequence). 2. The KPI Tiles count a build's facts: build scripts, plugins, set tasks, processes, tests, workflows. 3. An eighth guarantee card, \"Releasing\": what a publish does and needs. 4. The structure map draws the four modules' own build files, dotted, outside this system, because they are where the plugins are applied. Nothing is removed."
+  ]
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -1004,25 +2085,219 @@ const utcIso=s=>{ const d=new Date(String(s).replace(" ","T")); return isNaN(d)?
 const LOCAL_FMT={day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"};
 const when=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleString(undefined,LOCAL_FMT))}</time>`:esc(s); };
 const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))}</time>`:esc(s); };
+/* ---------- The content of the board, as data (system/RULES.md §2, "The content of a board, as data") ----------
+   What draws a board from its content block, a verbatim copy of content.json: parts() gives the HTML of each place the template marks
+   <template data-content="…"></template>, the MODEL the renderers below read, and the board's links. It touches no document, so
+   system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
+   here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
+const boardContent=(()=>{
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
+/* ----- A marked text ----- */
+/* the named marks, each with the element that draws it; `dot` stands alone, every other holds words */
+const MARK={gap:["span","gap"],badge:["span","badge"],tier:["span","tier-badge"],archived:["span","archtag"],small:["small",""],kind:["span","k"],plain:["span",""],swatch:["span","sw"],"check-ok":["span","chk ok"],"check-gap":["span","chk gapc"],"check-none":["span","chk none"],planned:["span","badge planned"],dot:["span","dot"]};
+const MARKS=Object.keys(MARK);
+/* where a link leads: { to: "outside" | "at" | "file" | "board" | "issue" | "work-board", target } */
+function linkTarget(t){
+  if(/^(https?:\/\/|mailto:)\S+$/.test(t)) return {to:"outside",target:t};
+  const m=/^(at|file|board|issue|work-board):(.*)$/.exec(t);
+  if(!m) throw new Error(`a link leads to ${q(t)}, which is no address outside and none of at:, file:, board:, issue:, work-board:`);
+  const [,to,target]=m;
+  if(to==="work-board"){ if(target) throw new Error(`work-board: takes nothing after it, not ${q(target)}`); }
+  else if(to==="board"||to==="issue"){ if(!/^[1-9]\d*$/.test(target)) throw new Error(`${to}: takes an issue's number, not ${q(target)}`); }
+  else {
+    const p=target.split("#")[0];
+    if(!p||p.startsWith("/")||/[\s\\]/.test(p)||p.split("/").includes("..")) throw new Error(`${to}: takes a path from the repository's root, not ${q(target)}`);
+    if(to==="at"?/\.html$|\/$/.test(p):/^docs\/(dashboards\/(.*\/)?index|plans\/(.*\/)?(index|dashboard))\.html$/.test(p)) throw new Error(`${q(t)}: a board is named by its folder, at:<folder>, never by its HTML file`);
+  }
+  return {to,target};
+}
+/* the runs of a text: { text } | { code } | { bold: runs } | { stress: runs } | { words: runs, to, target } | { mark, words?: runs, part?, system? } */
+function parseText(s){
+  let i=0;
+  const fail=m=>{ throw new Error(`${m} (character ${i+1})`); };
+  const go=end=>{
+    const out=[]; let t="";
+    const flush=()=>{ if(t) out.push({text:t}); t=""; };
+    for(;;){
+      if(i>=s.length){ if(end) fail(`a mark is not closed: ${q(end)} is missing`); flush(); return out; }
+      if(end&&s.startsWith(end,i)){ flush(); i+=end.length; return out; }
+      const c=s[i];
+      if(c==="\\"){ if(!/[\\`*{}[\]|]/.test(s[i+1]||"")) fail("a backslash stands before no mark"); t+=s[i+1]; i+=2; }
+      else if(c==="`"){ const j=s.indexOf("`",i+1); if(j<0) fail("code is not closed"); if(j===i+1) fail("code holds nothing"); flush(); out.push({code:s.slice(i+1,j)}); i=j+1; }
+      else if(c==="*"){ flush(); const m=s.startsWith("**",i)?"**":"*"; i+=m.length; const words=go(m); if(!words.length) fail("bold or stress holds nothing"); out.push(m==="**"?{bold:words}:{stress:words}); }
+      else if(c==="["){
+        flush(); i++; const words=go("]"); if(!words.length) fail("a link holds no words"); if(s[i]!=="(") fail("a link's words are not followed by its address");
+        let d=1, j=i+1; for(;j<s.length&&d;j++) d+=s[j]==="("?1:s[j]===")"?-1:0;
+        if(d) fail("a link's address is not closed");
+        let at; try{ at=linkTarget(s.slice(i+1,j-1)); }catch(e){ fail(e.message); }
+        out.push({words,...at}); i=j;
+      } else if(c==="{"){
+        flush(); const m=/^\{([a-z-]+)((?: (?:part|system)=[^\s|{}]+)*)([|}])/.exec(s.slice(i));
+        if(!m||!MARKS.includes(m[1])) fail("a brace opens no mark of the set");
+        if((m[1]==="dot")!==(m[3]==="}")) fail(m[1]==="dot"?"{dot} holds no words":`{${m[1]}|…} holds words`);
+        const r={mark:m[1]}; m[2].trim().split(" ").filter(Boolean).forEach(a=>{ const [k,v]=a.split("="); if(has(r,k)) fail(`a mark names its ${k} twice`); r[k]=v; }); i+=m[0].length;
+        if(m[3]==="|") r.words=go("}");
+        out.push(r);
+      } else if(/[\]}|]/.test(c)) fail(`${q(c)} closes nothing: write it with a backslash`);
+      else { t+=c; i++; }
+    }
+  };
+  return go(null);
+}
+const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])).join("");
+const plainText=s=>wordsOf(parseText(s));
+/* ----- A decision path ----- */
+/* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
+const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
+/* ----- Links ----- */
+/* a path from the repository's root as an address from the folder `dir` in it, and a board, named by its folder, as its page's: an issue
+   board's is dashboard.html, any other's index.html */
+function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
+const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+
+/* the parts of the board of content C, standing in the folder `dir` of its repository */
+function parts(C,dir){
+  dir=dir==null?folderOf(C):dir;
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
+  const maps={};
+  /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
+  const runs=R=>R.map(r=>{
+    if(r.text!=null) return E(r.text);
+    if(r.code!=null) return `<code>${E(r.code)}</code>`;
+    if(r.bold) return `<b>${runs(r.bold)}</b>`;
+    if(r.stress) return `<i>${runs(r.stress)}</i>`;
+    if(r.mark){ const [t,c]=MARK[r.mark]; return `<${t}${cls(c)}${tied(r)}${r.system?` data-sys="${A(r.system)}"`:""}>${runs(r.words||[])}</${t}>`; }
+    const w=runs(r.words);
+    if(r.to==="board"||r.to==="issue") return `<a data-${r.to}="${A(r.target)}">${w}</a>`;
+    if(r.to==="work-board") return `<a data-workboard>${w}</a>`;
+    if(r.to==="outside") return `<a href="${A(r.target)}"${/^https?:/.test(r.target)?' target="_blank" rel="noopener"':""}>${w}</a>`;
+    return `<a href="${A(relative(dir,r.to==="at"?boardFile(r.target):r.target))}">${w}</a>`; }).join("");
+  const rich=s=>{ let R; try{ R=parseText(s); }catch(e){ return E(s); } return runs(R); };
+  const swatch=x=>x.system?`<span class="sw" data-sys="${A(x.system)}"></span>`:"";
+  const head=(t,x)=>`<${t}>${swatch(x)}${rich(x.title)}${x.sub!=null?` <small>${rich(x.sub)}</small>`:""}</${t}>`;
+  const lede=x=>`<p class="lede">${rich(x.lede)}</p>`;
+
+  /* ----- Blocks (a Card's body, a Tab's) ----- */
+  const row=r=>`<tr${cls(PH[r.phase],r.planned&&"planned")}${tied(r)}${r.of?` data-sys="${A(r.of)}"`:""}>${r.cells.map((c,i)=>{ const x=typeof c==="string"?{text:c}:c, t=x.head?"th":"td";
+    return `<${t}${cls(x.number&&"n")}${x.span?` colspan="${x.span}"`:""}${x.rows?` rowspan="${x.rows}"`:""}${x.oneLine?' style="white-space:nowrap"':""}>${i===0?swatch(r):""}${rich(x.text)}</${t}>`; }).join("")}</tr>`;
+  const TABLE={facts:"tbl",matrix:"matrix",systems:"gtbl"};
+  const table=b=>{ const h=`<table class="${TABLE[b.use]}">${b.columns?`<thead><tr>${b.columns.map(c=>`<th${cls(c.number&&"n")}>${rich(c.text)}</th>`).join("")}</tr></thead>`:""}<tbody>${b.rows.map(row).join("")}</tbody></table>`; return b.wide?`<div class="scroll">${h}</div>`:h; };
+  const bars=b=>{ const max=Math.max(...b.rows.map(r=>r.count))||1; return `<div class="bars" role="table" aria-label="${A(b.label)}">${b.rows.map(r=>`<span class="lbl">${rich(r.name)}</span><span class="trk"><span class="fil" style="width:${Math.round(1000*r.count/max)/10}%"></span></span><span class="val">${rich(r.text)}</span>`).join("")}</div>`; };
+  const chain=c=>`<span class="chainprog" data-landed="${c.landed}" data-total="${c.total}">${c.units.map(u=>`<span data-unit="${u.state}">${E(u.name)}</span>`).join("")}</span>`;
+  const issue=r=>{
+    if(r.issue==null) return (r.lead!=null?`<small>${rich(r.lead)}</small>`:"")+`<span>${rich(r.text)}</span>`;
+    const said=[r.board?`<a data-board="${r.issue}">${rich(r.title)}</a>`:rich(r.title),r.chain?chain(r.chain):"",r.note!=null?`<small>${rich(r.note)}</small>`:""].filter(Boolean).join(" ");
+    return `<a href="https://github.com/${A(r.repo)}/issues/${r.issue}" target="_blank" rel="noopener">#${r.issue}</a><span>${said}</span>`
+      +(r.badges?`<span class="tags">${r.badges.map(b=>`<span class="badge${b.kind?" "+b.kind:""}"${b.system?` data-sys="${A(b.system)}"`:""}>${rich(b.text)}</span>`).join("")}</span>`:""); };
+  /* an arrow's head, named for the drawing that holds it: two drawings of one board never share it, since one in a hidden Tab draws nothing */
+  const arrow=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>`;
+  const label=(n,c)=>`<text${cls(c)} x="${n.at.x}" y="${n.at.y}"${n.align?` text-anchor="${n.align}"`:""}>${rich(n.text)}</text>`;
+  /* a state machine: its states, then the moves between them, then its notes */
+  const states=(b,at)=>{ const id="arrow-"+at, p=x=>x.x+","+x.y, end=`marker-end="url(#${id})"`;
+    return `<svg class="states" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.states.map(s=>`<rect class="${PH[s.phase]}" x="${s.at.x}" y="${s.at.y}" width="${s.size.width}" height="${s.size.height}" rx="5"/><text x="${s.text.x}" y="${s.text.y}" text-anchor="middle">${rich(s.name)}</text>`).join("")
+      +b.moves.map(m=>{ const P=m.points; return (m.curve?`<path d="M${p(P[0])} C${P.slice(1).map(p).join(" ")}" ${end}/>`:m.path?`<path d="M${p(P[0])} L${p(P[1])}" ${end}/>`:`<line x1="${P[0].x}" y1="${P[0].y}" x2="${P[1].x}" y2="${P[1].y}" ${end}/>`)
+        +(m.text!=null?label({text:m.text,at:m.textAt,align:m.align},"lab"):""); }).join("")
+      +list(b.notes).map(n=>label(n,"lab")).join("")+`</svg>`; };
+  /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
+     scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
+  const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+    return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
+        return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
+  const BLOCK={
+    text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
+    note:b=>`<div${cls("callout",PH[b.phase])}>${rich(b.text)}</div>`,
+    list:b=>`<ul>${b.items.map(x=>`<li${tied(x)}>${rich(x.text)}</li>`).join("")}</ul>`,
+    documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
+    steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
+    issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    table,bars,states,map};
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+
+  /* ----- Legends ----- */
+  const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
+  const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
+  /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+
+  /* ----- The Tabs ----- */
+  const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
+  const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
+  const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
+  const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
+  const slots={
+    header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
+    figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
+    "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
+    "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
+    "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+
+  /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
+  const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
+  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const model={sides:C.sides,
+    structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
+    c4:tab("c4").elements||{},threads:lines,
+    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    ...(C.words?{words:C.words}:{})};
+  const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+    links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
+}
+return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+})();
+/* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
+   its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
+const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},model:{},maps:{},hints:{},links:{repository:"",source:"",boards:{},workBoard:null}}; if(!e) return none;
+  const P=boardContent.parts(JSON.parse(e.textContent)); document.title=P.title;
+  document.querySelectorAll("template[data-content]").forEach(t=>{ t.outerHTML=P.slots[t.dataset.content]||""; });
+  document.querySelectorAll(".view[role=tabpanel]").forEach(v=>{ if(!document.getElementById(v.getAttribute("aria-labelledby"))) v.hidden=true; });
+  return P; })();
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLabsGaming/MyGameTools";
-const SRC=REPO+"/blob/master/"; // fill: every d.files entry links under here
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const flink=f=>`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`;
+const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`:`<code>${f}</code>`;
 /* Links to an issue and its board (GUIDANCE.md §5; system/RULES.md §6). BOARDS maps an issue's number to its issue board, relative
    to this board, for every issue the board names whose board is in the repository; it is filled from the folders on disk
-   when the board is written, on its one line, and check-board.js fails an entry whose file is not there. Where an issue's number and
+   when the board is written (content.json, links), and check-board.js fails an entry whose file is not there. Where an issue's number and
    its title appear together they are two links: the number opens the GitHub issue (pair(), or a plain href in hand-written HTML)
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1033,7 +2308,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":null,"live":"../../plans/.live/index.js"}; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1064,127 +2339,18 @@ const pair=(n,title)=>{ const b=boardOf(n); return `<a href="${ghIssue(n)}" targ
 function linkIssues(root){ const r=root||document;
   /* a title written <a data-board="N"> is the issue's own, quoted verbatim, and keeps its mark, data-issue-title, once resolved (a link to
      its board, or plain text while it has none): a sizing named in it is a defect in the issue, flagged by check-board.js,
-     never shown as the board's (GUIDANCE.md §5; dashboards-skill/28) */
+     never shown as the board's (GUIDANCE.md §4, "An issue's title is quoted verbatim") */
   r.querySelectorAll("a[data-board]").forEach(a=>{ const n=a.dataset.board, b=boardOf(n); if(b){ a.href=b; a.title=`#${n}: its issue board`; a.dataset.issueTitle=n; } else { const t=document.createElement("span"); t.dataset.issueTitle=n; t.append(...a.childNodes); a.replaceWith(t); } });
   r.querySelectorAll("a[data-issue]").forEach(a=>{ const n=a.dataset.issue, b=boardOf(n); a.href=b||ghIssue(n); if(b) a.title=`#${n}: its issue board`; else { a.target="_blank"; a.rel="noopener"; } }); }
 window.addEventListener("DOMContentLoaded",()=>linkIssues());
 function inspect(html){ $("#insp-body").innerHTML=html; }
 function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker",{id,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:color||"var(--ink-2)"},m); const mo=mk("marker",{id:id+"-open",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10",fill:"none",stroke:color||"var(--ink-2)","stroke-width":"1.5"},mo); const mon=mk("marker",{id:id+"-on",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},d); mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--on)"},mon); }
 
-/* =========================================================================
-   MODEL — the as-built behaviour this board draws (threads, flows, sequence) and the
-   hand-placed component map. Structure also lives in the DSL above; `c4` maps map
-   nodes to their DSL element so the two views cross-reference.
-   ========================================================================= */
+/* ---------- MODEL ----------
+   What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
+   words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  // The board's colour groups: server = build-logic (blue), client = the repository's build scripts (purple), wire = build-logic's own
-  // tests (teal); the maintainer, and anything outside the build.
-  sides:{server:"build-logic",client:"repository build scripts",wire:"build-logic's own tests",consumer:"the maintainer",external:"outside the build: the modules, Maven Central"},
-  // Map node id → DSL element id, so the component map and the C4 tab cross-reference each other.
-  c4:{wrapper:"gametools.build.wrapper",gradleProps:"gametools.build.gradleProps",settings:"gametools.build.settings",root:"gametools.build.root",apiDocs:"gametools.build.apiDocs",
-      logic:"gametools.build.logicBuild",logicBuild:"gametools.build.logicBuild",kotlinLib:"gametools.build.kotlinLibrary",setTasks:"gametools.build.setTasks",portsLock:"gametools.build.portsLock",
-      published:"gametools.build.publishedLibrary",testkit:"gametools.build.testkit",coreB:"gametools.core",netB:"gametools.net",worldB:"gametools.world",umbB:"gametools.umbrella"},
-  structure: {
-    h:530,
-    lanes:[["REPOSITORY BUILD SCRIPTS",40,44,"start"],["INCLUDED BUILD",960,44,"end"],["THE MODULES' OWN BUILD FILES",40,330,"start"]],
-    notes:[{x:40,y:482,lines:["Outside this system, CI: ci.yml's five jobs run the set tasks, the Dokka task, assemble with the umbrella's two guards and :build-logic:integrationTest;","release.yml builds a v* tag and cuts the GitHub Release; pages.yml deploys the aggregated reference. Publishing to Maven Central is run by hand."]}],
-    nodes:[
-      {id:"wrapper",side:"client",vis:"int",x:40,y:56,w:182,h:50,t:"Gradle wrapper",s:["Gradle 9.7.1","gradlew · gradlew.bat"],
-        d:{role:"gradlew, gradlew.bat and gradle/wrapper pin Gradle 9.7.1 (gradle-9.7.1-bin), with a 10-second network timeout, no download retry and the distribution URL validated. A maintainer and every CI job that builds run it.",vis:"internal · build script",files:["gradle/wrapper/gradle-wrapper.properties","gradlew","gradlew.bat"],threads:["Gradle daemon"]}},
-      {id:"gradleProps",side:"client",vis:"int",x:238,y:56,w:182,h:50,t:"gradle.properties",s:["code style official","Dokka V2 plugin mode"],
-        d:{role:"Sets kotlin.code.style=official and opts into Dokka 2's rewritten V2 Gradle plugin (the dokka { } DSL and its dokkaGenerate tasks), with its warning off. It sets no version, group or Gradle option.",vis:"internal · build script",files:["gradle.properties"],threads:["Gradle daemon"]}},
-      {id:"settings",side:"client",vis:"int",x:40,y:118,w:380,h:50,t:"settings.gradle.kts",s:["plugin versions once · foojay 1.0.0 · Maven Central","includeBuild(build-logic) · 4 modules"],
-        d:{role:"Its pluginManagement resolves from the Gradle Plugin Portal and Maven Central and names org.jetbrains.kotlin.jvm, the serialization plugin and Dokka at 2.2.0, so the root and the modules apply them with no version; its comment says the three stay on one version, matching build-logic's markers. It applies foojay-resolver-convention 1.0.0, which resolves the Java toolchain, resolves every module's dependencies from Maven Central, names the root project MyGameTools, includes build-logic and includes gametools-core, gametools-net, gametools-world and the gametools umbrella.",vis:"internal · build script",files:["settings.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"root",side:"client",vis:"int",x:40,y:180,w:380,h:50,t:"build.gradle.kts (root)",s:["Kotlin plugins apply false · Dokka","no source · aggregates core, net, world"],
-        d:{role:"The root project holds no source and exists to aggregate the modules' API reference. It applies the Kotlin/JVM and serialization plugins with apply false, only so every module shares one plugin classloader with Dokka (its comment: otherwise each module's Dokka renders an empty site), and Dokka itself; declares dokka(project(...)) for gametools-core, gametools-net and gametools-world; names the publication GameTools and themes it with docs/dokka/styles/dokka-styles.css, the two brand logos and a footer. No subprojects block, no group or version.",vis:"internal · build script",files:["build.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"apiDocs",side:"client",vis:"pub",x:40,y:242,w:380,h:50,t:"API reference",s:["dokkaGeneratePublicationHtml · Dokka 2.2.0","each module's javadoc jar · one aggregated site"],
-        d:{role:"Dokka 2.2.0, in its V2 plugin mode, runs on each published module, applied by gametools.published-library and themed the same way; that output is the module's javadoc jar. At the root, dokkaGeneratePublicationHtml aggregates the three content modules into one publication, which pages.yml copies under /api/ of the project site and ci.yml's docs job builds on every push and pull request to master. The umbrella suppresses its own source sets and folds the three modules' pages into its javadoc jar.",vis:"public · Gradle tasks · build output",files:["build.gradle.kts","build-logic/src/main/kotlin/gametools.published-library.gradle.kts","gradle.properties"],threads:["Gradle daemon"]}},
-      {id:"coreB",side:"client",vis:"int",kind:"standalone",x:40,y:342,w:182,h:44,t:"gametools-core",s:"published-library · 5.1.0",
-        d:{role:"gametools-core's own build file, outside this system: it applies id(\"gametools.published-library\"), sets its coordinates io.github.spartanlabsgaming:gametools-core:5.1.0 and its POM name, opts its test compilation into ExperimentalGameToolsApi and sets its Dokka source link.",vis:"owned by gametools-core",files:["gametools-core/build.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"netB",side:"client",vis:"int",kind:"standalone",x:238,y:342,w:182,h:44,t:"gametools-net",s:"+ core, WebTools 2.0.0c",
-        d:{role:"gametools-net's own build file, outside this system: it applies id(\"gametools.published-library\"), adds gametools-core and io.github.spartanlaboratories:WebTools:2.0.0c as api, sets its coordinates at 5.1.0 and its POM name, and sets its Dokka source link.",vis:"owned by gametools-net",files:["gametools-net/build.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"worldB",side:"client",vis:"int",kind:"standalone",x:40,y:396,w:182,h:44,t:"gametools-world",s:"+ core · 5.1.0 unreleased",
-        d:{role:"gametools-world's own build file, outside this system: it applies id(\"gametools.published-library\"), adds gametools-core as api, sets its coordinates at 5.1.0 (not published yet) and its POM name, opts its test compilation into ExperimentalGameToolsApi and sets its Dokka source link.",vis:"owned by gametools-world",files:["gametools-world/build.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"umbB",side:"client",vis:"int",kind:"standalone",x:238,y:396,w:182,h:44,t:"gametools (umbrella)",s:"folds sources, docs · 2 guards",
-        d:{role:"The umbrella's own build file, outside this system: it applies id(\"gametools.published-library\"), re-exports the three modules through api, folds their sources archives into its sources jar and their Dokka pages into its javadoc jar, and adds verifyUmbrellaSourcesJar and verifyUmbrellaJavadocJar to its check. build-logic's TestKit tests build and check these jars.",vis:"owned by the umbrella",files:["gametools/build.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"logic",side:"server",vis:"int",container:true,x:460,y:56,w:500,h:400,t:"build-logic",s:"included build · kotlin-dsl · never published",
-        d:{role:"An included build, standalone, with its own settings: it resolves from Maven Central and the Gradle Plugin Portal, and its precompiled script plugins and GameServerPortsLock sit in the default package. It compiles when a module first requests one of its plugins and is cached afterwards. It is never published and never on a module's runtime classpath.",vis:"internal · included build",files:["build-logic/settings.gradle.kts","build-logic/build.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"logicBuild",side:"server",vis:"int",x:476,y:100,w:468,h:50,t:"build-logic/build.gradle.kts",s:["4 plugin markers · JUnit 5.11.4 · Gradle TestKit","integrationTest, 15 min · test excludes its classes"],
-        d:{role:"A kotlin-dsl build. Its dependencies are the plugin markers of Kotlin/JVM 2.2.0, the serialization plugin 2.2.0, vanniktech maven-publish 0.36.0 and Dokka 2.2.0 at literal versions, so the convention plugins apply them by id; for its tests, JUnit 5.11.4 through its BOM and Gradle TestKit. It registers integrationTest (selecting gametools.testing.integration.*, passing on an empty match, the repository root as the gametools.repoRoot system property, a 15-minute timeout) and makes test exclude that package, so ./gradlew build never starts a nested build.",vis:"internal · build script",files:["build-logic/build.gradle.kts","build-logic/settings.gradle.kts"],threads:["Gradle daemon","build-logic test JVM"]}},
-      {id:"kotlinLib",side:"server",vis:"pub",container:true,x:476,y:162,w:468,h:134,t:"gametools.kotlin-library",s:"Kotlin/JVM 2.2.0 · serialization · toolchain 23 · shared api",
-        d:{role:"Applies java-library, Kotlin/JVM and the serialization plugin, and sets jvmToolchain(23). Puts GeneralTools 2.2.0, kotlinx-serialization-json 1.7.3 and slf4j-api 2.0.16 on every module's api, and kotlin-test and logback-classic 1.5.18 on its tests. Registers gameServerPortsLock, puts test on the JUnit Platform with that lock, and registers the five set tasks. Its header says it can be applied alone to a module that is not published; no module does.",vis:"public · plugin id",files:["build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts"],threads:["Gradle daemon","module test JVM","gameServerPortsLock"]}},
-      {id:"setTasks",side:"server",vis:"pub",x:492,y:206,w:250,h:78,t:"five set tasks",s:["componentTest · integrationTest","deterministicTest · e2eTest","nonfunctionalTest","by package · none in check"],
-        d:{role:"registerLevelTest registers one Test task per set, in the verification group, over the module's test source set and on the JUnit Platform: each selects com.spartanlabs.gaming.testing.<set>.* and passes when nothing matches. integrationTest, e2eTest and nonfunctionalTest bind the game server's port and use gameServerPortsLock; componentTest and deterministicTest do not. None is added to check. Their descriptions still number the sets; the sets are component, integration, deterministic, e2e and nonfunctional.",vis:"public · Gradle tasks",files:["build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts"],threads:["module test JVM","gameServerPortsLock"]}},
-      {id:"portsLock",side:"server",vis:"int",x:754,y:206,w:174,h:78,t:"GameServerPortsLock",s:["gameServerPortsLock","one permit · test and","3 set tasks use it"],
-        d:{role:"An abstract BuildService with no parameters; its KDoc: every test task that starts a GameServer binds the one fixed common UDP port, so no two may run at the same time. gametools.kotlin-library registers it once per build with registerIfAbsent and maxParallelUsages = 1; test, integrationTest, e2eTest and nonfunctionalTest declare usesService, so Gradle runs them one at a time across every module.",vis:"internal · Kotlin class · default package",files:["build-logic/src/main/kotlin/GameServerPortsLock.kt","build-logic/src/main/kotlin/gametools.kotlin-library.gradle.kts"],threads:["gameServerPortsLock"]}},
-      {id:"published",side:"server",vis:"pub",x:476,y:308,w:468,h:50,t:"gametools.published-library",s:["applies kotlin-library · Dokka 2.2.0 · vanniktech 0.36.0","Central · signed · sources and javadoc jars · shared POM"],
-        d:{role:"Applies gametools.kotlin-library, Dokka and com.vanniktech.maven.publish: publishToMavenCentral(), signAllPublications(), and a JavaLibrary platform whose javadoc jar is the module's dokkaGeneratePublicationHtml output, with a sources jar. Sets the shared POM (inception year, URL, the Apache 2.0 licence, the developer, the SCM) and the Dokka theme, from the root project's files. Each module adds its own coordinates, POM name and description, and Dokka source link. All four modules apply it.",vis:"public · plugin id",files:["build-logic/src/main/kotlin/gametools.published-library.gradle.kts"],threads:["Gradle daemon"]}},
-      {id:"testkit",side:"wire",vis:"int",x:476,y:370,w:468,h:74,t:"TestKit tests · 2 classes · 9 tests",s:["gametools.testing.integration","UmbrellaArtifactAggregationTest · 6: the real repository","UmbrellaVerifyTaskContractTest · 3: throwaway projects"],
-        d:{role:"UmbrellaArtifactAggregationTest runs one nested build of the real repository (sourcesJar and dokkaJavadocJar of the umbrella, dokkaJavadocJar of gametools-core and gametools-net, and the umbrella's two guards) and reads the jars under each module's build/libs. UmbrellaVerifyTaskContractTest builds throwaway projects in temporary directories that prove each guard fails on an empty or chrome-only jar, and fails when the umbrella's build file no longer holds the guards' contract text. Only :build-logic:integrationTest runs them.",vis:"internal · test sources",files:["build-logic/src/test/kotlin/gametools/testing/integration/UmbrellaArtifactAggregationTest.kt","build-logic/src/test/kotlin/gametools/testing/integration/UmbrellaVerifyTaskContractTest.kt"],threads:["build-logic test JVM","TestKit daemon"]}}
-    ]
-  },
-  // Processes and the build service, keyed by name: side, kind, created, runs, sends (unused here), note.
-  threads:{
-    "Gradle daemon":{side:"client",kind:"process",daemon:false,created:"when ./gradlew runs: the wrapper starts Gradle 9.7.1, or reuses a running daemon",runs:"configures the settings, build-logic (compiling it on first use) and the four modules; runs the task graph: compiling, the jars, Dokka, the umbrella's guards, signing and publishing.",sends:[],note:""},
-    "module test JVM":{side:"server",kind:"process",daemon:false,created:"when a module's test or set task runs: Gradle's test worker for that task",runs:"the selected classes of that module on the JUnit Platform, with kotlin-test and logback-classic on the classpath.",sends:[],note:"test, integrationTest, e2eTest and nonfunctionalTest hold gameServerPortsLock while they run."},
-    "gameServerPortsLock":{side:"server",kind:"build service",daemon:false,created:"at configuration, once per build, by gametools.kotlin-library (registerIfAbsent)",runs:"nothing itself: a BuildService with maxParallelUsages = 1 that every module's test, integrationTest, e2eTest and nonfunctionalTest use, so Gradle never runs two of them at once and none hits a BindException on the common UDP port.",sends:[],note:"componentTest and deterministicTest do not use it."},
-    "build-logic test JVM":{side:"wire",kind:"process",daemon:false,created:"when :build-logic:integrationTest runs (build-logic's test runs nothing after its exclusion)",runs:"build-logic's two TestKit classes on the JUnit Platform, with the repository root as the gametools.repoRoot system property and a 15-minute timeout.",sends:[],note:""},
-    "TestKit daemon":{side:"wire",kind:"process",daemon:false,created:"by GradleRunner, for each nested build a TestKit class starts",runs:"the nested Gradle builds: one of the real repository, building the umbrella's and two modules' documentation jars and running the umbrella's guards, and throwaway projects in temporary directories.",sends:[],note:"No TestKit directory is configured: GradleRunner's default is used."}
-  },
-  // Decision paths: which tests a task runs.
-  flows:[
-    {id:"module",label:"a module's tasks",kicker:"TEST SELECTION",runsOn:"the Gradle daemon, then the module test JVM",foot:"none of the five set tasks is part of check; ./gradlew build runs test, which runs every class",
-     controls:[{key:"task",label:"Task run",def:"ports",options:[["fast","componentTest · deterministicTest"],["ports","integrationTest · e2eTest · nonfunctionalTest"],["test","test"]]},
-               {key:"pkg",label:"Test class package",def:"own",options:[["own","the task's own set"],["other","another set"]]}],
-     names:{fast:"a set task that binds no port",ports:"a port-binding set task",test:"test"},
-     nodes:{IN:{c:0,r:0,k:"p",t:["a test class","in a module"]},T:{c:1,r:0,k:"d",t:["which","task?"]},
-            M:{c:2,r:0,k:"d",t:["class in the","task's set?"]},B:{c:3,r:0,k:"d",t:["a port-","binding set?"]},
-            L:{c:4,r:0,k:"p",t:["takes","gameServerPortsLock"]},RUN:{c:5,r:0,k:"t",lvl:"✓ RUNS",t:["runs, holding","the lock"]},
-            SKIP:{c:2,r:1,k:"t",lvl:"– NOT RUN",t:["not selected;","the task passes"]},F:{c:3,r:1,k:"t",lvl:"✓ RUNS",t:["runs with","no lock"]},
-            TL:{c:1,r:1,k:"p",t:["takes","gameServerPortsLock"]},TR:{c:1,r:2,k:"t",lvl:"✓ RUNS",t:["test runs","every class"]}},
-     edges:[["IN","T"],["T","M","set"],["T","TL","test"],["M","B","yes"],["M","SKIP","no"],["B","L","yes"],["B","F","no"],["L","RUN"],["TL","TR"]],
-     rules(s){ const p=["IN","T"], R=(o,irr)=>({path:p,outcome:o,irrelevant:irr||[]});
-       if(s.task==="test"){ p.push("TL","TR"); return R("test runs every class of the module's test source set, this one included, holding gameServerPortsLock; check depends on it, so ./gradlew build runs it.",["pkg"]); }
-       p.push("M");
-       if(s.pkg==="other"){ p.push("SKIP"); return R("Each set task selects only com.spartanlabs.gaming.testing.<its set>.*, so this class does not run; the task passes even when it selects nothing (isFailOnNoMatchingTests = false)."); }
-       p.push("B");
-       if(s.task==="fast"){ p.push("F"); return R("componentTest and deterministicTest run their set with no lock: their tests start no GameServer."); }
-       p.push("L","RUN"); return R("integrationTest, e2eTest and nonfunctionalTest take the one permit of gameServerPortsLock, so no other port-binding task of any module runs meanwhile; then the class runs."); }},
-    {id:"buildlogic",label:"build-logic's own tasks",kicker:"TEST SELECTION",runsOn:"the build-logic test JVM; nested builds on the TestKit daemon",foot:"CI runs :build-logic:integrationTest in its build-logic job",
-     controls:[{key:"task",label:"Task run",def:"it",options:[["it",":build-logic:integrationTest"],["test",":build-logic:test"],["build","./gradlew build from the root"]]}],
-     names:{it:":build-logic:integrationTest",test:":build-logic:test",build:"./gradlew build from the root"},
-     nodes:{IN:{c:0,r:0,k:"p",t:["./gradlew","a task"]},Q:{c:1,r:0,k:"d",t:["names a","build-logic task?"]},
-            NR:{c:1,r:1,k:"t",lvl:"– NOT RUN",t:["build-logic's","tests not run"]},
-            K:{c:2,r:0,k:"d",t:["integrationTest","or test?"]},NONE:{c:2,r:1,k:"t",lvl:"– NOT RUN",t:["nothing left;","the task passes"]},
-            NEST:{c:3,r:0,k:"p",t:["nested builds","via GradleRunner"]},RUN:{c:4,r:0,k:"t",lvl:"✓ RUNS",t:["2 classes,","9 tests"]}},
-     edges:[["IN","Q"],["Q","K","yes"],["Q","NR","no"],["K","NEST"],["K","NONE","test"],["NEST","RUN"]],
-     rules(s){ const p=["IN","Q"], R=o=>({path:p,outcome:o,irrelevant:[]});
-       if(s.task==="build"){ p.push("NR"); return R("./gradlew build from the root runs the root build's own tasks; build-logic is an included build, so its tests run only when named, as :build-logic:integrationTest."); }
-       p.push("K");
-       if(s.task==="test"){ p.push("NONE"); return R("build-logic's test excludes gametools.testing.integration.*, which holds both classes, and passes with nothing to run (isFailOnNoMatchingTests = false)."); }
-       p.push("NEST","RUN"); return R("Both classes run, with a 15-minute timeout: UmbrellaArtifactAggregationTest's nested build of the real repository builds the umbrella's sources and javadoc jars and two modules' javadoc jars and runs the umbrella's two guards; UmbrellaVerifyTaskContractTest's throwaway projects prove the guards fail on empty jars and that their copied contract still matches the umbrella's build file."); }}
-  ],
-  // The sequence: how ./gradlew integrationTest configures and runs gametools-net's set task.
-  sequence:{
-    kicker:"SEQUENCE · SET TASK RUN",
-    lifelines:[{n:"maintainer",side:"consumer"},{n:"Gradle",side:"client"},{n:"settings",side:"client"},{n:"build-logic",side:"server"},{n:"gameServerPortsLock",side:"server"},{n:"gametools-net",side:"external"}],
-    phases:[["CONFIGURE",0,7],["RUN",8,12]],
-    steps:[
-      {f:0,t:1,l:"./gradlew integrationTest",n:"The wrapper starts Gradle 9.7.1. An unqualified task name runs in every module that has it: all four apply the plugin that registers it, and the umbrella has no tests, so its task has nothing to run."},
-      {f:1,t:2,l:"evaluate settings",n:"settings.gradle.kts: the plugin versions in pluginManagement, the foojay resolver 1.0.0, Maven Central for dependencies, the root project MyGameTools, the included build-logic and the four modules."},
-      {f:2,t:3,l:"includeBuild(build-logic)",n:"build-logic is included; it compiles, with its four plugin markers on its classpath, when a module first requests one of its plugins, and is cached afterwards."},
-      {f:5,t:3,l:"id(gametools.published-library)",n:"gametools-net's plugins block applies the convention plugin by id, with no version."},
-      {f:3,t:5,l:"Kotlin/JVM · toolchain 23 · shared api",n:"gametools.published-library applies gametools.kotlin-library: java-library, Kotlin/JVM 2.2.0 and serialization on jvmToolchain(23), GeneralTools 2.2.0, kotlinx-serialization-json 1.7.3 and slf4j-api 2.0.16 as api, the test dependencies; then Dokka, vanniktech's publishing, the shared POM and the theme."},
-      {f:3,t:4,l:"registerIfAbsent(lock)",n:"One service per build: the first module to configure registers it with maxParallelUsages = 1, and every other module gets the same one."},
-      {f:3,t:5,l:"registerLevelTest × 5",n:"The five set tasks over the test source set, each selecting com.spartanlabs.gaming.testing.<set>.*; integrationTest, e2eTest and nonfunctionalTest declare usesService(gameServerPortsLock), and test does too."},
-      {f:5,t:5,self:true,l:"api core · WebTools 2.0.0c · 5.1.0",n:"gametools-net's own lines: gametools-core and WebTools 2.0.0c as api, its coordinates at 5.1.0, its POM name and description, its Dokka source link."},
-      {f:1,t:4,l:"integrationTest asks for the permit",n:"Before the task runs, Gradle takes the lock's one permit."},
-      {f:4,t:1,l:"permit held",ret:true,n:"While it is held, no other task that uses the lock runs, in this module or another."},
-      {f:1,t:5,l:"testing.integration.* on the test JVM",n:"Gradle's test worker runs gametools-net's integration classes on the JUnit Platform; they start a GameServer on the common UDP port."},
-      {f:5,t:1,l:"results",ret:true,n:"A failing test fails the task and the build; nothing retries it."},
-      {f:1,t:4,l:"permit released",n:"The next port-binding task, in this module or another, can take it."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -1233,7 +2399,7 @@ function parseDsl(src){
 /* a count and its noun, "1 view", "2 views" */
 const plural=(n,one,many)=>`${n} ${Number(n)===1?one:(many||one+"s")}`;
 const C4=parseDsl(document.getElementById("dsl").textContent);
-$("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
+if($("#dsl-stats")) $("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
 
 const el=id=>C4.elements[id];
 /* Planned, from the data (system/RULES.md §2, "Planned parts"): a part tied to a DSL element — a structure node through MODEL.c4 or its
@@ -1462,7 +2628,7 @@ function openC4(elementId){ show("t-c4"); const vi=C4.views.findIndex(v=>v.type=
 /* ---------- Structure ---------- */
 function renderStructure(){
   const svg=$("#svg-structure"); if(svg.dataset.done) return; svg.dataset.done="1";
-  /* the canvas: 1000 wide, its height recorded on the board (MODEL.structure.h: 612 by default, at most 812; dashboards-skill/35) */
+  /* the canvas: 1000 wide, its height recorded on the board (MODEL.structure.h: 612 by default, at most 812; system/RULES.md §2) */
   const SH=Math.min(812,Math.max(200,Number(MODEL.structure.h)||612)); svg.setAttribute("viewBox",`0 0 1000 ${SH}`);
   /* a neutral band behind a lane (the wire between two sides, say), only where MODEL.structure.band asks for one: [x, y, w, h] */
   const band=MODEL.structure.band; if(Array.isArray(band)&&band.length===4) mk("rect",{x:band[0],y:band[1],width:band[2],height:band[3],rx:6,class:"band"},svg);
@@ -1481,11 +2647,13 @@ function renderStructure(){
   });
   MODEL.structure.notes.forEach(nt=>txt(svg,nt.x,nt.y,nt.lines,"note",null,13));
 }
+/* The board's own word at a key of MODEL.words ("chip", "sends", "threads.eager" …), else the template's neutral one (system/RULES.md §2) */
+function boardWord(key,fallback){ const v=String(key).split(".").reduce((o,k)=>o&&typeof o==="object"?o[k]:undefined,MODEL.words); return typeof v==="string"&&v.trim()?v.trim():fallback; }
 function selectNode(id){
   const n=MODEL.structure.nodes.find(x=>x.id===id); if(!n) return;
   document.querySelectorAll("#svg-structure .node").forEach(g=>g.classList.toggle("sel",g.dataset.id===id));
   const d=n.d||{}; const sideName=(MODEL.sides||{})[n.side]||n.side||"";
-  let html=`<div class="kicker">${n.chip?"DATAGRAM TAG":"COMPONENT"} · ${sideName.toUpperCase()}</div><div class="name">${esc(n.t)}</div><div class="vis">${esc(d.vis||"")}</div><p>${esc(d.role||"")}</p><dl>`;
+  let html=`<div class="kicker">${n.chip?esc(boardWord("chip","TAG").toUpperCase()):"COMPONENT"} · ${sideName.toUpperCase()}</div><div class="name">${esc(n.t)}</div><div class="vis">${esc(d.vis||"")}</div><p>${esc(d.role||"")}</p><dl>`;
   if(d.files&&d.files.length) html+=`<dt>Source</dt><dd>${d.files.map(flink).join("<br>")}</dd>`;
   if(d.threads&&d.threads.length) html+=`<dt>Runs on</dt><dd>${d.threads.map(t=>`<span class="tchip ${MODEL.threads[t].side}">${t}</span>`).join("")}</dd>`;
   const c4id=MODEL.c4[id]; if(c4id&&el(c4id)){ const e=el(c4id); html+=`<dt>In the C4 model</dt><dd><button class="linkbtn" data-c4="${c4id}">${esc(e.name)} · ${e.tags.slice(2).map(esc).join(", ")||"component"} → open</button></dd>`; }
@@ -1498,7 +2666,7 @@ function selectThread(id){
   const t=MODEL.threads[id]; if(!t) return;
   document.querySelectorAll(".thread").forEach(x=>x.classList.toggle("sel",x.dataset.t===id));
   let html=`<div class="kicker">${esc((t.kind||"thread").toUpperCase())} · ${esc(((MODEL.sides||{})[t.side]||t.side).toUpperCase())}${t.daemon===false?"":" · DAEMON"}</div><div class="name">${id}</div><div class="vis">created ${esc(t.created)}</div><p>${esc(t.runs)}</p><dl>`;
-  if(t.sends.length) html+=`<dt>Puts on the wire</dt><dd>${t.sends.map(esc).join("<br>")}</dd>`;
+  if(t.sends.length) html+=`<dt>${esc(boardWord("sends","Sends"))}</dt><dd>${t.sends.map(esc).join("<br>")}</dd>`;
   if(t.note) html+=`<dt>Note</dt><dd>${esc(t.note)}</dd>`;
   inspect(html+"</dl>");
 }
@@ -1509,8 +2677,14 @@ document.querySelectorAll(".thread").forEach(x=>{ x.addEventListener("click",()=
    grid, builds the controls, and lights the path the rules return. Nothing here is specific to one system. */
 const CW=138,CH=70,NW=118,NH=50,X0=12,Y0=12;
 const fx=n=>X0+n.c*CW, fy=n=>Y0+n.r*CH;
-// An end's stripe is status-coloured by its level, and always drawn with the level's name beside it.
-const lvlCol=l=>l==="DELIVER"?"var(--good)":l==="WARN"?"var(--serious)":"var(--muted)";
+/* An end's stripe takes its status colour (system/RULES.md §2, flows; §4): its status when it is one of the five, else its level's,
+   DELIVER good, WARN serious, any other neutral; a status colour drawn with its glyph and a word beside it, the level's, else the status's
+   (GUIDANCE.md §1, "Status"), neutral with no glyph. */
+const END_STATUS={good:["var(--good)","✓"],warning:["var(--warning)","!"],serious:["var(--serious)","!!"],critical:["var(--critical)","✕"],neutral:["var(--muted)",""]};
+const endStatus=n=>Object.prototype.hasOwnProperty.call(END_STATUS,n.status)?n.status:n.lvl==="DELIVER"?"good":n.lvl==="WARN"?"serious":"neutral";
+const endCol=n=>END_STATUS[endStatus(n)][0], endGlyph=n=>END_STATUS[endStatus(n)][1];
+const endWord=n=>n.lvl||(endStatus(n)!=="neutral"&&n.status===endStatus(n)?n.status:"");
+const endTag=n=>[endGlyph(n),endWord(n)].filter(Boolean).join(" ");
 const flowState={}; let flowVariant=MODEL.flows[0].id;
 const flowOf=()=>MODEL.flows.find(v=>v.id===flowVariant);
 function flowStateFor(v){ if(!flowState[v.id]){ flowState[v.id]={}; v.controls.forEach(c=>flowState[v.id][c.key]=c.def); } return flowState[v.id]; }
@@ -1539,18 +2713,18 @@ function renderFlow(){
     if(n.k==="d") mk("polygon",{points:`${x+12},${y} ${x+NW-12},${y} ${x+NW},${y+NH/2} ${x+NW-12},${y+NH} ${x+12},${y+NH} ${x},${y+NH/2}`},g);
     else mk("rect",{x,y,width:NW,height:NH,rx:n.k==="t"?3:6},g);
     // The stripe's colour goes in style, not the fill attribute: .fnode.t rect would otherwise repaint it surface-grey.
-    if(n.k==="t"){ mk("rect",{x,y,width:4,height:NH,rx:1,class:"stripe",style:`fill:${lvlCol(n.lvl)}`},g); if(n.lvl) txt(g,x+NW-6,y+10,n.lvl,"lvl","end"); }
+    if(n.k==="t"){ mk("rect",{x,y,width:4,height:NH,rx:1,class:"stripe",style:`fill:${endCol(n)}`},g); if(endTag(n)) txt(g,x+NW-6,y+10,endTag(n),"lvl","end"); }
     txt(g,x+NW/2+(n.k==="t"?2:0),y+(n.t.length>1?21:28),n.t,"","middle",12);
   });
   if(F.foot) txt(svg,X0,Y0+(maxR+1)*CH+12,F.foot,"flabel");
   flowKey(F);
   highlightFlow();
 }
-/* The legend for the flow on screen: its shapes, the outcome levels its ends use (grouped by stripe colour), lit and faded, and planned
-   only where a node is (an edge is drawn planned only beside a planned node). */
+/* The legend for the flow on screen: its shapes, the status its ends take (grouped by stripe colour, each with its glyph and the words its
+   ends carry), lit and faded, and planned only where a node is (an edge is drawn planned only beside a planned node). */
 function flowKey(F){
-  const ends=new Map(); Object.values(F.nodes).filter(n=>n.k==="t").forEach(n=>{ const c=lvlCol(n.lvl), l=ends.get(c)||[]; if(n.lvl&&!l.includes(n.lvl)) l.push(n.lvl); ends.set(c,l); });
-  $("#flow-key").innerHTML=`<span><i class="hex"></i>decision</span><span><i></i>step</span>`+[...ends].map(([c,l])=>`<span><i class="end" style="border-left-color:${c}"></i>ends · ${esc(l.join(" · ")||"outcome")}</span>`).join("")+`<span><i class="ln on"></i>the path these inputs take</span><span><i class="ln off"></i>not taken</span>`+(Object.values(F.nodes).some(isPlanned)?`<span><i class="pln"></i>planned, not built</span>`:"");
+  const ends=new Map(); Object.values(F.nodes).filter(n=>n.k==="t").forEach(n=>{ const c=endCol(n), e=ends.get(c)||{g:endGlyph(n),l:[]}, w=endWord(n); if(w&&!e.l.includes(w)) e.l.push(w); ends.set(c,e); });
+  $("#flow-key").innerHTML=`<span><i class="hex"></i>decision</span><span><i></i>step</span>`+[...ends].map(([c,e])=>`<span><i class="end" style="border-left-color:${c}"></i>ends · ${e.g?esc(e.g)+" ":""}${esc(e.l.join(" · ")||"outcome")}</span>`).join("")+`<span><i class="ln on"></i>the path these inputs take</span><span><i class="ln off"></i>not taken</span>`+(Object.values(F.nodes).some(isPlanned)?`<span><i class="pln"></i>planned, not built</span>`:"");
 }
 function highlightFlow(){
   const F=flowOf(), s=flowStateFor(F), res=F.rules(s), set=new Set(res.path), svg=$("#svg-flow"), irr=new Set(res.irrelevant||[]);
@@ -1617,11 +2791,85 @@ function renderState(){
 }
 renderState();
 
+/* ---------- System types and adoption states (system/RULES.md §7, "System type and adoption state") ----------
+   The same block in the system and the supersystem templates, its values those of system/scripts/systemtypes.js (verify/cases-system-types.js
+   holds them equal); the terms are R-151 (Systems — the system types and the adoption state). A system's type is one node of the tree, drawn
+   as its path from the top. A system of a Traditional type has an adoption state, each drawn with its glyph in the neutral ramp, delinquent
+   alone in the warning colour. Delinquent is never recorded: the board works it out, an intended record whose standard system's latest
+   stable release (the latest GitHub release, no draft and no pre-release, whose tagged commit's build files move the record's artifact's
+   version; its tag's wording decides nothing), at the version those build files give it, as the stamp read it into state.json
+   (standardReleases), is at 1.0 or above with no pre-release suffix; with no reading or a failed one, it draws intended with a gap, never
+   delinquent; the card says when the stamp read it. A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
+   addition's augmentation class is a neutral Badge, a planned one dashed; its ref links where the standard records it. */
+const ST_TYPES=[{id:"traditional",name:"Traditional",parent:null},{id:"novel",name:"Novel",parent:null},{id:"meta",name:"Meta",parent:"traditional"},{id:"build",name:"Build",parent:"meta"},{id:"failure",name:"Failure",parent:"meta"},{id:"logging",name:"Logging",parent:"meta"},{id:"testing",name:"Testing",parent:"meta"},{id:"primitive",name:"Primitive",parent:"traditional"},{id:"common",name:"Common",parent:"traditional"},{id:"networking",name:"Networking",parent:"common"}];
+const ST_CARDS={networking:["dataFormat","apiStyle","protocol"]};
+const ST_PROPERTIES={dataFormat:"Data Format",apiStyle:"API Style",protocol:"Protocol"};
+const ST_STATES=[{k:"standard",g:"≡"},{k:"augmented",g:"≡+"},{k:"declined",g:"⊘"},{k:"unstandardized",g:"∅"},{k:"intended",g:"→≡"},{k:"delinquent",g:"≢",warn:true,derived:true}];
+const ST_AUGMENTATION_CLASSES=["unconsidered","planned","partial","excluded"];
+const stType=id=>ST_TYPES.find(t=>t.id===id)||null;
+const stPath=id=>{ const out=[]; let t=stType(id); while(t&&out.length<ST_TYPES.length){ out.unshift(t); t=stType(t.parent); } return out; };
+const stPathText=id=>stPath(id).map(t=>t.name).join(" › ");
+const stTraditional=id=>stPath(id).some(t=>t.id==="traditional");
+const stEsc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const stStable=v=>{ const m=/^(\d+)\.(\d+)(?:\.(\d+))?([a-z])?([-+].*)?$/.exec(String(v==null?"":v).trim()); return !!m&&Number(m[1])>=1&&!(m[5]&&m[5].startsWith("-")); };
+/* the standard system's latest stable release as the board's stamp read it (state.json standardReleases, by repo, then by artifact): {tag,
+   version} (the version its build files give the system), {tag:null} (none published), {error}, or null */
+const stReleaseOf=a=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, rs=B&&typeof B==="object"&&B.repos&&typeof B.repos==="object"?B.repos:null, sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null, sys=rs&&sd?rs[sd.repo]:null;
+  const r=sys&&typeof sys==="object"&&!Array.isArray(sys)&&typeof sd.artifact==="string"&&Object.prototype.hasOwnProperty.call(sys,sd.artifact)?sys[sd.artifact]:null; return r&&typeof r==="object"&&!Array.isArray(r)?r:null; };
+/* stable (at 1.0 or above), below (below 1.0, a pre-release, or none published) or unread (no reading, a failed one, no version) */
+const stStanding=r=>{ if(!r||typeof r.error==="string"||!Object.prototype.hasOwnProperty.call(r,"tag")) return "unread"; if(r.tag===null) return "below"; return typeof r.version!=="string"||!r.version.trim()?"unread":stStable(r.version)?"stable":"below"; };
+/* the state the board shows: the recorded one, but intended toward a standard system whose latest stable release is at 1.0 or above is delinquent */
+const stShown=a=>{ if(!a||typeof a!=="object"||!ST_STATES.some(S=>S.k===a.state&&!S.derived)) return null; return a.state==="intended"&&a.standard&&stStanding(stReleaseOf(a))==="stable"?"delinquent":a.state; };
+/* what an intended or delinquent record was worked out from: the standard system's latest stable release, or a gap where the stamp did not read it */
+const stReleaseNote=a=>{ const r=stReleaseOf(a), st=stStanding(r), v=r&&typeof r.version==="string"?r.version:null;
+  if(st==="stable") return ` <small>recorded intended; the standard's latest stable release, ${stEsc(v)}, is at 1.0 or above</small>`;
+  if(st==="below") return r.tag===null?` <small>the standard has published no stable release</small>`:` <small>the standard's latest stable release: ${stEsc(v)}</small>`;
+  return ` <span class="gap">the standard's latest stable release not read at the stamp</span>`; };
+/* when the stamp read the latest stable releases of the standard systems a card's intended records name (state.json standardReleases
+   checkedAt), said as the consumers reading says its own; "" where none of them was read */
+const stReleaseRead=recs=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, t=B&&typeof B==="object"&&typeof B.checkedAt==="string"&&!isNaN(Date.parse(B.checkedAt))?B.checkedAt:null; if(!t) return "";
+  const n=new Set((recs||[]).filter(a=>{ if(!a||typeof a!=="object"||a.state!=="intended"||!a.standard) return false; return stStanding(stReleaseOf(a))!=="unread"; }).map(a=>`${a.standard.repo} ${a.standard.artifact}`)).size; if(!n) return "";
+  return `<p class="st-read"><small>${n===1?"the standard's latest stable release":"the standards' latest stable releases"} read ${typeof when==="function"?when(t):stEsc(t)}</small></p>`; };
+const stStateHtml=k=>{ const S=ST_STATES.find(x=>x.k===k); return S?`<span class="st-state${S.warn?" warn":""}"><i aria-hidden="true">${S.g}</i> ${S.k}</span>`:""; };
+/* the standard system as a record names it: its artifact (the repository's name where none is recorded), then its version where one is */
+const stStandard=a=>{ const sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null; if(!sd) return "";
+  const nm=typeof sd.artifact==="string"&&sd.artifact.trim()?sd.artifact:String(sd.repo||"").split("/").pop(); return `<code>${stEsc(nm)}</code>${typeof sd.version==="string"&&sd.version.trim()?` ${stEsc(sd.version)}`:""}`; };
+/* a ref: owner/repo#n opens that issue, an https URL itself; anything else is said as written */
+const stRef=(r,words)=>{ const s=String(r==null?"":r).trim(), m=/^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(s), url=m?`https://github.com/${m[1]}/issues/${m[2]}`:/^https:\/\//.test(s)?s:null;
+  return url?`<a href="${stEsc(url)}" target="_blank" rel="noopener">${stEsc(words)}</a>`:`<code>${stEsc(s)}</code>`; };
+/* an adoption record drawn: its state and the standard system with its version, then the justification or the additions; "" when none is in its form */
+function stAdoptionHtml(a,full){ const k=stShown(a); if(!k) return "";
+  let h=`<p>${stStateHtml(k)}${a.standard?` · ${stStandard(a)}`:""}${a.state==="intended"&&a.standard?stReleaseNote(a):""}</p>`;
+  if(a.state==="declined"&&a.justification) h+=full?`<p>${stEsc(a.justification)}</p>`:"";
+  if(a.state==="augmented"&&Array.isArray(a.additions)&&a.additions.length) h+=full?`<p>additions <small>${a.additions.length}</small></p><ul>${a.additions.map(x=>{ const pl=x&&x.augmentationClass==="planned";
+    return `<li${pl?' class="planned"':""}>${stEsc(x&&x.what)} <span class="badge st-cls${pl?" planned":""}">${stEsc(x&&x.augmentationClass)}</span>${x&&x.ref?` ${stRef(x.ref,pl?"its plan":"its record")}`:""}</li>`; }).join("")}</ul>`:` <small>${a.additions.length} addition${a.additions.length===1?"":"s"}</small>`;
+  return h; }
+/* the Guarantees' Legend entries for what the block drew in the section */
+function stLegend(sec){ if(!sec) return []; const shown=[...new Set([...sec.querySelectorAll(".st-state")].map(e=>e.textContent.trim().split(/\s+/).pop()))];
+  return [shown.length?`<span>${ST_STATES.filter(S=>shown.includes(S.k)).map(S=>stStateHtml(S.k)).join(" ")} the adoption state: where the repository stands on the standard system of its type${shown.includes("delinquent")?"; delinquent, in the warning colour, is worked out by the board: an intended record whose standard system's latest stable release, read at the stamp, is at 1.0 or above":""}</span>`:"",
+    sec.querySelector(".st-cls")?`<span><span class="badge st-cls">augmentation class</span> an addition's augmentation class: where the standard system stands on it, not the repository's own code${sec.querySelector(".st-cls.planned")?"; dashed: planned":""}</span>`:""]; }
+/* ---------- System types and adoption states: end ---------- */
+
+/* the system's type and its adoption state on its board (system/RULES.md §2, §5): drawn from state.json, which apply-state.js copies from the
+   registry at the stamp, never by hand: the "system type" Tag in the header, its path from the top, before the as-is stamp; in the
+   Guarantees Panel, the type's property sheet where its type has one, each property by its name with its value or a gap, and the Adoption
+   state card of a system of a Traditional type. A system with no type records none of them and draws none. */
+function renderTypes(){ const S=STATE||{}, chips=document.querySelector("header .chips"), at=document.getElementById("chip-asis");
+  const old=document.getElementById("chip-type"); if(old) old.remove();
+  if(S.systemType&&stType(S.systemType)&&chips){ const c=document.createElement("span"); c.className="chip"; c.id="chip-type"; c.innerHTML=`<span class="ck">system type</span> <b>${stEsc(stPathText(S.systemType))}</b>`; chips.insertBefore(c,at&&at.parentNode===chips?at:null); }
+  const G=document.querySelector("section.guarantees .guarantee-cards"); if(!G) return;
+  G.querySelectorAll(".st-card").forEach(e=>e.remove());
+  if(!stType(S.systemType)) return;
+  const card=ST_CARDS[S.systemType], f=S.propertySheet&&typeof S.propertySheet==="object"?S.propertySheet:{};
+  if(card) G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-type-card"><h3>${stEsc(stType(S.systemType).name)} property sheet</h3><dl class="st-facts">${card.map(k=>`<dt>${stEsc(ST_PROPERTIES[k]||k)}</dt><dd>${typeof f[k]==="string"&&f[k].trim()?stEsc(f[k]):'<span class="gap">not recorded</span>'}</dd>`).join("")}</dl></div>`);
+  if(stTraditional(S.systemType)) G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-adoption-card"><h3>Adoption state</h3>${stAdoptionHtml(S.adoption,true)||'<p><span class="gap">no adoption state recorded</span></p>'}${stReleaseRead([S.adoption])}</div>`); }
+renderTypes();
+
 /* ---------- The Guarantees' and the Context's legends (GUIDANCE.md §2) ----------
    Generated from what each section draws, so a hand-written guarantee card or card needs no legend of its own: the system swatches present, a
    planned (dashed, faded) row, a gap, the one neutral series of the test-set bars, the badges and their meaning, a tracking issue's
    chain's StepBar. A section that draws no encoding shows no legend. */
-/* A tracking issue's chain on the roadmap (dashboards-skill/54; nomenclature/ui.md, StepBar), written <span class="chainprog"
+/* A tracking issue's chain on the roadmap (docs/nomenclature/ui.md in SpartanUI, StepBar), written <span class="chainprog"
    data-landed="n" data-total="m"> holding one <span data-unit="done|current|todo">its name</span> per unit in landing order: drawn
    "chain n of m landed" in its place and, on a line of its own under the roadmap item, a StepBar, one chevron per unit with the unit's name
    inside, done (landed), current (in progress) or to come. A state board draws no work in progress, so the current unit carries no mark.
@@ -1642,7 +2890,7 @@ function sectionKeys(){
     if(!html){ if(k) k.remove(); return; } if(!k){ k=document.createElement("div"); k.className="legend"; k.id=id; sec.appendChild(k); } k.innerHTML=html; };
   const G=document.querySelector("section.guarantees"), C=document.querySelector("section.context"), has=(s,q)=>!!(s&&s.querySelector(q));
   const swatches=(s,cls)=>typeof sysKey==="function"&&s?sysKey([...new Set([...s.querySelectorAll("[data-sys]")].map(e=>e.dataset.sys))],cls):"";
-  put(G,"guarantees-key",[swatches(G,"swk"),
+  put(G,"guarantees-key",[swatches(G,"swk"),...(typeof stLegend==="function"?stLegend(G):[]),
     has(G,".bars")?`<span><i class="barsk"></i>test classes per set: one series, one neutral fill</span>`:"",
     has(G,".planned")?`<span><i class="pln"></i>dashed, faded: about a planned part, nothing built yet</span>`:"",
     has(G,".gap")?`<span><i class="gapk">gap</i>italic, muted: not established, said as a gap</span>`:"",
@@ -1656,6 +2904,23 @@ function sectionKeys(){
       return [st.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"",st.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress</span>`:"",st.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""]; })()]);
 }
 sectionKeys();
+/* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
+   A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
+   far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+  const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+    const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
+      inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
+    g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
+function bodyKeys(){ document.querySelectorAll(".legend[data-drawn]").forEach(k=>{ const v=k.closest(".view"), all=k.dataset.drawn==="all", has=q=>[...v.querySelectorAll(q)].some(e=>!k.contains(e)), at=(q,i,w)=>all&&has(q)?`<span>${i}${w}</span>`:"";
+  const slugs=[...new Set([...v.querySelectorAll("[data-sys]")].filter(e=>!k.contains(e)).map(e=>e.dataset.sys))];
+  k.insertAdjacentHTML("beforeend",(typeof sysKey==="function"&&slugs.length?sysKey(slugs,has("tr[data-sys]")?"sbar":"sys"):"")
+    +at(".dnode.lib",'<i class="ext"></i>',"outside the repository")+at(".ddep.api",'<i class="lnapi"></i>',"api: on the consumer's compile classpath")+at(".ddep.impl",'<i class="lnimpl"></i>',"implementation: at runtime only")
+    +at(".chk.ok",'<span class="chk ok"></span>',"checked")+at(".chk.gapc",'<span class="chk gapc"></span>',"checked, with a known gap")+at(".chk.none",'<span class="chk none"></span>',"not checked")
+    +at(".gap",'<i class="gapk">gap</i>',"italic, muted: not established, said as a gap")+(has(".planned")&&!k.querySelector(".pln")?'<span><i class="pln"></i>planned, not built</span>':""));
+  if(!k.childElementCount) k.remove(); }); }
+bodyMaps(); bodyKeys();
 
 /* labels:begin. The labels of the Tabs the displays bring (verify/slots.json "tabs"): each a decided name, or null while it is undecided (the
    Tab is then never added). In a working copy of the skill an undecided label holds a placeholder, "⟦T-n⟧", which cannot pass for a name: the
@@ -2309,7 +3574,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a datagram tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it puts on the wire.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
@@ -2335,10 +3600,11 @@ function tabKeys(list,go){ list.forEach((t,i)=>{ t.tabIndex=t.getAttribute("aria
 tabKeys(tabs,id=>show(id));
 let start="t-structure";
 try{ const s=localStorage.getItem("dash-tab-"+location.pathname); if(s&&document.getElementById(s)) start=s; }catch(e){}
+if(tabs[0]&&!document.getElementById(start)) start=tabs[0].id;
 const hash=location.hash.replace("#",""); if(hash&&document.getElementById("t-"+hash)) start="t-"+hash;
 show(start);
 
-/* ---------- The theme switch (GUIDANCE.md §1, Themes; §12, "Switch") ----------
+/* ---------- The theme switch (GUIDANCE.md §1, Themes; R-10040 (Subtyped), "Switch") ----------
    A switch in the header (the renderer adds it when the board's header has none): ☀ light at its left end, ☾ night at its right, the
    knob at the palette shown (aria-checked while night). Until it is clicked the board follows the system setting; a click picks the
    other palette and remembers it (localStorage "dashboards-theme", shared by every dashboard of the same origin) across boards and
@@ -2357,7 +3623,7 @@ show(start);
   if(mq&&mq.addEventListener) mq.addEventListener("change",label);
   if(window.MutationObserver) new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   label(); })();
-/* ---------- The inspector switch and the inspector's Hide button (GUIDANCE.md §6, "The inspector switch"; §12, "Switch") ----------
+/* ---------- The inspector switch and the inspector's Hide button (GUIDANCE.md §6, "The inspector switch"; R-10040 (Subtyped), "Switch") ----------
    A switch in the header, left of the theme switch, that shows or hides the inspector (aria-checked while shown), and in the inspector's
    head, right of its heading, the Hide button (an eye struck through and the word "Hide"), which hides it and moves the focus to the switch.
    Both drive one state, so the switch is always in step. Shown when a board opens until hidden; the choice is remembered across boards
