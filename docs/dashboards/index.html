@@ -926,17 +926,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
 <script type="application/json" id="content">
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "repository",
-  "key": "mygametools",
+  "slug": "mygametools",
   "header": {
     "trail": "MyGameTools",
     "name": "MyGameTools",
     "function": "GameTools, a Kotlin/JVM engine layer for 2D multiplayer games, as five systems: gametools-core holds the object model and the simulation, gametools-net the UDP game server on it, gametools-world the map and its zones on it, the gametools umbrella re-exports all three on one dependency line, and one Gradle build builds, tests and publishes them on one version.",
     "chips": [
       {"from": "systems"},
-      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM** · Java toolchain 23"},
-      {"key": "maven-group", "label": "Maven group", "value": "**io.github.spartanlabsgaming**"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM** · Java toolchain 23"},
+      {"id": "maven-group", "label": "Maven group", "value": "**io.github.spartanlabsgaming**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
@@ -945,13 +945,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "sides": {"consumer": "the game's code", "external": "outside the repository"},
   "tabs": [
     {
-      "key": "systems",
+      "id": "systems",
       "label": "Systems",
       "title": "Systems",
       "lede": "Each system keeps its colour on every tab of this board; a built card opens the system's own board."
     },
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "How the systems compose and depend on each other",
       "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
@@ -959,12 +959,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "map": {
         "height": 340,
         "lanes": [
-          {"key": "published-modules", "text": "PUBLISHED MODULES", "at": {"x": 40, "y": 30}, "align": "start"},
-          {"key": "build", "text": "THE BUILD", "at": {"x": 40, "y": 250}, "align": "start"}
+          {"id": "published-modules", "text": "PUBLISHED MODULES", "at": {"x": 40, "y": 30}, "align": "start"},
+          {"id": "build", "text": "THE BUILD", "at": {"x": 40, "y": 250}, "align": "start"}
         ],
         "notes": [
           {
-            "key": "every-module-s-build-file",
+            "id": "every-module-s-build-file",
             "at": {"x": 40, "y": 328},
             "lines": [
               "Every module's build file applies the build's gametools.published-library plugin; WebTools 2.0.0c and GeneralTools 2.2.0, outside the repository, are on the C4 tab."
@@ -1040,39 +1040,39 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       }
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "The context the repository sits in, the systems as containers, and a command's round trip across them.",
       "elements": {"core": "gametools.core", "net": "gametools.net", "world": "gametools.world", "umbrella": "gametools.umbrella", "build": "gametools.build"}
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Threads",
       "title": "Threads and processes across systems",
       "lede": "One column per system that starts a thread or a process. Click one for details.",
       "groups": [
-        {"key": "gametools-core", "title": "gametools-core", "sub": "opt-in", "system": "gametools-core", "threads": ["gametools-sim-loop"]},
+        {"id": "gametools-core", "title": "gametools-core", "sub": "opt-in", "system": "gametools-core", "threads": ["gametools-sim-loop"]},
         {
-          "key": "gametools-net",
+          "id": "gametools-net",
           "title": "gametools-net",
           "sub": "WebTools 2.0.0c's threads",
           "system": "gametools-net",
           "threads": ["common listener", "mcups-dispatch"]
         },
         {
-          "key": "gradle-build",
+          "id": "gradle-build",
           "title": "Gradle build",
           "sub": "processes of a build run",
           "system": "gradle-build",
           "threads": ["Gradle daemon", "module test JVM", "build-logic test JVM", "TestKit daemon"]
         },
         {
-          "key": "gametools-world-gametools",
+          "id": "gametools-world-gametools",
           "title": "gametools-world · {swatch system=gametools|}gametools",
           "system": "gametools-world",
           "body": [
             {
-              "key": "neither-starts-anything-gametools-world",
+              "id": "neither-starts-anything-gametools-world",
               "kind": "note",
               "text": "Neither starts anything. gametools-world runs on the thread that drives its World, the caller's own or `gametools-sim-loop`; the umbrella has no code of its own."
             }
@@ -1157,26 +1157,26 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Which module",
       "title": "Which module does a game depend on?",
       "lede": "Pick what the game needs and where it takes GameTools from; the path ends at the module to depend on.",
       "alt": "Which module a game depends on",
       "flows": [
         {
-          "key": "pick",
+          "id": "pick",
           "label": "which module",
           "kicker": "DECISION PATH",
           "runsOn": "",
           "foot": "the game's choice, before any code runs · from the README's Installation and the build files",
           "controls": [
             {
-              "key": "need",
+              "id": "need",
               "label": "The game needs",
               "def": "all",
               "options": [["all", "the whole framework"], ["sim", "the simulation only"], ["server", "a UDP game server"], ["map", "a map and zones"]]
             },
-            {"key": "from", "label": "Taken from", "def": "central", "options": [["central", "Maven Central"], ["build", "this repository's build"]]}
+            {"id": "from", "label": "Taken from", "def": "central", "options": [["central", "Maven Central"], ["build", "this repository's build"]]}
           ],
           "names": {"all": "the whole framework", "sim": "the simulation only", "server": "a UDP game server", "map": "a map and zones"},
           "nodes": {
@@ -1200,42 +1200,42 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ],
           "paths": [
             {
-              "key": "all-central",
+              "id": "all-central",
               "when": {"need": "all", "from": "central"},
               "path": ["IN", "Q", "U"],
               "outcome": "io.github.spartanlabsgaming:gametools:5.1.0, one line: Maven Central's 5.1.0 re-exports gametools-core and gametools-net.",
               "irrelevant": []
             },
             {
-              "key": "all-build",
+              "id": "all-build",
               "when": {"need": "all", "from": "build"},
               "path": ["IN", "Q", "U"],
               "outcome": "The umbrella from this repository's build re-exports gametools-world too.",
               "irrelevant": []
             },
             {
-              "key": "sim",
+              "id": "sim",
               "when": {"need": "sim"},
               "path": ["IN", "Q", "C"],
               "outcome": "io.github.spartanlabsgaming:gametools-core:5.1.0, with no networking.",
               "irrelevant": ["from"]
             },
             {
-              "key": "server",
+              "id": "server",
               "when": {"need": "server"},
               "path": ["IN", "Q", "N"],
               "outcome": "io.github.spartanlabsgaming:gametools-net:5.1.0, which brings gametools-core with it.",
               "irrelevant": ["from"]
             },
             {
-              "key": "map-central",
+              "id": "map-central",
               "when": {"need": "map", "from": "central"},
               "path": ["IN", "Q", "SRC", "NONE"],
               "outcome": "gametools-world is unreleased: no Maven Central release carries it yet.",
               "irrelevant": []
             },
             {
-              "key": "map-build",
+              "id": "map-build",
               "when": {"need": "map", "from": "build"},
               "path": ["IN", "Q", "SRC", "W"],
               "outcome": "gametools-world 5.1.0 from this repository's build, or the umbrella built here.",
@@ -1246,7 +1246,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Command round trip",
       "title": "A command's round trip: gametools-net, the game, gametools-core and gametools-world",
       "lede": "Step through it, or click any message.",
@@ -1254,51 +1254,51 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "sequence": {
         "kicker": "COMMAND ROUND TRIP",
         "lifelines": [
-          {"key": "game-client", "n": "game client", "side": "external"},
-          {"key": "webtools-2-0-0c", "n": "WebTools 2.0.0c", "side": "external"},
-          {"key": "gametools-net", "n": "gametools-net", "sys": "gametools-net"},
-          {"key": "game-s-code", "n": "the game's code", "side": "consumer"},
-          {"key": "gametools-core", "n": "gametools-core", "sys": "gametools-core"},
-          {"key": "gametools-world", "n": "gametools-world", "sys": "gametools-world"}
+          {"id": "game-client", "n": "game client", "side": "external"},
+          {"id": "webtools-2-0-0c", "n": "WebTools 2.0.0c", "side": "external"},
+          {"id": "gametools-net", "n": "gametools-net", "sys": "gametools-net"},
+          {"id": "game-s-code", "n": "the game's code", "side": "consumer"},
+          {"id": "gametools-core", "n": "gametools-core", "sys": "gametools-core"},
+          {"id": "gametools-world", "n": "gametools-world", "sys": "gametools-world"}
         ],
         "steps": [
           {
-            "key": "command-json-port-9998",
+            "id": "command-json-port-9998",
             "from": "game-client",
             "to": "webtools-2-0-0c",
             "label": "COMMAND <json> → port 9998",
             "n": "WebTools' listener thread receives it on the one shared socket, looks the player up by its origin and hands it to its single dispatch thread, mcups-dispatch."
           },
           {
-            "key": "dispatch-playername-message",
+            "id": "dispatch-playername-message",
             "from": "webtools-2-0-0c",
             "to": "gametools-net",
             "label": "dispatch(playerName, message)",
             "n": "GameServer reads the first token and decodes the payload with its ClientCommandCodec; one that will not parse is logged at WARN and dropped."
           },
           {
-            "key": "oncommand-playername-command",
+            "id": "oncommand-playername-command",
             "from": "gametools-net",
             "to": "game-s-code",
             "label": "onCommand(playerName, command)",
             "n": "On mcups-dispatch, with no authorization: the game decides whether the player may issue it."
           },
           {
-            "key": "command-applyto-world",
+            "id": "command-applyto-world",
             "from": "game-s-code",
             "to": "gametools-net",
             "label": "command.applyTo(world)",
             "n": "gametools-net's applyTo, after the game's own authorization. World is single-threaded: it belongs on the thread that drives the World."
           },
           {
-            "key": "world-byid-actor-issue-intent",
+            "id": "world-byid-actor-issue-intent",
             "from": "gametools-net",
             "to": "gametools-core",
             "label": "World.byId · actor.issue(intent)",
             "n": "The command's EntityIds are resolved through World.byId and the Move or AttackIntent it names is issued to the actor."
           },
           {
-            "key": "applyresult",
+            "id": "applyresult",
             "from": "gametools-net",
             "to": "game-s-code",
             "label": "ApplyResult",
@@ -1306,42 +1306,42 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "n": "Applied, TargetMissing, WrongType or Unhandled: returned, not thrown."
           },
           {
-            "key": "world-tick",
+            "id": "world-tick",
             "from": "game-s-code",
             "to": "gametools-core",
             "label": "world.tick()",
             "n": "tickCount++, the spatial index reconciled, each owned object ticked in insertion order: the actor moves or attacks under its standing order."
           },
           {
-            "key": "world-stepsystems",
+            "id": "world-stepsystems",
             "from": "game-s-code",
             "to": "gametools-core",
             "label": "world.stepSystems()",
             "n": "World.tick() never steps an installed system: the game's driver calls stepSystems(), each installed system stepping in order."
           },
           {
-            "key": "zoneindex-step",
+            "id": "zoneindex-step",
             "from": "gametools-core",
             "to": "gametools-world",
             "label": "ZoneIndex.step()",
             "n": "The zone system recomputes every owned object's zone against its ZoneGrid."
           },
           {
-            "key": "entitychangedzone",
+            "id": "entitychangedzone",
             "from": "gametools-world",
             "to": "game-s-code",
             "label": "EntityChangedZone",
             "n": "Published on World.events for every entity whose zone changed, synchronously during the step; the game's listeners run on that thread."
           },
           {
-            "key": "broadcast-visibleobjects",
+            "id": "broadcast-visibleobjects",
             "from": "game-s-code",
             "to": "gametools-net",
             "label": "broadcast(visibleObjects)",
             "n": "From the game's thread: hidden objects are skipped, the rest snapshotted for STATE."
           },
           {
-            "key": "state-json-to-each-admitted",
+            "id": "state-json-to-each-admitted",
             "from": "gametools-net",
             "to": "game-client",
             "label": "STATE <json> to each admitted player",
@@ -1349,44 +1349,44 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           }
         ],
         "phases": [
-          {"key": "command-mcups-dispatch", "label": "COMMAND · mcups-dispatch", "from": "command-json-port-9998", "to": "oncommand-playername-command"},
+          {"id": "command-mcups-dispatch", "label": "COMMAND · mcups-dispatch", "from": "command-json-port-9998", "to": "oncommand-playername-command"},
           {
-            "key": "apply-tick-thread-driving-world",
+            "id": "apply-tick-thread-driving-world",
             "label": "APPLY AND TICK · the thread driving the World",
             "from": "command-applyto-world",
             "to": "entitychangedzone"
           },
-          {"key": "broadcast", "label": "BROADCAST", "from": "broadcast-visibleobjects", "to": "state-json-to-each-admitted"}
+          {"id": "broadcast", "label": "BROADCAST", "from": "broadcast-visibleobjects", "to": "state-json-to-each-admitted"}
         ]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "Lifecycles across systems",
       "lede": "From source to a release, the API reference, and each system's version line.",
       "cards": [
         {
-          "key": "source-to-release",
+          "id": "source-to-release",
           "title": "Source to release",
           "sub": "the path every published module takes",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "source", "text": "source", "phase": "start"},
-                {"key": "compile-kotlin-2-2-0", "text": "compile · Kotlin 2.2.0, Java toolchain 23", "phase": "start"},
-                {"key": "tests-by-set", "text": "tests by set", "phase": "run"},
-                {"key": "check-umbrella-s-two-jar", "text": "check · the umbrella's two jar guards", "phase": "run"},
-                {"key": "sources-dokka-javadoc-jars", "text": "sources and Dokka javadoc jars", "phase": "stop"},
-                {"key": "sign-every-publication", "text": "sign every publication", "phase": "stop"},
-                {"key": "publish-by-hand", "text": "publish by hand", "phase": "stop"},
-                {"key": "maven-central", "text": "Maven Central", "phase": "stop"}
+                {"id": "source", "text": "source", "phase": "start"},
+                {"id": "compile-kotlin-2-2-0", "text": "compile · Kotlin 2.2.0, Java toolchain 23", "phase": "start"},
+                {"id": "tests-by-set", "text": "tests by set", "phase": "run"},
+                {"id": "check-umbrella-s-two-jar", "text": "check · the umbrella's two jar guards", "phase": "run"},
+                {"id": "sources-dokka-javadoc-jars", "text": "sources and Dokka javadoc jars", "phase": "stop"},
+                {"id": "sign-every-publication", "text": "sign every publication", "phase": "stop"},
+                {"id": "publish-by-hand", "text": "publish by hand", "phase": "stop"},
+                {"id": "maven-central", "text": "Maven Central", "phase": "stop"}
               ]
             },
             {
-              "key": "publishing-runs-by-hand-gradlew",
+              "id": "publishing-runs-by-hand-gradlew",
               "kind": "note",
               "text": "**Publishing runs by hand**, `./gradlew publishAndReleaseToMavenCentral`, as `release.yml`'s comment says; on a `v*` tag that workflow only runs `./gradlew build` and cuts the GitHub Release.",
               "phase": "stop"
@@ -1394,25 +1394,25 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ]
         },
         {
-          "key": "api-reference",
+          "id": "api-reference",
           "title": "The API reference",
           "sub": "one publication for three modules",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "each-module-s-dokka-output", "text": "each module's Dokka output", "phase": "start"},
+                {"id": "each-module-s-dokka-output", "text": "each module's Dokka output", "phase": "start"},
                 {
-                  "key": "root-project-aggregates-gametools-core",
+                  "id": "root-project-aggregates-gametools-core",
                   "text": "the root project aggregates gametools-core, gametools-net and gametools-world",
                   "phase": "run"
                 },
-                {"key": "pages-yml-deploys-it-at", "text": "`pages.yml` deploys it at `/api/` of the project site", "phase": "stop"}
+                {"id": "pages-yml-deploys-it-at", "text": "`pages.yml` deploys it at `/api/` of the project site", "phase": "stop"}
               ]
             },
             {
-              "key": "on-every-push-to-master",
+              "id": "on-every-push-to-master",
               "kind": "note",
               "text": "**On every push to master** `pages.yml` regenerates the reference and redeploys the site, as the README says. The umbrella keeps its own sources out of the reference: it has none.",
               "phase": "stop"
@@ -1420,19 +1420,19 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ]
         },
         {
-          "key": "version-lines",
+          "id": "version-lines",
           "title": "Version lines",
           "sub": "one per system",
           "phase": "stop",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "system", "text": "System"}, {"key": "version", "text": "Version"}, {"key": "moves-by", "text": "Moves by"}],
+              "columns": [{"id": "system", "text": "System"}, {"id": "version", "text": "Version"}, {"id": "moves-by", "text": "Moves by"}],
               "rows": [
                 {
-                  "key": "gametools-core",
+                  "id": "gametools-core",
                   "cells": [
                     "{swatch system=gametools-core|}gametools-core",
                     "`5.1.0` · on Maven Central",
@@ -1442,14 +1442,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                     }
                   ]
                 },
-                {"key": "gametools-net", "cells": ["{swatch system=gametools-net|}gametools-net", "`5.1.0` · on Maven Central"]},
-                {"key": "gametools-world", "cells": ["{swatch system=gametools-world|}gametools-world", "`5.1.0` · unreleased"]},
+                {"id": "gametools-net", "cells": ["{swatch system=gametools-net|}gametools-net", "`5.1.0` · on Maven Central"]},
+                {"id": "gametools-world", "cells": ["{swatch system=gametools-world|}gametools-world", "`5.1.0` · unreleased"]},
                 {
-                  "key": "gametools",
+                  "id": "gametools",
                   "cells": ["{swatch system=gametools|}gametools", "`5.1.0` · Maven Central's re-exports gametools-core and gametools-net only"]
                 },
                 {
-                  "key": "gradle-build",
+                  "id": "gradle-build",
                   "cells": ["{swatch system=gradle-build|}Gradle build", "none of its own", "Gradle 9.7.1 and the plugins pinned in the settings and in build-logic"]
                 }
               ]
@@ -1458,25 +1458,25 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         }
       ],
       "legend": [
-        {"key": "build", "mark": {"phase": "start"}, "text": "build"},
-        {"key": "verify", "mark": {"phase": "run"}, "text": "verify"},
-        {"key": "release", "mark": {"phase": "stop"}, "text": "release"},
-        {"key": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+        {"id": "build", "mark": {"phase": "start"}, "text": "build"},
+        {"id": "verify", "mark": {"phase": "run"}, "text": "verify"},
+        {"id": "release", "mark": {"phase": "stop"}, "text": "release"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "table",
+          "id": "table",
           "kind": "table",
           "use": "systems",
           "rows": [
             {
-              "key": "gametools-core",
+              "id": "gametools-core",
               "system": "gametools-core",
               "cells": [
                 {"text": "gametools-core", "head": true},
@@ -1484,7 +1484,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-net",
+              "id": "gametools-net",
               "system": "gametools-net",
               "cells": [
                 {"text": "gametools-net", "head": true},
@@ -1492,7 +1492,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-world",
+              "id": "gametools-world",
               "system": "gametools-world",
               "cells": [
                 {"text": "gametools-world", "head": true},
@@ -1500,12 +1500,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools",
+              "id": "gametools",
               "system": "gametools",
               "cells": [{"text": "gametools", "head": true}, "No code of its own: its `check` fails when its sources jar or javadoc jar has regressed to empty."]
             },
             {
-              "key": "gradle-build",
+              "id": "gradle-build",
               "system": "gradle-build",
               "cells": [
                 {"text": "Gradle build", "head": true},
@@ -1517,16 +1517,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "table",
+          "id": "table",
           "kind": "table",
           "use": "systems",
           "rows": [
             {
-              "key": "gametools-core",
+              "id": "gametools-core",
               "system": "gametools-core",
               "cells": [
                 {"text": "gametools-core", "head": true},
@@ -1534,18 +1534,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-net",
+              "id": "gametools-net",
               "system": "gametools-net",
               "cells": [{"text": "gametools-net", "head": true}, "`ClientCommand` {badge|call · ? not marked} {badge|implement · ? not marked}; `GameServer` final"]
             },
             {
-              "key": "gametools-world",
+              "id": "gametools-world",
               "system": "gametools-world",
               "cells": [{"text": "gametools-world", "head": true}, "No seam of its own; `ZoneIndex` {badge|call · Experimental} {badge|closed}"]
             },
-            {"key": "gametools", "system": "gametools", "cells": [{"text": "gametools", "head": true}, "None: no source"]},
+            {"id": "gametools", "system": "gametools", "cells": [{"text": "gametools", "head": true}, "None: no source"]},
             {
-              "key": "gradle-build",
+              "id": "gradle-build",
               "system": "gradle-build",
               "cells": [
                 {"text": "Gradle build", "head": true},
@@ -1557,28 +1557,28 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "118 classes",
       "body": [
         {
-          "key": "table",
+          "id": "table",
           "kind": "table",
           "use": "systems",
           "wide": true,
           "columns": [
-            {"key": "system", "text": "System"},
-            {"key": "gating", "text": "gating", "number": true},
-            {"key": "component", "text": "component", "number": true},
-            {"key": "integration", "text": "integration", "number": true},
-            {"key": "deterministic", "text": "deterministic", "number": true},
-            {"key": "e2e", "text": "e2e", "number": true},
-            {"key": "nonfunctional", "text": "nonfunctional", "number": true},
-            {"key": "uat", "text": "uat", "number": true}
+            {"id": "system", "text": "System"},
+            {"id": "gating", "text": "gating", "number": true},
+            {"id": "component", "text": "component", "number": true},
+            {"id": "integration", "text": "integration", "number": true},
+            {"id": "deterministic", "text": "deterministic", "number": true},
+            {"id": "e2e", "text": "e2e", "number": true},
+            {"id": "nonfunctional", "text": "nonfunctional", "number": true},
+            {"id": "uat", "text": "uat", "number": true}
           ],
           "rows": [
             {
-              "key": "gametools-core",
+              "id": "gametools-core",
               "system": "gametools-core",
               "cells": [
                 {"text": "gametools-core", "head": true},
@@ -1592,7 +1592,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-net",
+              "id": "gametools-net",
               "system": "gametools-net",
               "cells": [
                 {"text": "gametools-net", "head": true},
@@ -1606,7 +1606,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-world",
+              "id": "gametools-world",
               "system": "gametools-world",
               "cells": [
                 {"text": "gametools-world", "head": true},
@@ -1620,7 +1620,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools",
+              "id": "gametools",
               "system": "gametools",
               "cells": [
                 {"text": "gametools", "head": true},
@@ -1628,7 +1628,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gradle-build",
+              "id": "gradle-build",
               "system": "gradle-build",
               "cells": [
                 {"text": "Gradle build", "head": true},
@@ -1644,38 +1644,38 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ]
         },
         {
-          "key": "test-classes-per-set-from",
+          "id": "test-classes-per-set-from",
           "kind": "text",
           "text": "Test classes per set, from each module's `testing.<set>` packages; `./gradlew componentTest`, `integrationTest`, … run one set across every module. Each task's report is a build output under the module's `build/reports/tests/`."
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "table",
+          "id": "table",
           "kind": "table",
           "use": "systems",
           "rows": [
             {
-              "key": "gametools-core",
+              "id": "gametools-core",
               "system": "gametools-core",
               "cells": [{"text": "gametools-core", "head": true}, "`5.1.0` · {gap|not checked: no ABI dump, explicit-API mode off} · deprecate, don't break"]
             },
             {
-              "key": "gametools-net",
+              "id": "gametools-net",
               "system": "gametools-net",
               "cells": [{"text": "gametools-net", "head": true}, "`5.1.0` · a wire break ships as a Major · {gap|not checked}"]
             },
             {
-              "key": "gametools-world",
+              "id": "gametools-world",
               "system": "gametools-world",
               "cells": [{"text": "gametools-world", "head": true}, "`5.1.0` in its build, never published · {gap|not checked}"]
             },
             {
-              "key": "gametools",
+              "id": "gametools",
               "system": "gametools",
               "cells": [
                 {"text": "gametools", "head": true},
@@ -1683,7 +1683,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gradle-build",
+              "id": "gradle-build",
               "system": "gradle-build",
               "cells": [{"text": "Gradle build", "head": true}, "No version · every module compiles on the Java 23 toolchain, with no separate Java floor"]
             }
@@ -1692,16 +1692,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "table",
+          "id": "table",
           "kind": "table",
           "use": "systems",
           "rows": [
             {
-              "key": "gametools-core",
+              "id": "gametools-core",
               "system": "gametools-core",
               "cells": [
                 {"text": "gametools-core", "head": true},
@@ -1709,7 +1709,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-net",
+              "id": "gametools-net",
               "system": "gametools-net",
               "cells": [
                 {"text": "gametools-net", "head": true},
@@ -1717,13 +1717,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-world",
+              "id": "gametools-world",
               "system": "gametools-world",
               "cells": [{"text": "gametools-world", "head": true}, "`MapLoader` from any thread; `TiledMap` and `ZoneIndex` confined to the thread driving the World"]
             },
-            {"key": "gametools", "system": "gametools", "cells": [{"text": "gametools", "head": true}, "No code of its own"]},
+            {"id": "gametools", "system": "gametools", "cells": [{"text": "gametools", "head": true}, "No code of its own"]},
             {
-              "key": "gradle-build",
+              "id": "gradle-build",
               "system": "gradle-build",
               "cells": [{"text": "Gradle build", "head": true}, "No runtime thread; one build lock runs the port-binding test tasks one at a time"]
             }
@@ -1732,16 +1732,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
       "body": [
         {
-          "key": "table",
+          "id": "table",
           "kind": "table",
           "use": "systems",
           "rows": [
             {
-              "key": "gametools-core",
+              "id": "gametools-core",
               "system": "gametools-core",
               "cells": [
                 {"text": "gametools-core", "head": true},
@@ -1749,18 +1749,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-net",
+              "id": "gametools-net",
               "system": "gametools-net",
               "cells": [{"text": "gametools-net", "head": true}, "`GameServer.shutDown()` frees port 9998 and WebTools' threads; single-use"]
             },
             {
-              "key": "gametools-world",
+              "id": "gametools-world",
               "system": "gametools-world",
               "cells": [{"text": "gametools-world", "head": true}, "Nothing to close; `uninstallSystem` stops a `ZoneIndex` stepping"]
             },
-            {"key": "gametools", "system": "gametools", "cells": [{"text": "gametools", "head": true}, "Nothing to close"]},
+            {"id": "gametools", "system": "gametools", "cells": [{"text": "gametools", "head": true}, "Nothing to close"]},
             {
-              "key": "gradle-build",
+              "id": "gradle-build",
               "system": "gradle-build",
               "cells": [
                 {"text": "Gradle build", "head": true},
@@ -1772,16 +1772,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "table",
+          "id": "table",
           "kind": "table",
           "use": "systems",
           "rows": [
             {
-              "key": "gametools-core",
+              "id": "gametools-core",
               "system": "gametools-core",
               "cells": [
                 {"text": "gametools-core", "head": true},
@@ -1789,21 +1789,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "gametools-net",
+              "id": "gametools-net",
               "system": "gametools-net",
               "cells": [{"text": "gametools-net", "head": true}, "`api`: gametools-core and WebTools 2.0.0c, with the three above"]
             },
             {
-              "key": "gametools-world",
+              "id": "gametools-world",
               "system": "gametools-world",
               "cells": [{"text": "gametools-world", "head": true}, "`api`: gametools-core, with the three above; not on Maven Central yet"]
             },
             {
-              "key": "gametools",
+              "id": "gametools",
               "system": "gametools",
               "cells": [{"text": "gametools", "head": true}, "`api`: gametools-core, gametools-net and gametools-world"]
             },
-            {"key": "gradle-build", "system": "gradle-build", "cells": [{"text": "Gradle build", "head": true}, "Nothing: build-logic is never published"]}
+            {"id": "gradle-build", "system": "gradle-build", "cells": [{"text": "Gradle build", "head": true}, "Nothing: build-logic is never published"]}
           ]
         }
       ]
@@ -1811,270 +1811,270 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "10 items · the tracking issues and the roadmap document · 2026-11-30",
       "body": [
         {
-          "key": "roadmap",
+          "id": "roadmap",
           "kind": "roadmap",
           "rows": [
             {
-              "key": "mygametools-90",
+              "id": "mygametools-90",
               "issue": 90,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 0: Foundations (tracking)",
               "board": true,
               "note": "tracking issue · 6 of 6 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-1",
+                      "id": "mygametools-1",
                       "issue": 1,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Add Alive.cancelAttack() to allow breaking off an in-progress attack",
                       "board": true,
-                      "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-2",
+                      "id": "mygametools-2",
                       "issue": 2,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Alive keeps attacking a target that has died or been removed",
                       "board": true,
                       "badges": [
-                        {"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
-                        {"key": "bug", "text": "bug", "kind": "bug"},
-                        {"key": "closed", "text": "closed"}
+                        {"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
+                        {"id": "bug", "text": "bug", "kind": "bug"},
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
-                      "key": "mygametools-3",
+                      "id": "mygametools-3",
                       "issue": 3,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Broadcast snapshots have no stable identity; clients must address objects by list position",
                       "board": true,
                       "badges": [
-                        {"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
-                        {"key": "bug", "text": "bug", "kind": "bug"},
-                        {"key": "closed", "text": "closed"}
+                        {"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
+                        {"id": "bug", "text": "bug", "kind": "bug"},
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
-                      "key": "mygametools-21",
+                      "id": "mygametools-21",
                       "issue": 21,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Typed event bus for domain events (Phase 0)",
                       "board": true,
-                      "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-22",
+                      "id": "mygametools-22",
                       "issue": 22,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Deterministic tick: seed the simulation RNG (Phase 0)",
                       "board": true,
-                      "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-23",
+                      "id": "mygametools-23",
                       "issue": 23,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Opt-in fixed-timestep SimulationLoop (Phase 0)",
                       "board": true,
-                      "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "closed", "text": "closed"}]
                     }
                   ]
                 }
               ]
             },
             {
-              "key": "mygametools-86",
+              "id": "mygametools-86",
               "issue": 86,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 1: Map & space (tracking)",
               "board": true,
               "note": "tracking issue · 3 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-46",
+                      "id": "mygametools-46",
                       "issue": 46,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: bounded tiled map model (terrain, static geometry, spawn points)",
                       "board": true,
-                      "badges": [{"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-47",
+                      "id": "mygametools-47",
                       "issue": 47,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: zones / chunks — map partition + entity↔zone index",
                       "board": true,
-                      "badges": [{"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-48",
+                      "id": "mygametools-48",
                       "issue": 48,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: spatial-index rework — SpatialIndex interface, incremental update, uniform grid",
                       "board": true,
                       "badges": [
-                        {"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
-                        {"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"},
-                        {"key": "closed", "text": "closed"}
+                        {"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
+                        {"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"},
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
-                      "key": "mygametools-49",
+                      "id": "mygametools-49",
                       "issue": 49,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: physics — motion integration + collision resolution (push-out / slide)",
                       "board": true,
-                      "badges": [{"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-50",
+                      "id": "mygametools-50",
                       "issue": 50,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: vision / line-of-sight — sight radius, terrain occlusion, per-team vision",
                       "board": true,
-                      "badges": [{"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"id": "open", "text": "open"}]
                     }
                   ]
                 }
               ]
             },
             {
-              "key": "mygametools-87",
+              "id": "mygametools-87",
               "issue": 87,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "World Systems: opt-in per-World system registry (tracking)",
               "board": true,
               "note": "tracking issue · 3 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-76",
+                      "id": "mygametools-76",
                       "issue": 76,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 1: WorldSystem core mechanism (opt-in per-World system registry)",
                       "board": true,
-                      "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-77",
+                      "id": "mygametools-77",
                       "issue": 77,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 2: wrap ZoneIndex as a WorldSystem",
                       "board": true,
                       "badges": [
-                        {"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
-                        {"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"},
-                        {"key": "closed", "text": "closed"}
+                        {"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
+                        {"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"},
+                        {"id": "closed", "text": "closed"}
                       ]
                     },
                     {
-                      "key": "mygametools-78",
+                      "id": "mygametools-78",
                       "issue": 78,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 3: ExperienceSystem (event-driven XP granting on death)",
                       "board": true,
-                      "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-79",
+                      "id": "mygametools-79",
                       "issue": 79,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 4: graduate WorldSystem from Experimental to @SupportedExtension",
                       "board": true,
                       "badges": [
-                        {"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
-                        {"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"},
-                        {"key": "open", "text": "open"}
+                        {"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
+                        {"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"},
+                        {"id": "open", "text": "open"}
                       ]
                     },
                     {
-                      "key": "mygametools-80",
+                      "id": "mygametools-80",
                       "issue": 80,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 5: physics WorldSystem adapter",
                       "board": true,
-                      "badges": [{"key": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-world", "text": "gametools-world", "system": "gametools-world"}, {"id": "closed", "text": "closed"}]
                     }
                   ]
                 }
               ]
             },
             {
-              "key": "mygametools-91",
+              "id": "mygametools-91",
               "issue": 91,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 2: Rich combat (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-71",
+                      "id": "mygametools-71",
                       "issue": 71,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Combat Package",
                       "board": true,
-                      "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-92",
+                      "id": "mygametools-92",
                       "issue": 92,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 2: damage types, resistance, armor, and critical hits",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-93",
+                      "id": "mygametools-93",
                       "issue": 93,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 2: threat and aggro table",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-94",
+                      "id": "mygametools-94",
                       "issue": 94,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 2: death and respawn lifecycle",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-95",
+                      "id": "mygametools-95",
                       "issue": 95,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 2: kill-credit resolution and pluggable leveling",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "roadmap-document-places-phase-in",
+                  "id": "roadmap-document-places-phase-in",
                   "kind": "text",
                   "text": "The roadmap document places the phase in a new gametools-combat module, which is not built; [#71](issue:71) is the `gameobjects.combat` package of gametools-core, where its 2026-09-22 note puts the experience hook.",
                   "role": "more"
@@ -2082,102 +2082,102 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "mygametools-96",
+              "id": "mygametools-96",
               "issue": 96,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 3: Authoritative networking (tracking)",
               "board": true,
               "note": "tracking issue · 1 of 8 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-31",
+                      "id": "mygametools-31",
                       "issue": 31,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Typed, library-owned client->server command protocol (ClientCommand)",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-97",
+                      "id": "mygametools-97",
                       "issue": 97,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: SnapshotCodec seam",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-98",
+                      "id": "mygametools-98",
                       "issue": 98,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: stable-ID delta protocol",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-99",
+                      "id": "mygametools-99",
                       "issue": 99,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: action-map input",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-100",
+                      "id": "mygametools-100",
                       "issue": 100,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: authoritative input application",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-101",
+                      "id": "mygametools-101",
                       "issue": 101,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: per-player interest filtering",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-102",
+                      "id": "mygametools-102",
                       "issue": 102,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: gametools-session module",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-103",
+                      "id": "mygametools-103",
                       "issue": 103,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: GameServer rework",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-132",
+                      "id": "mygametools-132",
                       "issue": 132,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Client-side session in gametools-net: a counterpart to GameServer",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-124",
+                      "id": "mygametools-124",
                       "issue": 124,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Adopt webtools-udp 2.0.0 in gametools-net",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "132-124-are-not-sub",
+                  "id": "132-124-are-not-sub",
                   "kind": "text",
                   "text": "[#132](issue:132) and [#124](issue:124) are not sub-issues: the roadmap document's Phase 3 names them as its client-half prerequisite, to ship ahead of the phase. [#102](issue:102) is the new gametools-session module, not built; the rest of the phase is gametools-net's, as the document says.",
                   "role": "more"
@@ -2185,62 +2185,62 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "mygametools-104",
+              "id": "mygametools-104",
               "issue": 104,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 4: AI & pathfinding (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-105",
+                      "id": "mygametools-105",
                       "issue": 105,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 4: NavProvider and tile-grid A\\*",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-106",
+                      "id": "mygametools-106",
                       "issue": 106,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 4: flow-field generator",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-107",
+                      "id": "mygametools-107",
                       "issue": 107,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 4: path following for Actor movement",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-108",
+                      "id": "mygametools-108",
                       "issue": 108,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 4: aggro and target-selection helpers",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-109",
+                      "id": "mygametools-109",
                       "issue": 109,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 4: WanderIntent and Creep archetype",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "roadmap-document-places-phase-in",
+                  "id": "roadmap-document-places-phase-in",
                   "kind": "text",
                   "text": "The roadmap document places the phase in a new gametools-ai module, which is not built.",
                   "role": "more"
@@ -2248,46 +2248,46 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "mygametools-110",
+              "id": "mygametools-110",
               "issue": 110,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 5: Persistence & persistent world (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 3 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-111",
+                      "id": "mygametools-111",
                       "issue": 111,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 5: PlayerStore and SnapshotStore ports",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-112",
+                      "id": "mygametools-112",
                       "issue": 112,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 5: zone save and load",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-115",
+                      "id": "mygametools-115",
                       "issue": 115,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 5: session resume state restore",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "roadmap-document-places-phase-in",
+                  "id": "roadmap-document-places-phase-in",
                   "kind": "text",
                   "text": "The roadmap document places the phase in a new gametools-persistence module, which is not built.",
                   "role": "more"
@@ -2295,38 +2295,38 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "mygametools-116",
+              "id": "mygametools-116",
               "issue": 116,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 6: Abilities & items (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 2 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-117",
+                      "id": "mygametools-117",
                       "issue": 117,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 6: abilities system",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-118",
+                      "id": "mygametools-118",
                       "issue": 118,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 6: items and inventory system",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "roadmap-document-places-phase-in",
+                  "id": "roadmap-document-places-phase-in",
                   "kind": "text",
                   "text": "The roadmap document places the phase in new gametools-abilities and gametools-items modules, which are not built.",
                   "role": "more"
@@ -2334,46 +2334,46 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "mygametools-119",
+              "id": "mygametools-119",
               "issue": 119,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 7: Scale hardening (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 3 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-120",
+                      "id": "mygametools-120",
                       "issue": 120,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 7: in-process simulation sharding",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-121",
+                      "id": "mygametools-121",
                       "issue": 121,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 7: binary codec and delta-compression tuning",
                       "board": true,
-                      "badges": [{"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"key": "open", "text": "open"}]
+                      "badges": [{"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}, {"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-122",
+                      "id": "mygametools-122",
                       "issue": 122,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 7: medium-target non-functional tests",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "roadmap-document-names-no-module",
+                  "id": "roadmap-document-names-no-module",
                   "kind": "text",
                   "text": "The roadmap document names no module for the phase; [#121](issue:121) tunes the codec and the deltas of Phase 3, which are gametools-net's.",
                   "role": "more"
@@ -2381,30 +2381,30 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "mygametools-128",
+              "id": "mygametools-128",
               "issue": 128,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Post-roadmap exploratory ideas (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 1 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-129",
+                      "id": "mygametools-129",
                       "issue": 129,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Exploratory: simulation profiler",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "idea-not-placed-in-any",
+                  "id": "idea-not-placed-in-any",
                   "kind": "text",
                   "text": "An idea, not placed in any system yet ([exploratory ideas](file:docs/exploratory-ideas.md)).",
                   "role": "more"
@@ -2416,97 +2416,97 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "9 open · 2026-11-30",
       "body": [
         {
-          "key": "issues",
+          "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "key": "mygametools-67",
+              "id": "mygametools-67",
               "issue": 67,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Add IntentSource abstraction for pluggable actor behavior (input/network/AI)",
               "board": true,
               "badges": [
-                {"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
-                {"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"}
+                {"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
+                {"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"}
               ]
             },
             {
-              "key": "mygametools-81",
+              "id": "mygametools-81",
               "issue": 81,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Projectile damage bypasses Alive.takeDamage, breaking kill credit",
               "board": true,
-              "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "bug", "text": "bug", "kind": "bug"}]
+              "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "bug", "text": "bug", "kind": "bug"}]
             },
             {
-              "key": "mygametools-82",
+              "id": "mygametools-82",
               "issue": 82,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Alive.die() relocates a RESPAWN actor before publishing EntityDied",
               "board": true,
-              "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"key": "bug", "text": "bug", "kind": "bug"}]
+              "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}, {"id": "bug", "text": "bug", "kind": "bug"}]
             },
             {
-              "key": "mygametools-127",
+              "id": "mygametools-127",
               "issue": 127,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "docs(kdoc): fix pre-existing unresolved KDoc links in gametools-core",
               "board": true,
-              "badges": [{"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"}]
+              "badges": [{"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"}]
             },
             {
-              "key": "mygametools-133",
+              "id": "mygametools-133",
               "issue": 133,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Define test Level 1 as process-only and add a selective Level-5 testing.uat level",
               "board": true,
-              "badges": [{"key": "gradle-build", "text": "Gradle build", "system": "gradle-build"}]
+              "badges": [{"id": "gradle-build", "text": "Gradle build", "system": "gradle-build"}]
             },
             {
-              "key": "mygametools-142",
+              "id": "mygametools-142",
               "issue": 142,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "pages.yml grants pages: write and id-token: write to the build job that runs Gradle",
               "board": true,
-              "badges": [{"key": "ci-workflows", "text": "CI workflows"}]
+              "badges": [{"id": "ci-workflows", "text": "CI workflows"}]
             },
             {
-              "key": "mygametools-145",
+              "id": "mygametools-145",
               "issue": 145,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "release.yml creates a GitHub release on a pushed v\\* tag, colliding with the release made when a version is published",
               "board": true,
-              "badges": [{"key": "ci-workflows", "text": "CI workflows"}, {"key": "bug", "text": "bug", "kind": "bug"}]
+              "badges": [{"id": "ci-workflows", "text": "CI workflows"}, {"id": "bug", "text": "bug", "kind": "bug"}]
             },
             {
-              "key": "mygametools-146",
+              "id": "mygametools-146",
               "issue": 146,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Log through kotlin-logging instead of slf4j directly",
               "board": true,
               "badges": [
-                {"key": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
-                {"key": "gametools-net", "text": "gametools-net", "system": "gametools-net"},
-                {"key": "gradle-build", "text": "Gradle build", "system": "gradle-build"}
+                {"id": "gametools-core", "text": "gametools-core", "system": "gametools-core"},
+                {"id": "gametools-net", "text": "gametools-net", "system": "gametools-net"},
+                {"id": "gradle-build", "text": "Gradle build", "system": "gradle-build"}
               ]
             },
             {
-              "key": "mygametools-147",
+              "id": "mygametools-147",
               "issue": 147,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Set a Java floor apart from the toolchain",
               "board": true,
-              "badges": [{"key": "gradle-build", "text": "Gradle build", "system": "gradle-build"}]
+              "badges": [{"id": "gradle-build", "text": "Gradle build", "system": "gradle-build"}]
             }
           ]
         },
         {
-          "key": "ci-workflows-github-workflows-are",
+          "id": "ci-workflows-github-workflows-are",
           "kind": "text",
           "text": "The CI workflows, `.github/workflows/`, are no system of the registry: the Gradle build's board draws what they run.",
           "role": "more"
@@ -2514,45 +2514,45 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "readme-architecture-modules-installation-testing",
+              "id": "readme-architecture-modules-installation-testing",
               "text": "[README](file:README.md) — Architecture, Modules, Installation, Testing, Building & Documentation"
             },
             {
-              "key": "contributing-md-module-layout-planning",
+              "id": "contributing-md-module-layout-planning",
               "text": "[CONTRIBUTING.md](file:CONTRIBUTING.md) — Module layout, Planning large work, Running the build and tests, Versioning"
             },
-            {"key": "changelog-md-releases-what-is", "text": "[CHANGELOG.md](file:CHANGELOG.md) — the releases, and what is unreleased"},
+            {"id": "changelog-md-releases-what-is", "text": "[CHANGELOG.md](file:CHANGELOG.md) — the releases, and what is unreleased"},
             {
-              "key": "roadmap-target-module-layout-2",
+              "id": "roadmap-target-module-layout-2",
               "text": "[Roadmap](file:docs/framework-vision-and-roadmap.md) — the target module layout (§2) and the phases (§3)"
             },
             {
-              "key": "api-openness-decisions-for-6",
+              "id": "api-openness-decisions-for-6",
               "text": "[API openness decisions for 6.0.0](file:docs/api-openness-decisions-6.0.0.md) — rulings for the next Major, decisions only"
             },
             {
-              "key": "systems-json-registry-this-board",
+              "id": "systems-json-registry-this-board",
               "text": "`systems.json` — the registry this board is built from · `workspace.dsl` — the C4 model beside it"
             },
             {
-              "key": "systems-boards-gametools-core-gametools",
+              "id": "systems-boards-gametools-core-gametools",
               "text": "The systems' boards: [gametools-core](at:docs/dashboards/gametools-core) · [gametools-net](at:docs/dashboards/gametools-net) · [gametools-world](at:docs/dashboards/gametools-world) · [Gradle build](at:docs/dashboards/gradle-build); the umbrella has none and is drawn here"
             },
             {
-              "key": "plans-phase-0-foundations-phase",
+              "id": "plans-phase-0-foundations-phase",
               "text": "Plans: [Phase 0 foundations](file:docs/plans/90-phase-0-foundations/plan.md) · [Phase 1 map and space](file:docs/plans/86-phase-1-map-and-space/plan.md) · [World Systems architecture](file:docs/plans/87-world-systems/architecture.md) · [the module split](file:docs/plans/32-module-split/plan.md) ([#32](issue:32)) · [the umbrella's documentation jars](file:docs/plans/40-umbrella-empty-sources-jar/plan.md) ([#40](issue:40)) · [the client command protocol](file:docs/plans/96-phase-3-authoritative-networking/31-client-command-protocol/plan.md) ([#31](issue:31))"
             },
-            {"key": "no-issue-board-has-amended", "text": "No issue board has amended a system yet."},
+            {"id": "no-issue-board-has-amended", "text": "No issue board has amended a system yet."},
             {
-              "key": "repository-work-board-every-planning",
+              "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
           ]
@@ -2740,6 +2740,8 @@ const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s
    system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
    here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
 const boardContent=(()=>{
+/* the form of the content this text draws (system/content.schema.json); a check reads it here, on the page */
+const FORM="state-board/2";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
 /* ----- A marked text ----- */
@@ -2798,7 +2800,7 @@ const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])
 const plainText=s=>wordsOf(parseText(s));
 /* ----- A decision path ----- */
 /* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
-const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.id]:o[0]}))),[{}]);
 const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
 const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
 /* ----- Links ----- */
@@ -2806,12 +2808,12 @@ const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
    board's is dashboard.html, any other's index.html */
 function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
 const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
-const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.slug}`;
 
 /* the parts of the board of content C, standing in the folder `dir` of its repository */
 function parts(C,dir){
   dir=dir==null?folderOf(C):dir;
-  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.id===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
   const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
   const maps={};
   /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
@@ -2856,11 +2858,11 @@ function parts(C,dir){
   /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
      scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
   const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
-  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.id===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
     return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
       +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
         return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
-      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.id)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
       +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
   const BLOCK={
     text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
@@ -2869,49 +2871,49 @@ function parts(C,dir){
     documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
     steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
     issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
-    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.id)}</li>`).join("")}</ol>`,
     table,bars,states,map};
-  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
-  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.id)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.id)}</div>`;
 
   /* ----- Legends ----- */
   const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
   const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
   /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
-  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.id}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
 
   /* ----- The Tabs ----- */
   const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
   const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
-  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
-  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.id)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.id);
   const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
   const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
   const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
-  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.id));
   const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
   const slots={
     header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
     figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
-    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.id==="c4"&&"model")} role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
     "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
     "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
     "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
     "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
-    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
-    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,id:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.id}" aria-labelledby="t-${t.id}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.id)}${legend(t,"all")}</section>`).join(""),
     guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
-  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.id?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
 
   /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
   const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
-  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
-  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.id===k);
+  const NONE=[{id:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{id:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
   const model={sides:C.sides,
     structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
     c4:tab("c4").elements||{},threads:lines,
-    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
-    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    flows:(tab("datagrams").flows||NONE).map(f=>{ return {...f,controls:f.controls.map(({id,...c})=>({key:id,...c})),paths:f.paths.map(({id,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({id,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({id,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
   /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
@@ -2919,7 +2921,7 @@ function parts(C,dir){
   return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
-return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+return {FORM,MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
 })();
 /* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
    its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
@@ -3683,9 +3685,9 @@ sectionKeys();
 /* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
    A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
    far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
-function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.id===k), list=(L,f)=>L.map(f).join("<br>");
   const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
-  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.id), inn=m.lines.filter(l=>l.to===x.id);
     const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
       inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }

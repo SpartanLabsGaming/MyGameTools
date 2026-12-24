@@ -777,30 +777,30 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
 <script type="application/json" id="content">
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "system",
-  "key": "gametools-world",
+  "slug": "gametools-world",
   "header": {
     "trail": "[MyGameTools](at:docs/dashboards) › gametools-world",
     "name": "gametools-world",
     "function": "The bounded map and its zones on gametools-core's World: TiledMap, the Space over a terrain grid, static geometry and named spawn points, built from the MapDefinition JSON format by MapLoader; ZoneGrid's uniform grid of named zones over any Space; and ZoneIndex, the zone WorldSystem that publishes EntityChangedZone.",
     "chips": [
       {"from": "version"},
-      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM**"},
-      {"key": "visibility", "label": "visibility", "value": "**internal · org**"},
-      {"key": "maven-central", "label": "Maven Central", "value": "**unreleased**"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"id": "maven-central", "label": "Maven Central", "value": "**unreleased**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
     ]
   },
   "figures": [
-    {"key": "source", "label": "Source", "value": "16 files", "note": "816 lines · world.map, world.zone"},
-    {"key": "types", "label": "Types", "value": "19 public", "note": "0 internal · 3 top-level toDomain() functions"},
-    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "runs on the thread driving its World"},
-    {"key": "contracts", "label": "Contracts", "value": "4", "note": "MapDefinition JSON · EntityChangedZone · implements Space · extends AbstractWorldSystem"},
-    {"key": "tests", "label": "Tests", "value": "26 classes", "note": "across 5 test sets · 1 shared fixture file"},
-    {"key": "open-issues", "label": "Open issues", "value": "3", "note": "3 on the roadmap · none unscheduled · tracking issues apart · read 2026-11-30"}
+    {"id": "source", "label": "Source", "value": "16 files", "note": "816 lines · world.map, world.zone"},
+    {"id": "types", "label": "Types", "value": "19 public", "note": "0 internal · 3 top-level toDomain() functions"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "runs on the thread driving its World"},
+    {"id": "contracts", "label": "Contracts", "value": "4", "note": "MapDefinition JSON · EntityChangedZone · implements Space · extends AbstractWorldSystem"},
+    {"id": "tests", "label": "Tests", "value": "26 classes", "note": "across 5 test sets · 1 shared fixture file"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "3 on the roadmap · none unscheduled · tracking issues apart · read 2026-11-30"}
   ],
   "sides": {
     "server": "map · world.map",
@@ -811,7 +811,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   },
   "tabs": [
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "Component map",
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
@@ -819,10 +819,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "map": {
         "h": 612,
         "lanes": [
-          {"key": "map-com-spartanlabs-gaming-world", "text": "MAP · com.spartanlabs.gaming.world.map", "at": {"x": 30, "y": 40}, "align": "start"},
-          {"key": "zones-com-spartanlabs-gaming-world", "text": "ZONES · com.spartanlabs.gaming.world.zone", "at": {"x": 520, "y": 40}, "align": "start"},
+          {"id": "map-com-spartanlabs-gaming-world", "text": "MAP · com.spartanlabs.gaming.world.map", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "zones-com-spartanlabs-gaming-world", "text": "ZONES · com.spartanlabs.gaming.world.zone", "at": {"x": 520, "y": 40}, "align": "start"},
           {
-            "key": "physics-com-spartanlabs-gaming-world",
+            "id": "physics-com-spartanlabs-gaming-world",
             "text": "PHYSICS · com.spartanlabs.gaming.world.physics · planned, not built",
             "at": {"x": 30, "y": 470},
             "align": "start"
@@ -830,7 +830,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         ],
         "notes": [
           {
-            "key": "built-on-gametools-core-tiledmap",
+            "id": "built-on-gametools-core-tiledmap",
             "at": {"x": 30, "y": 418},
             "lines": [
               "Built on gametools-core: TiledMap implements Space and is assigned to World.space; ZoneGrid reads Space.bounds once;",
@@ -1090,17 +1090,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         ]
       },
       "legend": [
-        {"key": "public-map-world-map", "mark": {"side": "server", "visibility": "public"}, "text": "public · map (world.map)"},
-        {"key": "public-zones-world-zone", "mark": {"side": "client", "visibility": "public"}, "text": "public · zones (world.zone)"},
+        {"id": "public-map-world-map", "mark": {"side": "server", "visibility": "public"}, "text": "public · map (world.map)"},
+        {"id": "public-zones-world-zone", "mark": {"side": "client", "visibility": "public"}, "text": "public · zones (world.zone)"},
         {
-          "key": "physics-world-physics-planned-not",
+          "id": "physics-world-physics-planned-not",
           "mark": {"side": "wire", "visibility": "public", "state": "planned"},
           "text": "physics (world.physics) · planned, not built"
         }
       ]
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
       "elements": {
@@ -1121,13 +1121,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       }
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Threads",
       "title": "Thread inventory",
       "lede": "gametools-world starts no thread: everything runs on the thread that drives its World. Click one for what runs there.",
       "groups": [
-        {"key": "consumer-s-drives-world", "title": "The consumer's · drives the World", "threads": ["world-driver"]},
-        {"key": "gametools-core-s-opt-in", "title": "gametools-core's · opt-in loop", "threads": ["gametools-sim-loop"]}
+        {"id": "consumer-s-drives-world", "title": "The consumer's · drives the World", "threads": ["world-driver"]},
+        {"id": "gametools-core-s-opt-in", "title": "gametools-core's · opt-in loop", "threads": ["gametools-sim-loop"]}
       ],
       "threads": [
         {
@@ -1157,63 +1157,63 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ],
       "after": [
         {
-          "key": "who-does-what",
+          "id": "who-does-what",
           "title": "Who does what",
           "lede": "MapLoader alone may be called from any thread; the rest belongs to the World's thread.",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "matrix",
               "wide": true,
               "columns": [
-                {"key": "work", "text": "Work"},
-                {"key": "any-thread", "text": "Any thread"},
-                {"key": "world-s-driving-thread", "text": "The World's driving thread"}
+                {"id": "work", "text": "Work"},
+                {"id": "any-thread", "text": "Any thread"},
+                {"id": "world-s-driving-thread", "text": "The World's driving thread"}
               ],
               "rows": [
                 {
-                  "key": "maploader-fromjson-fromdefinition-stateless-each",
+                  "id": "maploader-fromjson-fromdefinition-stateless-each",
                   "cells": ["`MapLoader.fromJson` / `fromDefinition`: stateless, each call builds a fresh `TiledMap`", "{dot}", ""]
                 },
                 {
-                  "key": "tiledmap-queries-addspawnpoint-on-map",
+                  "id": "tiledmap-queries-addspawnpoint-on-map",
                   "cells": ["`TiledMap` queries and `addSpawnPoint` on a map assigned to `World.space`", "", "{dot}"]
                 },
-                {"key": "zoneindex-step-run-by-world", "cells": ["`ZoneIndex.step`, run by `World.stepSystems()`", "", "{dot}"]},
+                {"id": "zoneindex-step-run-by-world", "cells": ["`ZoneIndex.step`, run by `World.stepSystems()`", "", "{dot}"]},
                 {
-                  "key": "entitychangedzone-listeners-called-synchronously-inside",
+                  "id": "entitychangedzone-listeners-called-synchronously-inside",
                   "cells": ["The `EntityChangedZone` listeners, called synchronously inside the step", "", "{dot}"]
                 },
-                {"key": "zoneindex-zoneof-entitiesin", "cells": ["`ZoneIndex.zoneOf` / `entitiesIn`", "", "{dot}"]}
+                {"id": "zoneindex-zoneof-entitiesin", "cells": ["`ZoneIndex.zoneOf` / `entitiesIn`", "", "{dot}"]}
               ]
             }
           ]
         }
       ],
       "legend": [
-        {"key": "thread-this-system-does-not", "mark": {"shape": "plain"}, "text": "a thread this system does not create: the consumer's, or gametools-core's"},
-        {"key": "only-where-consumer-sets-it", "mark": {"start": "cond", "word": "if …"}, "text": "only where the consumer sets it up"},
-        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+        {"id": "thread-this-system-does-not", "mark": {"shape": "plain"}, "text": "a thread this system does not create: the consumer's, or gametools-core's"},
+        {"id": "only-where-consumer-sets-it", "mark": {"start": "cond", "word": "if …"}, "text": "only where the consumer sets it up"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Decision paths",
       "title": "Decision paths",
       "lede": "Pick a variant and its inputs; the path the code takes lights up.",
       "alt": "Decision paths",
       "flows": [
         {
-          "key": "zone",
+          "id": "zone",
           "label": "zone step",
           "kicker": "DECISION PATH",
           "runsOn": "the World's driving thread",
           "foot": "ZoneIndex.step, once per entity of a snapshot of World.gameObjects",
           "controls": [
-            {"key": "id", "label": "Entity id", "def": "numbered", "options": [["numbered", "numbered"], ["unassigned", "UNASSIGNED"]]},
+            {"id": "id", "label": "Entity id", "def": "numbered", "options": [["numbered", "numbered"], ["unassigned", "UNASSIGNED"]]},
             {
-              "key": "where",
+              "id": "where",
               "label": "Position",
               "def": "other",
               "options": [["same", "same zone as last step"], ["other", "another zone"], ["outside", "outside the grid"]]
@@ -1246,28 +1246,28 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ],
           "paths": [
             {
-              "key": "numbered-same",
+              "id": "numbered-same",
               "when": {"id": "numbered", "where": "same"},
               "path": ["SS", "ZI", "ID", "Z", "CMP", "NO"],
               "outcome": "Same zone as the last step: nothing is published.",
               "irrelevant": []
             },
             {
-              "key": "numbered-other",
+              "id": "numbered-other",
               "when": {"id": "numbered", "where": "other"},
               "path": ["SS", "ZI", "ID", "Z", "CMP", "PUB"],
               "outcome": "EntityChangedZone(entity, from, to) is published on World.events, synchronously; from is null on its first zone.",
               "irrelevant": []
             },
             {
-              "key": "numbered-outside",
+              "id": "numbered-outside",
               "when": {"id": "numbered", "where": "outside"},
               "path": ["SS", "ZI", "ID", "Z", "OUT"],
               "outcome": "It left the grid's extent: EntityChangedZone(entity, from, null) is published and it is unindexed; an entity never zoned publishes nothing.",
               "irrelevant": []
             },
             {
-              "key": "unassigned",
+              "id": "unassigned",
               "when": {"id": "unassigned"},
               "path": ["SS", "ZI", "ID", "SKIP"],
               "outcome": "An entity not yet numbered by the World is skipped, as World.byId does.",
@@ -1276,20 +1276,20 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ]
         },
         {
-          "key": "walk",
+          "id": "walk",
           "label": "isWalkable",
           "kicker": "DECISION PATH",
           "runsOn": "the World's driving thread",
           "foot": "TiledMap.isWalkable(point)",
           "controls": [
-            {"key": "bounds", "label": "In bounds", "def": "yes", "options": [["yes", "yes"], ["no", "no"]]},
+            {"id": "bounds", "label": "In bounds", "def": "yes", "options": [["yes", "yes"], ["no", "no"]]},
             {
-              "key": "tile",
+              "id": "tile",
               "label": "Its tile",
               "def": "walk",
               "options": [["walk", "walkable terrain"], ["block", "non-walkable terrain"], ["off", "off the grid (far edge)"]]
             },
-            {"key": "obst", "label": "Obstacle", "def": "no", "options": [["no", "none"], ["yes", "inside one"]]}
+            {"id": "obst", "label": "Obstacle", "def": "no", "options": [["no", "none"], ["yes", "inside one"]]}
           ],
           "names": {"yes": "isWalkable(point)", "no": "isWalkable(point)"},
           "nodes": {
@@ -1313,45 +1313,45 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ],
           "paths": [
             {
-              "key": "yes-walk-no",
+              "id": "yes-walk-no",
               "when": {"bounds": "yes", "tile": "walk", "obst": "no"},
               "path": ["IN", "B", "T", "O", "YES"],
               "outcome": "In bounds, over walkable terrain, outside every obstacle: true.",
               "irrelevant": []
             },
             {
-              "key": "yes-walk-yes",
+              "id": "yes-walk-yes",
               "when": {"bounds": "yes", "tile": "walk", "obst": "yes"},
               "path": ["IN", "B", "T", "O", "NO"],
               "outcome": "Inside or on the edge of an obstacle: false.",
               "irrelevant": []
             },
             {
-              "key": "yes-block",
+              "id": "yes-block",
               "when": {"bounds": "yes", "tile": "block"},
               "path": ["IN", "B", "T", "NT"],
               "outcome": "Non-walkable terrain: false.",
               "irrelevant": ["obst"]
             },
             {
-              "key": "yes-off",
+              "id": "yes-off",
               "when": {"bounds": "yes", "tile": "off"},
               "path": ["IN", "B", "T", "NT"],
               "outcome": "A point on the far edge is in bounds but floors to a tile off the grid: terrainAt fails with OutOfGridException, read as false.",
               "irrelevant": ["obst"]
             },
-            {"key": "no", "when": {"bounds": "no"}, "path": ["IN", "B", "NB"], "outcome": "Outside the bounds: false.", "irrelevant": ["tile", "obst"]}
+            {"id": "no", "when": {"bounds": "no"}, "path": ["IN", "B", "NB"], "outcome": "Outside the bounds: false.", "irrelevant": ["tile", "obst"]}
           ]
         },
         {
-          "key": "load",
+          "id": "load",
           "label": "MapLoader",
           "kicker": "DECISION PATH",
           "runsOn": "any thread",
           "foot": "MapLoader.fromJson(source)",
           "controls": [
-            {"key": "json", "label": "JSON", "def": "ok", "options": [["ok", "decodes"], ["bad", "does not decode"]]},
-            {"key": "checks", "label": "The map's checks", "def": "pass", "options": [["pass", "pass"], ["fail", "fail"]]}
+            {"id": "json", "label": "JSON", "def": "ok", "options": [["ok", "decodes"], ["bad", "does not decode"]]},
+            {"id": "checks", "label": "The map's checks", "def": "pass", "options": [["pass", "pass"], ["fail", "fail"]]}
           ],
           "names": {"ok": "fromJson(source)", "bad": "fromJson(source)"},
           "nodes": {
@@ -1365,21 +1365,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "edges": [["IN", "D"], ["D", "F1", "no"], ["D", "C", "yes · unknown keys dropped"], ["C", "F2", "fail"], ["C", "OK", "pass"]],
           "paths": [
             {
-              "key": "ok-pass",
+              "id": "ok-pass",
               "when": {"json": "ok", "checks": "pass"},
               "path": ["IN", "D", "C", "OK"],
               "outcome": "The TiledMap is built: Result.success.",
               "irrelevant": []
             },
             {
-              "key": "ok-fail",
+              "id": "ok-fail",
               "when": {"json": "ok", "checks": "fail"},
               "path": ["IN", "D", "C", "F2"],
               "outcome": "A require check fails (a grid size, the palette, a tile index, a duplicate spawn name): Result.failure carrying the IllegalArgumentException.",
               "irrelevant": []
             },
             {
-              "key": "bad",
+              "id": "bad",
               "when": {"json": "bad"},
               "path": ["IN", "D", "F1"],
               "outcome": "The decode throws inside runCatching: Result.failure carrying it.",
@@ -1390,7 +1390,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Zone step",
       "title": "One frame's zone step",
       "lede": "The driver's frame, from World.tick() to the EntityChangedZone listeners: step through it, or click any message.",
@@ -1398,31 +1398,31 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "sequence": {
         "kicker": "ZONE STEP",
         "lifelines": [
-          {"key": "driver", "n": "driver", "side": "consumer"},
-          {"key": "world", "n": "World", "side": "external"},
-          {"key": "physicssystem", "n": "PhysicsSystem", "side": "wire", "part": "gametools.world.physics"},
-          {"key": "zoneindex", "n": "ZoneIndex", "side": "client"},
-          {"key": "zonegrid", "n": "ZoneGrid", "side": "client"},
-          {"key": "world-events", "n": "World.events", "side": "external"},
-          {"key": "listener", "n": "listener", "side": "consumer"}
+          {"id": "driver", "n": "driver", "side": "consumer"},
+          {"id": "world", "n": "World", "side": "external"},
+          {"id": "physicssystem", "n": "PhysicsSystem", "side": "wire", "part": "gametools.world.physics"},
+          {"id": "zoneindex", "n": "ZoneIndex", "side": "client"},
+          {"id": "zonegrid", "n": "ZoneGrid", "side": "client"},
+          {"id": "world-events", "n": "World.events", "side": "external"},
+          {"id": "listener", "n": "listener", "side": "consumer"}
         ],
         "steps": [
           {
-            "key": "tick",
+            "id": "tick",
             "from": "driver",
             "to": "world",
             "label": "tick()",
             "n": "The World ticks its objects first; World.tick() never steps the installed systems."
           },
           {
-            "key": "stepsystems",
+            "id": "stepsystems",
             "from": "driver",
             "to": "world",
             "label": "stepSystems()",
             "n": "Once per frame, after tick(), from the consumer's own driver or SimulationLoop's onTick."
           },
           {
-            "key": "step",
+            "id": "step",
             "from": "world",
             "to": "physicssystem",
             "label": "step()",
@@ -1430,21 +1430,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "part": "gametools.world.physics"
           },
           {
-            "key": "step-2",
+            "id": "step-2",
             "from": "world",
             "to": "zoneindex",
             "label": "step()",
             "n": "The ZONE slot: after any PHYSICS-slot system, whatever the install order; tier-2 systems follow."
           },
           {
-            "key": "zoneat-location",
+            "id": "zoneat-location",
             "from": "zoneindex",
             "to": "zonegrid",
             "label": "zoneAt(location)",
             "n": "zoneAt(location, clamped = false), for each numbered entity of a snapshot of World.gameObjects; an entity outside the grid gets no zone."
           },
           {
-            "key": "result-zone",
+            "id": "result-zone",
             "from": "zonegrid",
             "to": "zoneindex",
             "label": "Result<Zone>",
@@ -1452,95 +1452,95 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "n": "A zone, or a failure carrying UnzonedPointException, read as no zone."
           },
           {
-            "key": "publish-entitychangedzone",
+            "id": "publish-entitychangedzone",
             "from": "zoneindex",
             "to": "world-events",
             "label": "publish(EntityChangedZone)",
             "n": "For each entity whose zone changed: owned entities in World.gameObjects order, then those that left the World."
           },
           {
-            "key": "listener-event",
+            "id": "listener-event",
             "from": "world-events",
             "to": "listener",
             "label": "listener(event)",
             "n": "Synchronously, on the thread driving the World; a listener may add or remove objects, seen on the next step."
           }
         ],
-        "phases": [{"key": "tick", "label": "TICK", "from": "tick", "to": "tick"}, {"key": "systems", "label": "SYSTEMS", "from": "stepsystems", "to": "listener-event"}]
+        "phases": [{"id": "tick", "label": "TICK", "from": "tick", "to": "tick"}, {"id": "systems", "label": "SYSTEMS", "from": "stepsystems", "to": "listener-event"}]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "Lifecycles and rules",
       "lede": "Building a map, a ZoneIndex's life on its World, the rules a step keeps, and the planned physics step.",
       "cards": [
         {
-          "key": "building-map",
+          "id": "building-map",
           "title": "Building a map",
           "sub": "no file IO in the library",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "consumer-reads-map-s-file", "text": "The consumer reads the map's file or asset itself"},
+                {"id": "consumer-reads-map-s-file", "text": "The consumer reads the map's file or asset itself"},
                 {
-                  "key": "maploader-fromjson-text-decodes-mapdefinition",
+                  "id": "maploader-fromjson-text-decodes-mapdefinition",
                   "text": "`MapLoader.fromJson(text)` decodes a `MapDefinition`, unknown keys dropped (or `fromDefinition` takes one already decoded)"
                 },
                 {
-                  "key": "terrainlayer-checks-its-grid-positive",
+                  "id": "terrainlayer-checks-its-grid-positive",
                   "text": "`TerrainLayer` checks its grid: positive size, a non-empty palette, every index in range"
                 },
                 {
-                  "key": "staticgeometry-spawnpoints-are-built-tiledmap",
+                  "id": "staticgeometry-spawnpoints-are-built-tiledmap",
                   "text": "`StaticGeometry` and the `SpawnPoint`s are built; `TiledMap` checks the grid matches and every spawn name is unique"
                 },
-                {"key": "world-space-map-descriptive-only", "text": "`world.space = map`: descriptive only, `World.tick()` never reads it"},
-                {"key": "zonegrid-map-columns-rows-copies", "text": "`ZoneGrid(map, columns, rows)` copies the bounds once"}
+                {"id": "world-space-map-descriptive-only", "text": "`world.space = map`: descriptive only, `World.tick()` never reads it"},
+                {"id": "zonegrid-map-columns-rows-copies", "text": "`ZoneGrid(map, columns, rows)` copies the bounds once"}
               ]
             },
             {
-              "key": "nothing-is-thrown-by-loader",
+              "id": "nothing-is-thrown-by-loader",
               "kind": "note",
               "text": "**Nothing is thrown by the loader.** A decode failure or a failed check in steps 2 to 4 comes back as `Result.failure`; the constructors used directly throw `IllegalArgumentException`."
             }
           ]
         },
         {
-          "key": "zoneindex-install-to-uninstall",
+          "id": "zoneindex-install-to-uninstall",
           "title": "`ZoneIndex`: install to uninstall",
           "sub": "one World, for life",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "state", "text": "State"}, {"key": "what-holds", "text": "What holds"}],
+              "columns": [{"id": "state", "text": "State"}, {"id": "what-holds", "text": "What holds"}],
               "rows": [
                 {
-                  "key": "constructed",
+                  "id": "constructed",
                   "phase": "start",
                   "cells": ["Constructed", "`ZoneIndex(grid)`, unbound: `zoneOf` fails, `entitiesIn` is empty, a direct `step()` throws `IllegalStateException`"]
                 },
                 {
-                  "key": "installed",
+                  "id": "installed",
                   "phase": "start",
                   "cells": [
                     "Installed",
                     "`World.installSystem` checks (already installed, binding, the `ZONE` slot, the role), binds it to that World for life and records it; installing publishes nothing"
                   ]
                 },
-                {"key": "stepping", "phase": "run", "cells": ["Stepping", "every `World.stepSystems()` places every numbered entity and publishes each change"]},
+                {"id": "stepping", "phase": "run", "cells": ["Stepping", "every `World.stepSystems()` places every numbered entity and publishes each change"]},
                 {
-                  "key": "uninstalled",
+                  "id": "uninstalled",
                   "phase": "stop",
                   "cells": ["Uninstalled", "`World.uninstallSystem` removes it; its bookkeeping is kept and its World stays reachable from it"]
                 },
                 {
-                  "key": "installed-again",
+                  "id": "installed-again",
                   "phase": "stop",
                   "cells": ["Installed again", "on the same World: its next step publishes what changed meanwhile · on another World: `IllegalArgumentException`"]
                 }
@@ -1549,60 +1549,60 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           ]
         },
         {
-          "key": "rules-step-keeps",
+          "id": "rules-step-keeps",
           "title": "Rules a step keeps",
           "phase": "run",
           "body": [
             {
-              "key": "physics-before-zones-coreworldsystemslot-physics",
+              "id": "physics-before-zones-coreworldsystemslot-physics",
               "kind": "note",
               "text": "**Physics before zones.** `CoreWorldSystemSlot.PHYSICS` (order 0) steps before `ZONE` (order 1), whatever the install order. {plain part=gametools.world.physics|The planned physics system is to claim `PHYSICS` {badge part=gametools.world.physics|planned}}; nothing claims it at this commit."
             },
             {
-              "key": "one-thread-zoneindex-tiledmap-are",
+              "id": "one-thread-zoneindex-tiledmap-are",
               "kind": "note",
               "text": "**One thread.** `ZoneIndex` and `TiledMap` are not thread-safe: the thread that drives the World calls them."
             },
             {
-              "key": "snapshot-per-step-step-iterates",
+              "id": "snapshot-per-step-step-iterates",
               "kind": "note",
               "text": "**A snapshot per step.** The step iterates a copy of `World.gameObjects`; a listener may add or remove objects, and the next step sees it. An entity not yet numbered (`EntityId.UNASSIGNED`) is skipped."
             },
             {
-              "key": "event-order-owned-entities-first",
+              "id": "event-order-owned-entities-first",
               "kind": "note",
               "text": "**Event order.** Owned entities first, in `World.gameObjects` order, then those that left the World, in an unspecified but deterministic order. Publishing is raw: an entity on a zone border publishes on every crossing."
             }
           ]
         },
         {
-          "key": "physics-step",
+          "id": "physics-step",
           "title": "The physics step",
           "sub": "planned, not built: its package is not in the tree at this commit · [its architecture](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/49-physics/architecture.md)",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
                 {
-                  "key": "integrate-each-attached-body-velocity",
+                  "id": "integrate-each-attached-body-velocity",
                   "text": "**Integrate** each attached body: velocity += acceleration; a proposed new position",
                   "part": "gametools.world.physics"
                 },
                 {
-                  "key": "broad-phase-once-over-world",
+                  "id": "broad-phase-once-over-world",
                   "text": "**Broad phase**, once, over `World.spatialIndex`, the map bounds, its static geometry and its terrain",
                   "part": "gametools.world.physics"
                 },
-                {"key": "narrow-phase-tick-s-contacts", "text": "**Narrow phase**: the tick's contacts", "part": "gametools.world.physics"},
-                {"key": "sort-contacts-by-stable-key", "text": "**Sort** the contacts by a stable key", "part": "gametools.world.physics"},
+                {"id": "narrow-phase-tick-s-contacts", "text": "**Narrow phase**: the tick's contacts", "part": "gametools.world.physics"},
+                {"id": "sort-contacts-by-stable-key", "text": "**Sort** the contacts by a stable key", "part": "gametools.world.physics"},
                 {
-                  "key": "resolve-once-through-injected-collisionresolver",
+                  "id": "resolve-once-through-injected-collisionresolver",
                   "text": "**Resolve once** through the injected `CollisionResolver`",
                   "part": "gametools.world.physics"
                 },
                 {
-                  "key": "commit-bodies-positions-moved-in",
+                  "id": "commit-bodies-positions-moved-in",
                   "text": "**Commit**: bodies' positions moved in place, before `ZoneIndex` steps",
                   "part": "gametools.world.physics"
                 }
@@ -1612,62 +1612,62 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         }
       ],
       "legend": [
-        {"key": "start-building-installing", "mark": {"phase": "start"}, "text": "start · building and installing"},
-        {"key": "run-each-step-rules-it", "mark": {"phase": "run"}, "text": "run · each step and the rules it keeps"},
-        {"key": "stop-uninstall-after", "mark": {"phase": "stop"}, "text": "stop · uninstall and after"},
-        {"key": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+        {"id": "start-building-installing", "mark": {"phase": "start"}, "text": "start · building and installing"},
+        {"id": "run-each-step-rules-it", "mark": {"phase": "run"}, "text": "run · each step and the rules it keeps"},
+        {"id": "stop-uninstall-after", "mark": {"phase": "stop"}, "text": "stop · uninstall and after"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "keyed-lookups-return-kotlin-result",
+              "id": "keyed-lookups-return-kotlin-result",
               "text": "Keyed lookups return `kotlin.Result`: `terrainAt` fails with `OutOfGridException`, `spawnPoint` with `MissingSpawnPointException`, an unclamped `zoneAt` with `UnzonedPointException`, `zoneOf` with `UnzonedEntityException`; each is stackless."
             },
             {
-              "key": "maploader-fromjson-fromdefinition-return-result",
+              "id": "maploader-fromjson-fromdefinition-return-result",
               "text": "`MapLoader.fromJson` / `fromDefinition` return `Result.failure` for JSON that does not decode or a map that fails its checks; an unknown JSON key, a typo among them, is dropped silently."
             },
             {
-              "key": "thrown-illegalargumentexception-from-terrainlayer-tiledmap",
+              "id": "thrown-illegalargumentexception-from-terrainlayer-tiledmap",
               "text": "Thrown: `IllegalArgumentException` from the `TerrainLayer`, `TiledMap` and `ZoneGrid` constructors and a duplicate `addSpawnPoint`; installing a `ZoneIndex` on a second World, or a second one on the same World, is rejected the same way."
             },
-            {"key": "nothing-is-retried-nothing-is", "text": "Nothing is retried; nothing is logged."}
+            {"id": "nothing-is-retried-nothing-is", "text": "Nothing is retried; nothing is logged."}
           ]
         }
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "no-seam-its-own-every",
+              "id": "no-seam-its-own-every",
               "text": "No seam of its own: every public type is final (classes, data classes, an object, exception classes), so nothing here is implemented or subclassed."
             },
             {
-              "key": "zoneindex-unzonedentityexception-call-experimental-closed",
+              "id": "zoneindex-unzonedentityexception-call-experimental-closed",
               "text": "`ZoneIndex`, `UnzonedEntityException` {badge|call · Experimental} {badge|closed} — opt-in marker `@ExperimentalGameToolsApi`."
             },
-            {"key": "every-other-type-call-not", "text": "Every other type {badge|call · ? not marked} {badge|closed}: no tier sentence or marker in its KDoc."},
+            {"id": "every-other-type-call-not", "text": "Every other type {badge|call · ? not marked} {badge|closed}: no tier sentence or marker in its KDoc."},
             {
-              "key": "seams-gametools-core-it-takes",
+              "id": "seams-gametools-core-it-takes",
               "text": "Seams of gametools-core it takes: `TiledMap` implements `Space`; `ZoneIndex` extends `AbstractWorldSystem` {badge|subclass · Experimental} and claims `CoreWorldSystemSlot.ZONE`."
             },
             {
-              "key": "planned-collisionresolver-seam-marked-supportedextension",
+              "id": "planned-collisionresolver-seam-marked-supportedextension",
               "text": "Planned: a `CollisionResolver` seam marked `@SupportedExtension` {badge part=gametools.world.physics|planned}",
               "part": "gametools.world.physics"
             }
@@ -1676,70 +1676,70 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "26 classes",
       "body": [
         {
-          "key": "bars",
+          "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"key": "component", "name": "component", "count": 13, "text": "13"},
-            {"key": "integration", "name": "integration", "count": 3, "text": "3"},
-            {"key": "deterministic", "name": "deterministic", "count": 4, "text": "4"},
-            {"key": "e2e", "name": "e2e", "count": 3, "text": "3"},
-            {"key": "nonfunctional", "name": "nonfunctional", "count": 3, "text": "3"}
+            {"id": "component", "name": "component", "count": 13, "text": "13"},
+            {"id": "integration", "name": "integration", "count": 3, "text": "3"},
+            {"id": "deterministic", "name": "deterministic", "count": 4, "text": "4"},
+            {"id": "e2e", "name": "e2e", "count": 3, "text": "3"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 3, "text": "3"}
           ]
         },
         {
-          "key": "packages-com-spartanlabs-gaming-testing",
+          "id": "packages-com-spartanlabs-gaming-testing",
           "kind": "text",
           "text": "Packages `com.spartanlabs.gaming.testing.<set>.world.…`, plus one shared fixture file in component; `./gradlew componentTest`, `integrationTest`, … run one set. The test sources opt in to `@ExperimentalGameToolsApi` module-wide; the main sources do not. The test report is a build output under `build/reports/tests/`, not committed."
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "5-1-0-in-its", "text": "`5.1.0` in its build file, never published: the `v5.1.0` release predates the module."},
+            {"id": "5-1-0-in-its", "text": "`5.1.0` in its build file, never published: the `v5.1.0` release predates the module."},
             {
-              "key": "major-feature-minorchange-trailing-letter",
+              "id": "major-feature-minorchange-trailing-letter",
               "text": "`Major.Feature.MinorChange`, a trailing letter for a bug fix; every module releases together on one version. An incompatible change limited to `@ExperimentalGameToolsApi` surface is a Feature release."
             },
             {
-              "key": "not-checked-no-abi-dump",
+              "id": "not-checked-no-abi-dump",
               "text": "{gap|Not checked: no ABI dump and no explicit-API mode.} {gap|Deprecation policy: not stated in the repository's own documents.}"
             },
-            {"key": "runtime-floor-java-23-toolchain", "text": "Runtime floor: the Java 23 toolchain."}
+            {"id": "runtime-floor-java-23-toolchain", "text": "Runtime floor: the Java 23 toolchain."}
           ]
         }
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "safe-from-any-thread-maploader", "text": "Safe from any thread: `MapLoader`, stateless, each call building a fresh `TiledMap`."},
+            {"id": "safe-from-any-thread-maploader", "text": "Safe from any thread: `MapLoader`, stateless, each call building a fresh `TiledMap`."},
             {
-              "key": "confined-to-thread-driving-world",
+              "id": "confined-to-thread-driving-world",
               "text": "Confined to the thread driving the World: `TiledMap` (`addSpawnPoint` mutates with no synchronisation) and `ZoneIndex` (`zoneOf` and `entitiesIn` included)."
             },
             {
-              "key": "callbacks-entitychangedzone-listeners-run-synchronously",
+              "id": "callbacks-entitychangedzone-listeners-run-synchronously",
               "text": "Callbacks: the `EntityChangedZone` listeners run synchronously inside `ZoneIndex.step`, on that thread."
             },
             {
-              "key": "sharing-one-zonegrid-across-threads",
+              "id": "sharing-one-zonegrid-across-threads",
               "text": "{gap|Sharing one `ZoneGrid` across threads: not documented.} A `Zone`'s `bounds` are shared, mutable geometry: never mutate them."
             }
           ]
@@ -1747,19 +1747,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
+            {"id": "nothing-to-close-no-thread", "text": "Nothing to close: no thread, socket or file; `MapLoader` does no IO, and no type is `AutoCloseable`."},
             {
-              "key": "nothing-to-close-no-thread",
-              "text": "Nothing to close: no thread, socket or file; `MapLoader` does no IO, and no type is `AutoCloseable`."
-            },
-            {
-              "key": "world-uninstallsystem-index-stops-zoneindex",
+              "id": "world-uninstallsystem-index-stops-zoneindex",
               "text": "`World.uninstallSystem(index)` stops a `ZoneIndex` stepping; it keeps its World reachable afterwards, so create one per World and never keep one in a static."
             }
           ]
@@ -1767,23 +1764,23 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "io-github-spartanlabsgaming-gametools-core",
+              "id": "io-github-spartanlabsgaming-gametools-core",
               "text": "`io.github.spartanlabsgaming:gametools-core:5.1.0` — `api` in its build file: its types extend and take core's."
             },
             {
-              "key": "io-github-spartanlaboratories-generaltools-2",
+              "id": "io-github-spartanlaboratories-generaltools-2",
               "text": "`io.github.spartanlaboratories:GeneralTools:2.2.0`, `org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3`, `org.slf4j:slf4j-api:2.0.16` — `api` through the shared convention plugin."
             },
             {
-              "key": "its-own-coordinate-io-github",
+              "id": "its-own-coordinate-io-github",
               "text": "Its own coordinate, `io.github.spartanlabsgaming:gametools-world:5.1.0`, is not yet on Maven Central; the `gametools` umbrella's build re-exports it through `api`. Consumed only by this organization's repositories."
             }
           ]
@@ -1793,71 +1790,71 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "2 items · the tracking issues and the roadmap document · 2026-11-30",
       "body": [
         {
-          "key": "roadmap",
+          "id": "roadmap",
           "kind": "roadmap",
           "rows": [
             {
-              "key": "mygametools-86",
+              "id": "mygametools-86",
               "issue": 86,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 1: Map & space (tracking)",
               "board": true,
               "note": "tracking issue · 3 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-46",
+                      "id": "mygametools-46",
                       "issue": 46,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: bounded tiled map model (terrain, static geometry, spawn points)",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-47",
+                      "id": "mygametools-47",
                       "issue": 47,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: zones / chunks — map partition + entity↔zone index",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-48",
+                      "id": "mygametools-48",
                       "issue": 48,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: spatial-index rework — SpatialIndex interface, incremental update, uniform grid",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-49",
+                      "id": "mygametools-49",
                       "issue": 49,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: physics — motion integration + collision resolution (push-out / slide)",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-50",
+                      "id": "mygametools-50",
                       "issue": 50,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: vision / line-of-sight — sight radius, terrain occlusion, per-team vision",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "module-s-build-file-says",
+                  "id": "module-s-build-file-says",
                   "kind": "text",
                   "text": "The module's build file says [#48](issue:48) bootstrapped it empty; the rework itself is gametools-core's, which it touches too. [#49](issue:49) is the planned physics part.",
                   "role": "more"
@@ -1865,46 +1862,46 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               ]
             },
             {
-              "key": "mygametools-87",
+              "id": "mygametools-87",
               "issue": 87,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "World Systems: opt-in per-World system registry (tracking)",
               "board": true,
               "note": "tracking issue · 3 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-77",
+                      "id": "mygametools-77",
                       "issue": 77,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 2: wrap ZoneIndex as a WorldSystem",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-79",
+                      "id": "mygametools-79",
                       "issue": 79,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 4: graduate WorldSystem from Experimental to @SupportedExtension",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-80",
+                      "id": "mygametools-80",
                       "issue": 80,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 5: physics WorldSystem adapter",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
                 {
-                  "key": "80-is-resolved-by-49",
+                  "id": "80-is-resolved-by-49",
                   "kind": "text",
                   "text": "[#80](issue:80) is resolved by [#49](issue:49), as the physics architecture's callout says. 2 more of its issues, [#76](issue:76) and [#78](issue:78), touch gametools-core.",
                   "role": "more"
@@ -1916,50 +1913,50 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "none open · 2026-11-30",
-      "body": [{"key": "no-open-issue-touching-gametools", "kind": "text", "text": "No open issue touching gametools-world is outside the roadmap.", "role": "more"}]
+      "body": [{"id": "no-open-issue-touching-gametools", "kind": "text", "text": "No open issue touching gametools-world is outside the roadmap.", "role": "more"}]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "readme-md-modules-map-space",
+              "id": "readme-md-modules-map-space",
               "text": "[README.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/README.md) — Modules; Map & Space"
             },
             {
-              "key": "changelog-md-module-s-entries",
+              "id": "changelog-md-module-s-entries",
               "text": "[CHANGELOG.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/CHANGELOG.md) — the module's entries under Unreleased"
             },
             {
-              "key": "framework-vision-roadmap-md-3",
+              "id": "framework-vision-roadmap-md-3",
               "text": "[framework-vision-and-roadmap.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/framework-vision-and-roadmap.md) — §3, Phase 1: map & space"
             },
-            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
-              "key": "phase-1-plan-module-s",
+              "id": "phase-1-plan-module-s",
               "text": "[Phase 1 plan](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/plan.md) — the module's layout, with its callouts on the world systems"
             },
             {
-              "key": "plans-that-shaped-system-46",
+              "id": "plans-that-shaped-system-46",
               "text": "Plans that shaped the system: [#46](issue:46) [map model](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/46-map-model/plan.md) · [#47](issue:47) [zones](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/47-zones/plan.md) · [#77](issue:77) [zone world system](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/77-zone-world-system/architecture.md), [as built](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/77-zone-world-system/final-implementation.md)"
             },
             {
-              "key": "planned-physics-part-49-physics",
+              "id": "planned-physics-part-49-physics",
               "text": "The planned physics part: [#49](issue:49) [physics architecture](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/49-physics/architecture.md) — partly superseded: read its opening callout first"
             },
             {
-              "key": "world-systems-architecture-worldsystem-registry",
+              "id": "world-systems-architecture-worldsystem-registry",
               "text": "[World Systems architecture](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/architecture.md) — the WorldSystem registry the zone system and the physics system sit on"
             },
             {
-              "key": "repository-work-board-every-planning",
+              "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
           ]
@@ -2128,6 +2125,8 @@ const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s
    system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
    here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
 const boardContent=(()=>{
+/* the form of the content this text draws (system/content.schema.json); a check reads it here, on the page */
+const FORM="state-board/2";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
 /* ----- A marked text ----- */
@@ -2186,7 +2185,7 @@ const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])
 const plainText=s=>wordsOf(parseText(s));
 /* ----- A decision path ----- */
 /* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
-const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.id]:o[0]}))),[{}]);
 const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
 const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
 /* ----- Links ----- */
@@ -2194,12 +2193,12 @@ const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
    board's is dashboard.html, any other's index.html */
 function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
 const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
-const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.slug}`;
 
 /* the parts of the board of content C, standing in the folder `dir` of its repository */
 function parts(C,dir){
   dir=dir==null?folderOf(C):dir;
-  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.id===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
   const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
   const maps={};
   /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
@@ -2244,11 +2243,11 @@ function parts(C,dir){
   /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
      scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
   const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
-  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.id===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
     return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
       +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
         return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
-      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.id)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
       +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
   const BLOCK={
     text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
@@ -2257,49 +2256,49 @@ function parts(C,dir){
     documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
     steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
     issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
-    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.id)}</li>`).join("")}</ol>`,
     table,bars,states,map};
-  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
-  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.id)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.id)}</div>`;
 
   /* ----- Legends ----- */
   const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
   const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
   /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
-  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.id}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
 
   /* ----- The Tabs ----- */
   const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
   const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
-  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
-  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.id)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.id);
   const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
   const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
   const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
-  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.id));
   const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
   const slots={
     header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
     figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
-    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.id==="c4"&&"model")} role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
     "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
     "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
     "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
     "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
-    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
-    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,id:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.id}" aria-labelledby="t-${t.id}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.id)}${legend(t,"all")}</section>`).join(""),
     guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
-  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.id?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
 
   /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
   const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
-  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
-  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.id===k);
+  const NONE=[{id:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{id:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
   const model={sides:C.sides,
     structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
     c4:tab("c4").elements||{},threads:lines,
-    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
-    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    flows:(tab("datagrams").flows||NONE).map(f=>{ return {...f,controls:f.controls.map(({id,...c})=>({key:id,...c})),paths:f.paths.map(({id,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({id,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({id,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
   /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
@@ -2307,7 +2306,7 @@ function parts(C,dir){
   return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
-return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+return {FORM,MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
 })();
 /* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
    its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
@@ -2944,9 +2943,9 @@ sectionKeys();
 /* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
    A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
    far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
-function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.id===k), list=(L,f)=>L.map(f).join("<br>");
   const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
-  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.id), inn=m.lines.filter(l=>l.to===x.id);
     const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
       inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }

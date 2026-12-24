@@ -1,34 +1,34 @@
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "system",
-  "key": "gametools-net",
+  "slug": "gametools-net",
   "header": {
     "trail": "[MyGameTools](at:docs/dashboards) › gametools-net",
     "name": "gametools-net",
     "function": "The UDP `GameServer` on WebTools' `MultiConnectionUDPServer`: it admits up to `maxConnections` players onto WebTools' one shared socket, decodes their `INPUT` datagrams into `MouseAction`s and their `COMMAND` datagrams into typed `ClientCommand`s for the game's callbacks, broadcasts world state as `STATE`, and carries out a standard command against a `World`.",
     "chips": [
       {"from": "version"},
-      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM**"},
-      {"key": "visibility", "label": "visibility", "value": "**internal · org**"},
-      {"key": "transport", "label": "transport", "value": "**WebTools 2.0.0c**"},
-      {"key": "common-port", "label": "common port", "value": "**9998**"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"id": "transport", "label": "transport", "value": "**WebTools 2.0.0c**"},
+      {"id": "common-port", "label": "common port", "value": "**9998**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
     ]
   },
   "figures": [
-    {"key": "source", "label": "Source", "value": "5 files", "note": "731 lines · networking and networking.command"},
-    {"key": "types", "label": "Types", "value": "12 public", "note": "0 internal · plus 2 public top-level declarations, StandardClientCommands and applyTo"},
-    {"key": "threads", "label": "Threads", "value": "0 of its own", "note": "its code runs on 2 of WebTools 2.0.0c's and on the caller's"},
-    {"key": "wire-verbs", "label": "Wire verbs", "value": "3 of its own", "note": "STATE · INPUT · COMMAND, beside WebTools' Iam · REGISTERED · KA"},
-    {"key": "tests", "label": "Tests", "value": "9 classes", "note": "56 tests across 5 test sets"},
-    {"key": "open-issues", "label": "Open issues", "value": "11", "note": "9 on the roadmap · 2 unscheduled · tracking issues apart · read 2026-11-30"}
+    {"id": "source", "label": "Source", "value": "5 files", "note": "731 lines · networking and networking.command"},
+    {"id": "types", "label": "Types", "value": "12 public", "note": "0 internal · plus 2 public top-level declarations, StandardClientCommands and applyTo"},
+    {"id": "threads", "label": "Threads", "value": "0 of its own", "note": "its code runs on 2 of WebTools 2.0.0c's and on the caller's"},
+    {"id": "wire-verbs", "label": "Wire verbs", "value": "3 of its own", "note": "STATE · INPUT · COMMAND, beside WebTools' Iam · REGISTERED · KA"},
+    {"id": "tests", "label": "Tests", "value": "9 classes", "note": "56 tests across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "11", "note": "9 on the roadmap · 2 unscheduled · tracking issues apart · read 2026-11-30"}
   ],
   "sides": {"server": "GameServer", "client": "command protocol", "wire": "wire types and verbs", "consumer": "the game's code", "external": "outside gametools-net"},
   "tabs": [
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "Component map",
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
@@ -36,18 +36,18 @@
       "map": {
         "h": 612,
         "lanes": [
-          {"key": "gametools-net-networking", "text": "GAMETOOLS-NET · networking", "at": {"x": 40, "y": 44}, "align": "start"},
-          {"key": "networking-command", "text": "networking.command", "at": {"x": 520, "y": 44}, "align": "start"},
-          {"key": "wire-its-own-verbs", "text": "THE WIRE · its own verbs", "at": {"x": 40, "y": 478}, "align": "start"}
+          {"id": "gametools-net-networking", "text": "GAMETOOLS-NET · networking", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "networking-command", "text": "networking.command", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"id": "wire-its-own-verbs", "text": "THE WIRE · its own verbs", "at": {"x": 40, "y": 478}, "align": "start"}
         ],
         "notes": [
           {
-            "key": "client-its-server-must-build",
+            "id": "client-its-server-must-build",
             "at": {"x": 536, "y": 392},
             "lines": ["The client and its server must build the codec", "with the same SerializersModule, or a command", "one end sends will not decode on the other."]
           },
           {
-            "key": "webtools-2-0-0c-s",
+            "id": "webtools-2-0-0c-s",
             "at": {"x": 690, "y": 502},
             "lines": [
               "WebTools 2.0.0c's own: Iam <name>, REGISTERED and KA,",
@@ -389,15 +389,15 @@
         ]
       },
       "legend": [
-        {"key": "public-gameserver", "mark": {"side": "server", "visibility": "public"}, "text": "public · GameServer"},
-        {"key": "internal-gameserver", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · GameServer"},
-        {"key": "public-command-protocol", "mark": {"side": "client", "visibility": "public"}, "text": "public · command protocol"},
-        {"key": "internal-command-protocol", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · command protocol"},
-        {"key": "public-wire-types-verbs", "mark": {"side": "wire", "visibility": "public"}, "text": "public · wire types and verbs"}
+        {"id": "public-gameserver", "mark": {"side": "server", "visibility": "public"}, "text": "public · GameServer"},
+        {"id": "internal-gameserver", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · GameServer"},
+        {"id": "public-command-protocol", "mark": {"side": "client", "visibility": "public"}, "text": "public · command protocol"},
+        {"id": "internal-command-protocol", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · command protocol"},
+        {"id": "public-wire-types-verbs", "mark": {"side": "wire", "visibility": "public"}, "text": "public · wire types and verbs"}
       ]
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
       "elements": {
@@ -423,22 +423,22 @@
       }
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Threads",
       "title": "Thread inventory",
       "lede": "gametools-net starts no thread: its code runs on two of WebTools 2.0.0c's and on the caller's. Click one for what runs on it.",
       "groups": [
         {
-          "key": "webtools-2-0-0c-multiconnectionudpserver",
+          "id": "webtools-2-0-0c-multiconnectionudpserver",
           "title": "WebTools 2.0.0c · MultiConnectionUDPServer",
           "threads": ["common-listener", "mcups-dispatch"]
         },
         {
-          "key": "caller-s-threads",
+          "id": "caller-s-threads",
           "title": "The caller's threads",
           "body": [
             {
-              "key": "whatever-thread-calls-broadcast-pushtoallplayers",
+              "id": "whatever-thread-calls-broadcast-pushtoallplayers",
               "kind": "text",
               "text": "Whatever thread calls `broadcast`, `pushToAllPlayers`, `push`, `disconnect`, `shutDown`, `ClientCommandCodec.encode` or `applyTo` does that work itself: gametools-net hands nothing to a thread of its own."
             }
@@ -470,79 +470,79 @@
       ],
       "after": [
         {
-          "key": "who-sends-what",
+          "id": "who-sends-what",
           "title": "Who sends what",
           "lede": "Every send goes out on WebTools' one common socket, from the thread that makes it.",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "matrix",
               "wide": true,
               "columns": [
-                {"key": "work", "text": "Work"},
-                {"key": "caller-s-thread", "text": "Caller's thread"},
-                {"key": "common-listener", "text": "common listener"},
-                {"key": "mcups-dispatch", "text": "mcups-dispatch"}
+                {"id": "work", "text": "Work"},
+                {"id": "caller-s-thread", "text": "Caller's thread"},
+                {"id": "common-listener", "text": "common listener"},
+                {"id": "mcups-dispatch", "text": "mcups-dispatch"}
               ],
               "rows": [
                 {
-                  "key": "registered-handshake-reply-sent-by",
+                  "id": "registered-handshake-reply-sent-by",
                   "cells": ["The `REGISTERED` handshake reply, sent by WebTools before `onClientConnect`", "", "{dot}", ""]
                 },
                 {
-                  "key": "state-json-broadcast-broadcast-through",
+                  "id": "state-json-broadcast-broadcast-through",
                   "cells": ["A `STATE <json>` broadcast (`broadcast`, through `pushToAllPlayers`)", "{dot}", "", ""]
                 },
                 {
-                  "key": "push-playername-message-pushtoallplayers-message",
+                  "id": "push-playername-message-pushtoallplayers-message",
                   "cells": ["`push(playerName, message)` and `pushToAllPlayers(message)`", "{dot}", "", ""]
                 },
                 {
-                  "key": "push-or-broadcast-made-from",
+                  "id": "push-or-broadcast-made-from",
                   "cells": ["A push or broadcast made from inside `onPlayerMessage`, `onPlayerInput` or `onCommand`", "", "", "{dot}"]
                 },
-                {"key": "decoding-input-command-payloads", "cells": ["Decoding `INPUT` and `COMMAND` payloads", "", "", "{dot}"]}
+                {"id": "decoding-input-command-payloads", "cells": ["Decoding `INPUT` and `COMMAND` payloads", "", "", "{dot}"]}
               ]
             }
           ]
         }
       ],
       "legend": [
-        {"key": "webtools-threads-running-gameserver-s", "mark": {"thread": "server"}, "text": "WebTools' threads, running GameServer's code"},
-        {"key": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
-        {"key": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
-        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+        {"id": "webtools-threads-running-gameserver-s", "mark": {"thread": "server"}, "text": "WebTools' threads, running GameServer's code"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Datagram path",
       "title": "Inbound datagram path",
       "lede": "Pick what arrives; the path through WebTools' listener, then GameServer's dispatch, lights up.",
       "alt": "Decision path",
       "flows": [
         {
-          "key": "datagram",
+          "id": "datagram",
           "label": "datagram",
           "kicker": "DATAGRAM PATH",
           "runsOn": "WebTools' listener thread, then mcups-dispatch",
           "foot": "receive to the handler on WebTools' listener thread · dispatch and the callbacks on mcups-dispatch",
           "controls": [
             {
-              "key": "what",
+              "id": "what",
               "label": "Datagram",
               "def": "command",
               "options": [["ka", "KA"], ["iam", "Iam …"], ["input", "INPUT <json>"], ["command", "COMMAND <json>"], ["other", "other text"]]
             },
             {
-              "key": "origin",
+              "id": "origin",
               "label": "From",
               "def": "player",
               "options": [["player", "an admitted player"], ["unbound", "refused or let go"], ["unknown", "never handshook"]]
             },
-            {"key": "payload", "label": "Payload", "def": "ok", "options": [["ok", "well-formed"], ["bad", "malformed"]]},
-            {"key": "codec", "label": "Codec", "def": "yes", "options": [["yes", "supplied"], ["no", "none"]]}
+            {"id": "payload", "label": "Payload", "def": "ok", "options": [["ok", "well-formed"], ["bad", "malformed"]]},
+            {"id": "codec", "label": "Codec", "def": "yes", "options": [["yes", "supplied"], ["no", "none"]]}
           ],
           "names": {"ka": "KA", "iam": "Iam …", "input": "INPUT <json>", "command": "COMMAND <json>", "other": "other text"},
           "nodes": {
@@ -588,70 +588,70 @@
           ],
           "paths": [
             {
-              "key": "ka",
+              "id": "ka",
               "when": {"what": "ka"},
               "path": ["RX", "KA", "KADROP"],
               "outcome": "A datagram that is exactly KA is consumed by WebTools as a keepalive; it never reaches GameServer.",
               "irrelevant": ["origin", "payload", "codec"]
             },
             {
-              "key": "iam",
+              "id": "iam",
               "when": {"what": "iam"},
               "path": ["RX", "KA", "IAM", "HS"],
               "outcome": "A first token of Iam is a handshake, even from an admitted player: WebTools' handshake runs inline on the listener thread (the handshake variant).",
               "irrelevant": ["origin", "payload", "codec"]
             },
             {
-              "key": "input-player-ok",
+              "id": "input-player-ok",
               "when": {"what": "input", "origin": "player", "payload": "ok"},
               "path": ["RX", "KA", "IAM", "ORG", "BOUND", "VERB", "DECI", "ONIN"],
               "outcome": "Decoded to a MouseAction and handed to onPlayerInput on mcups-dispatch.",
               "irrelevant": ["codec"]
             },
             {
-              "key": "input-player-bad",
+              "id": "input-player-bad",
               "when": {"what": "input", "origin": "player", "payload": "bad"},
               "path": ["RX", "KA", "IAM", "ORG", "BOUND", "VERB", "DECI", "WARNI"],
               "outcome": "Logged at WARN and dropped: neither callback runs.",
               "irrelevant": ["codec"]
             },
             {
-              "key": "input-command-other-unbound",
+              "id": "input-command-other-unbound",
               "when": {"what": ["input", "command", "other"], "origin": "unbound"},
               "path": ["RX", "KA", "IAM", "ORG", "BOUND", "DROPB"],
               "outcome": "Dropped at DEBUG: WebTools 2.0.0c keeps the registration of a refused, replaced or disconnected client, but no handler is bound to it.",
               "irrelevant": ["payload", "codec"]
             },
             {
-              "key": "input-command-other-unknown",
+              "id": "input-command-other-unknown",
               "when": {"what": ["input", "command", "other"], "origin": "unknown"},
               "path": ["RX", "KA", "IAM", "ORG", "DROPU"],
               "outcome": "Dropped at DEBUG: the origin never completed a handshake.",
               "irrelevant": ["payload", "codec"]
             },
             {
-              "key": "command-player-ok-yes",
+              "id": "command-player-ok-yes",
               "when": {"what": "command", "origin": "player", "payload": "ok", "codec": "yes"},
               "path": ["RX", "KA", "IAM", "ORG", "BOUND", "VERB", "CODEC", "DECC", "ONCMD"],
               "outcome": "Decoded to a ClientCommand and handed to onCommand on mcups-dispatch, with no authorization: the game decides before applying it.",
               "irrelevant": []
             },
             {
-              "key": "command-player-no",
+              "id": "command-player-no",
               "when": {"what": "command", "origin": "player", "codec": "no"},
               "path": ["RX", "KA", "IAM", "ORG", "BOUND", "VERB", "CODEC", "ONMSG2"],
               "outcome": "With no codec there is no command protocol: the COMMAND text reaches onPlayerMessage verbatim, as any other text does.",
               "irrelevant": ["payload"]
             },
             {
-              "key": "command-player-bad-yes",
+              "id": "command-player-bad-yes",
               "when": {"what": "command", "origin": "player", "payload": "bad", "codec": "yes"},
               "path": ["RX", "KA", "IAM", "ORG", "BOUND", "VERB", "CODEC", "DECC", "WARNC"],
               "outcome": "Logged at WARN and dropped: neither callback runs.",
               "irrelevant": []
             },
             {
-              "key": "other-player",
+              "id": "other-player",
               "when": {"what": "other", "origin": "player"},
               "path": ["RX", "KA", "IAM", "ORG", "BOUND", "VERB", "ONMSG"],
               "outcome": "Handed to mcups-dispatch, where GameServer passes the trimmed text to onPlayerMessage with the player's name.",
@@ -660,17 +660,17 @@
           ]
         },
         {
-          "key": "handshake",
+          "id": "handshake",
           "label": "handshake",
           "kicker": "HANDSHAKE PATH",
           "runsOn": "WebTools' listener thread",
           "foot": "runs on WebTools' listener thread · WebTools replies REGISTERED before GameServer decides",
           "controls": [
-            {"key": "form", "label": "Line", "def": "ok", "options": [["ok", "Iam <name>"], ["bare", "Iam alone"]]},
-            {"key": "origin", "label": "Origin", "def": "new", "options": [["new", "a new origin"], ["known", "already registered"]]},
-            {"key": "stage", "label": "Server", "def": "up", "options": [["up", "constructed"], ["boot", "still constructing"]]},
-            {"key": "room", "label": "Room", "def": "room", "options": [["room", "below the cap"], ["full", "full"]]},
-            {"key": "name", "label": "Name", "def": "fresh", "options": [["fresh", "a new name"], ["taken", "connected already"]]}
+            {"id": "form", "label": "Line", "def": "ok", "options": [["ok", "Iam <name>"], ["bare", "Iam alone"]]},
+            {"id": "origin", "label": "Origin", "def": "new", "options": [["new", "a new origin"], ["known", "already registered"]]},
+            {"id": "stage", "label": "Server", "def": "up", "options": [["up", "constructed"], ["boot", "still constructing"]]},
+            {"id": "room", "label": "Room", "def": "room", "options": [["room", "below the cap"], ["full", "full"]]},
+            {"id": "name", "label": "Name", "def": "fresh", "options": [["fresh", "a new name"], ["taken", "connected already"]]}
           ],
           "names": {"ok": "Iam <name>", "bare": "Iam alone"},
           "nodes": {
@@ -704,42 +704,42 @@
           ],
           "paths": [
             {
-              "key": "ok-new-up-room-fresh",
+              "id": "ok-new-up-room-fresh",
               "when": {"form": "ok", "origin": "new", "stage": "up", "room": "room", "name": "fresh"},
               "path": ["IN", "WF", "KNOWN", "REG", "UP", "CAP", "STALE", "ADM"],
               "outcome": "Admitted: put in the player table, its handler bound to GameServer's dispatch.",
               "irrelevant": []
             },
             {
-              "key": "ok-new-up-taken",
+              "id": "ok-new-up-taken",
               "when": {"form": "ok", "origin": "new", "stage": "up", "name": "taken"},
               "path": ["IN", "WF", "KNOWN", "REG", "UP", "CAP", "STALE", "REPL"],
               "outcome": "Admitted even when full: the player of that name is replaced, and its stale connection terminated.",
               "irrelevant": ["room"]
             },
             {
-              "key": "ok-new-up-full-fresh",
+              "id": "ok-new-up-full-fresh",
               "when": {"form": "ok", "origin": "new", "stage": "up", "room": "full", "name": "fresh"},
               "path": ["IN", "WF", "KNOWN", "REG", "UP", "CAP", "REF"],
               "outcome": "Refused: logged at WARN and its handler unbound. WebTools has already replied REGISTERED, so the client believes it joined; nothing answers it again.",
               "irrelevant": []
             },
             {
-              "key": "ok-new-boot",
+              "id": "ok-new-boot",
               "when": {"form": "ok", "origin": "new", "stage": "boot"},
               "path": ["IN", "WF", "KNOWN", "REG", "UP", "THROW"],
               "outcome": "Meant to be refused while GameServer's fields are unassigned; as written, the refusal path reads the unassigned player table and throws on the listener thread, which WebTools 2.0.0c does not catch.",
               "irrelevant": ["room", "name"]
             },
             {
-              "key": "ok-known",
+              "id": "ok-known",
               "when": {"form": "ok", "origin": "known"},
               "path": ["IN", "WF", "KNOWN", "REP"],
               "outcome": "A retransmit, or a refused, replaced or disconnected client on its old socket: WebTools 2.0.0c sends REGISTERED again and never calls onClientConnect, so GameServer does not admit it.",
               "irrelevant": ["stage", "room", "name"]
             },
             {
-              "key": "bare",
+              "id": "bare",
               "when": {"form": "bare"},
               "path": ["IN", "WF", "MAL"],
               "outcome": "An Iam with no name fails WebTools' parse: logged at WARN, and nothing is sent back.",
@@ -750,7 +750,7 @@
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Player session",
       "title": "A player's session",
       "lede": "Handshake, a typed command applied to the World, and the state broadcast back: step through it, or click any message.",
@@ -758,37 +758,37 @@
       "sequence": {
         "kicker": "PLAYER SESSION",
         "lifelines": [
-          {"key": "game-client", "n": "game client", "side": "external"},
-          {"key": "webtools-base", "n": "WebTools base", "side": "external"},
-          {"key": "gameserver", "n": "GameServer", "side": "server"},
-          {"key": "clientcommandcodec", "n": "ClientCommandCodec", "side": "client"},
-          {"key": "game-s-code", "n": "the game's code", "side": "consumer"},
-          {"key": "world", "n": "World", "side": "external"}
+          {"id": "game-client", "n": "game client", "side": "external"},
+          {"id": "webtools-base", "n": "WebTools base", "side": "external"},
+          {"id": "gameserver", "n": "GameServer", "side": "server"},
+          {"id": "clientcommandcodec", "n": "ClientCommandCodec", "side": "client"},
+          {"id": "game-s-code", "n": "the game's code", "side": "consumer"},
+          {"id": "world", "n": "World", "side": "external"}
         ],
         "steps": [
           {
-            "key": "iam-name-port-9998",
+            "id": "iam-name-port-9998",
             "from": "game-client",
             "to": "webtools-base",
             "label": "Iam <name> → port 9998",
             "n": "The client sends its handshake from a socket it keeps open; WebTools' listener thread receives it and runs the handshake inline."
           },
           {
-            "key": "registered",
+            "id": "registered",
             "from": "webtools-base",
             "to": "game-client",
             "label": "REGISTERED",
             "n": "WebTools replies from the same common socket, straight back to the datagram's source, before GameServer is asked: a refusal cannot be a handshake rejection."
           },
           {
-            "key": "onclientconnect-connection",
+            "id": "onclientconnect-connection",
             "from": "webtools-base",
             "to": "gameserver",
             "label": "onClientConnect(connection)",
             "n": "Called on the listener thread for a new origin only."
           },
           {
-            "key": "admit-listento-actuate-dispatch",
+            "id": "admit-listento-actuate-dispatch",
             "from": "gameserver",
             "to": "gameserver",
             "label": "admit → listenTo · actuate(dispatch)",
@@ -796,35 +796,35 @@
             "n": "Refused while still constructing, or when full under a new name; a connected name is replaced. An admitted player's handler is GameServer's dispatch."
           },
           {
-            "key": "ka-about-every-20-s",
+            "id": "ka-about-every-20-s",
             "from": "game-client",
             "to": "webtools-base",
             "label": "KA, about every 20 s",
             "n": "The client keeps its NAT mapping warm; WebTools consumes the keepalive and GameServer never sees it."
           },
           {
-            "key": "command-json",
+            "id": "command-json",
             "from": "game-client",
             "to": "webtools-base",
             "label": "COMMAND <json>",
             "n": "Looked up by its origin and handed to WebTools' single dispatch thread."
           },
           {
-            "key": "dispatch-playername-message-on-mcups",
+            "id": "dispatch-playername-message-on-mcups",
             "from": "webtools-base",
             "to": "gameserver",
             "label": "dispatch(playerName, message) on mcups-dispatch",
             "n": "GameServer reads the first token."
           },
           {
-            "key": "decode-payload",
+            "id": "decode-payload",
             "from": "gameserver",
             "to": "clientcommandcodec",
             "label": "decode(payload)",
             "n": "The codec built with the standard commands and the game's own module."
           },
           {
-            "key": "result-clientcommand",
+            "id": "result-clientcommand",
             "from": "clientcommandcodec",
             "to": "gameserver",
             "label": "Result<ClientCommand>",
@@ -832,21 +832,21 @@
             "n": "A payload that will not parse is logged at WARN and dropped."
           },
           {
-            "key": "oncommand-playername-command",
+            "id": "oncommand-playername-command",
             "from": "gameserver",
             "to": "game-s-code",
             "label": "onCommand(playerName, command)",
             "n": "On mcups-dispatch, with no authorization: the game decides whether the player may issue it."
           },
           {
-            "key": "command-applyto-world",
+            "id": "command-applyto-world",
             "from": "game-s-code",
             "to": "world",
             "label": "command.applyTo(world)",
             "n": "Resolves the EntityIds through World.byId and issues the Move or AttackIntent the command names. World is single-threaded: call it from the thread that drives the World."
           },
           {
-            "key": "applyresult",
+            "id": "applyresult",
             "from": "world",
             "to": "game-s-code",
             "label": "ApplyResult",
@@ -854,14 +854,14 @@
             "n": "Applied, TargetMissing, WrongType or Unhandled: returned, not thrown."
           },
           {
-            "key": "broadcast-visibleobjects",
+            "id": "broadcast-visibleobjects",
             "from": "game-s-code",
             "to": "gameserver",
             "label": "broadcast(visibleObjects)",
             "n": "From the game's thread: hidden objects are skipped, the rest snapshotted as DrawableSnapshots."
           },
           {
-            "key": "state-json-to-each-admitted",
+            "id": "state-json-to-each-admitted",
             "from": "gameserver",
             "to": "game-client",
             "label": "STATE <json> to each admitted player",
@@ -869,138 +869,135 @@
           }
         ],
         "phases": [
-          {"key": "handshake-listener-thread", "label": "HANDSHAKE · listener thread", "from": "iam-name-port-9998", "to": "admit-listento-actuate-dispatch"},
-          {"key": "data-mcups-dispatch", "label": "DATA · mcups-dispatch", "from": "ka-about-every-20-s", "to": "applyresult"},
-          {"key": "broadcast-game-s-thread", "label": "BROADCAST · the game's thread", "from": "broadcast-visibleobjects", "to": "state-json-to-each-admitted"}
+          {"id": "handshake-listener-thread", "label": "HANDSHAKE · listener thread", "from": "iam-name-port-9998", "to": "admit-listento-actuate-dispatch"},
+          {"id": "data-mcups-dispatch", "label": "DATA · mcups-dispatch", "from": "ka-about-every-20-s", "to": "applyresult"},
+          {"id": "broadcast-game-s-thread", "label": "BROADCAST · the game's thread", "from": "broadcast-visibleobjects", "to": "state-json-to-each-admitted"}
         ]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "Lifecycles and invariants",
       "lede": "Construction starts the server; `shutDown` ends it for good. WebTools' steps are read from its 2.0.0c code.",
       "cards": [
         {
-          "key": "construction",
+          "id": "construction",
           "title": "Construction",
           "sub": "the constructor starts the server",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
                 {
-                  "key": "webtools-binds-udp-port-9998",
+                  "id": "webtools-binds-udp-port-9998",
                   "text": "WebTools binds UDP port 9998, the common socket: a second server in the same JVM throws `SocketException` here"
                 },
-                {"key": "webtools-creates-its-single-thread", "text": "WebTools creates its single-thread dispatch executor and its handshake coordinator"},
-                {
-                  "key": "webtools-init-starts-common-listener",
-                  "text": "WebTools' `init` starts the common listener thread: handshakes are served from here on"
-                },
-                {"key": "gameserver-s-own-fields-are", "text": "GameServer's own fields are assigned, the player table among them"}
+                {"id": "webtools-creates-its-single-thread", "text": "WebTools creates its single-thread dispatch executor and its handshake coordinator"},
+                {"id": "webtools-init-starts-common-listener", "text": "WebTools' `init` starts the common listener thread: handshakes are served from here on"},
+                {"id": "gameserver-s-own-fields-are", "text": "GameServer's own fields are assigned, the player table among them"}
               ]
             },
             {
-              "key": "handshake-inside-window-between-steps",
+              "id": "handshake-inside-window-between-steps",
               "kind": "note",
               "text": "**A handshake inside the window between steps 3 and 4** is meant to be refused (`isFullyConstructed`). {gap|As written, its refusal path then reads the still-unassigned player table, which throws on the listener thread, and WebTools 2.0.0c does not catch it there (read from the code; no test covers the window).}"
             }
           ]
         },
         {
-          "key": "player-from-gameserver-s-side",
+          "id": "player-from-gameserver-s-side",
           "title": "A player, from GameServer's side",
           "phase": "run",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "facts",
-              "columns": [{"key": "state", "text": "State"}, {"key": "how-it-is-reached", "text": "How it is reached"}, {"key": "what-follows", "text": "What follows"}],
+              "columns": [{"id": "state", "text": "State"}, {"id": "how-it-is-reached", "text": "How it is reached"}, {"id": "what-follows", "text": "What follows"}],
               "rows": [
                 {
-                  "key": "handshook",
+                  "id": "handshook",
                   "phase": "start",
                   "cells": ["handshook", "`Iam <name>` from a new origin; WebTools replies `REGISTERED` and calls `onClientConnect`", "admitted or refused"]
                 },
                 {
-                  "key": "admitted",
+                  "id": "admitted",
                   "phase": "run",
                   "cells": ["admitted", "under the cap, or a name already connected; put in the player table, its handler bound", "its datagrams reach the callbacks"]
                 },
                 {
-                  "key": "refused",
+                  "id": "refused",
                   "phase": "stop",
                   "cells": ["refused", "full under a new name, or still starting up: its handler is unbound", "it believes it joined; nothing answers it"]
                 },
                 {
-                  "key": "replaced",
+                  "id": "replaced",
                   "phase": "stop",
                   "cells": ["replaced", "the same name handshakes from another origin: the stale connection is terminated", "the new one is the player"]
                 },
                 {
-                  "key": "disconnected",
+                  "id": "disconnected",
                   "phase": "stop",
                   "cells": ["disconnected", "`disconnect(playerName)`: removed and unbound", "a new origin may handshake again"]
                 }
               ]
             },
             {
-              "key": "webtools-2-0-0c-never",
+              "id": "webtools-2-0-0c-never",
               "kind": "note",
               "text": "**WebTools 2.0.0c never prunes a registration.** A refused, replaced or disconnected client stays registered by its origin: an `Iam` from that same socket gets `REGISTERED` again but never reaches `onClientConnect`, and the inherited `pushToAll` still reaches it. Only a new origin re-enters; `pushToAllPlayers` reaches the admitted players alone."
             }
           ]
         },
         {
-          "key": "shutdown",
+          "id": "shutdown",
           "title": "`shutDown()`",
           "sub": "every WebTools step runs even if an earlier one failed",
           "phase": "stop",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "gameserver-forgets-every-player", "text": "GameServer forgets every player"},
-                {"key": "webtools-stop-unbinds-every-registered", "text": "WebTools' `stop`: unbinds every registered connection"},
-                {"key": "stops-listener-loop-joins-its", "text": "stops the listener loop and joins its thread for up to 1 s"},
-                {"key": "closes-common-socket-freeing-port", "text": "closes the common socket, freeing port 9998"},
-                {"key": "shuts-dispatch-executor-down", "text": "shuts the dispatch executor down"}
+                {"id": "gameserver-forgets-every-player", "text": "GameServer forgets every player"},
+                {"id": "webtools-stop-unbinds-every-registered", "text": "WebTools' `stop`: unbinds every registered connection"},
+                {"id": "stops-listener-loop-joins-its", "text": "stops the listener loop and joins its thread for up to 1 s"},
+                {"id": "closes-common-socket-freeing-port", "text": "closes the common socket, freeing port 9998"},
+                {"id": "shuts-dispatch-executor-down", "text": "shuts the dispatch executor down"}
               ]
             },
             {
-              "key": "no-goodbye-on-wire-neither",
+              "id": "no-goodbye-on-wire-neither",
               "kind": "note",
               "text": "**No goodbye on the wire.** Neither `disconnect` nor `shutDown` sends a client anything. The instance is single-use: there is no restart. The result is the first failure met."
             }
           ]
         },
         {
-          "key": "rules",
+          "id": "rules",
           "title": "Rules",
           "phase": "run",
           "body": [
             {
-              "key": "one-dispatch-thread-for-every",
+              "id": "one-dispatch-thread-for-every",
               "kind": "note",
               "text": "**One dispatch thread for every player.** WebTools 2.0.0c runs every bound handler on `mcups-dispatch`, one at a time: a player's datagrams reach the callbacks in arrival order, and a slow callback delays every other player."
             },
             {
-              "key": "classified-before-routed-datagram-that",
+              "id": "classified-before-routed-datagram-that",
               "kind": "note",
               "text": "**Classified before routed.** A datagram that is exactly `KA` is consumed; one whose first token is `Iam` is a handshake, even from an admitted player; only the rest reaches `dispatch`."
             },
             {
-              "key": "inbound-datagrams-are-read-into",
+              "id": "inbound-datagrams-are-read-into",
               "kind": "note",
               "text": "**Inbound datagrams are read into a 1024-byte buffer** by WebTools 2.0.0c; a longer one does not arrive whole."
             },
             {
-              "key": "failed-push-does-not-stop",
+              "id": "failed-push-does-not-stop",
               "kind": "note",
               "text": "**A failed push does not stop the others.** `pushToAllPlayers` sends to every admitted player and reports the first failure."
             }
@@ -1008,35 +1005,35 @@
         }
       ],
       "legend": [
-        {"key": "start-construction-handshake", "mark": {"phase": "start"}, "text": "start · construction and the handshake"},
-        {"key": "run-admitted-player-rules-that", "mark": {"phase": "run"}, "text": "run · an admitted player and the rules that hold"},
-        {"key": "stop-refusal-replacement-disconnection-shutdown", "mark": {"phase": "stop"}, "text": "stop · refusal, replacement, disconnection and shutdown"}
+        {"id": "start-construction-handshake", "mark": {"phase": "start"}, "text": "start · construction and the handshake"},
+        {"id": "run-admitted-player-rules-that", "mark": {"phase": "run"}, "text": "run · an admitted player and the rules that hold"},
+        {"id": "stop-refusal-replacement-disconnection-shutdown", "mark": {"phase": "stop"}, "text": "stop · refusal, replacement, disconnection and shutdown"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "fallible-calls-return-kotlin-result",
+              "id": "fallible-calls-return-kotlin-result",
               "text": "Fallible calls return `kotlin.Result`: `broadcast`, `pushToAllPlayers`, `push`, `disconnect`, `shutDown` and `ClientCommandCodec.decode`; an unknown player name is a `NoSuchElementException` failure."
             },
             {
-              "key": "applyto-returns-applyresult-applied-targetmissing",
+              "id": "applyto-returns-applyresult-applied-targetmissing",
               "text": "`applyTo` returns an `ApplyResult`: `Applied`, `TargetMissing`, `WrongType` or `Unhandled` (a command it does not know), never thrown."
             },
             {
-              "key": "only-logged-malformed-input-or",
+              "id": "only-logged-malformed-input-or",
               "text": "Only logged: a malformed `INPUT` or `COMMAND` payload (dropped at WARN), a refused handshake, and a callback that throws (WebTools logs it; `mcups-dispatch` lives on)."
             },
             {
-              "key": "thrown-socketexception-from-constructor-when",
+              "id": "thrown-socketexception-from-constructor-when",
               "text": "Thrown: `SocketException` from the constructor when port 9998 is taken. Retried: nothing. {gap|The start-up window's refusal throws on the listener thread (Lifecycles).}"
             }
           ]
@@ -1044,76 +1041,76 @@
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "clientcommand-open-interface-game-implements",
+              "id": "clientcommand-open-interface-game-implements",
               "text": "`ClientCommand`, an open interface: a game implements it with a `@Serializable` type under its own `@SerialName` namespace and registers it in the `SerializersModule` it hands `ClientCommandCodec`; client and server must build the codec with the same module. {badge|call · ? not marked} {badge|implement · ? not marked}"
             },
             {
-              "key": "gameserver-is-final-its-seams",
+              "id": "gameserver-is-final-its-seams",
               "text": "`GameServer` is final: its seams are its constructor's callbacks and its optional codec. {badge|call · ? not marked} {badge|closed}"
             },
             {
-              "key": "applyresult-is-sealed-applyto-answers",
+              "id": "applyresult-is-sealed-applyto-answers",
               "text": "`ApplyResult` is sealed; `applyTo` answers `Unhandled` for a game's own command. {badge|call · ? not marked} {badge|closed}"
             },
-            {"key": "no-tier-is-marked-in", "text": "{gap|No tier is marked in gametools-net: no tier sentence, no `@SupportedExtension`, no opt-in marker.}"}
+            {"id": "no-tier-is-marked-in", "text": "{gap|No tier is marked in gametools-net: no tier sentence, no `@SupportedExtension`, no opt-in marker.}"}
           ]
         }
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "9 classes",
       "body": [
         {
-          "key": "bars",
+          "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"key": "component", "name": "component", "count": 1, "text": "1"},
-            {"key": "integration", "name": "integration", "count": 5, "text": "5"},
-            {"key": "deterministic", "name": "deterministic", "count": 1, "text": "1"},
-            {"key": "e2e", "name": "e2e", "count": 1, "text": "1"},
-            {"key": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+            {"id": "component", "name": "component", "count": 1, "text": "1"},
+            {"id": "integration", "name": "integration", "count": 5, "text": "5"},
+            {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"},
+            {"id": "e2e", "name": "e2e", "count": 1, "text": "1"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
           ]
         },
         {
-          "key": "56-tests-in-packages-com",
+          "id": "56-tests-in-packages-com",
           "kind": "text",
           "text": "56 tests in packages `com.spartanlabs.gaming.testing.<set>`; run one set with `./gradlew componentTest`, `integrationTest`, … The integration, e2e and nonfunctional sets bind the common port and are run one at a time through one shared build lock. Gradle writes each test task's report under `gametools-net/build/reports/tests/`, a build output. {gap|No gating or uat test.}"
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "version-5-1-0-released",
+              "id": "version-5-1-0-released",
               "text": "Version `5.1.0`, released with every module on one version: Major.Feature.MinorChange, a trailing letter for a bug fix."
             },
             {
-              "key": "wire-break-ships-as-major",
+              "id": "wire-break-ships-as-major",
               "text": "A wire break ships as a Major (3.0.0 took WebTools 2.0.0c's handshake reply and its one shared socket)."
             },
             {
-              "key": "wire-state-json-input-json",
+              "id": "wire-state-json-input-json",
               "text": "Wire: `STATE <json>`, `INPUT <json>`, `COMMAND <json>` with a `type` discriminator; the standard commands' names are `gametools.*`; the codec ignores unknown keys."
             },
             {
-              "key": "not-checked-build-keeps-no",
+              "id": "not-checked-build-keeps-no",
               "text": "{gap|Not checked: the build keeps no ABI dump and explicit-API mode is off.} No member is deprecated. Java toolchain 23."
             }
           ]
@@ -1121,73 +1118,73 @@
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "callbacks-onplayermessage-onplayerinput-oncommand-run",
+              "id": "callbacks-onplayermessage-onplayerinput-oncommand-run",
               "text": "Callbacks: `onPlayerMessage`, `onPlayerInput` and `onCommand` run on WebTools 2.0.0c's one `mcups-dispatch` thread; admission (`onClientConnect`) on its listener thread. {gap|GameServer's KDoc says \"that player's listener thread\", which WebTools 2.0.0c does not have.}"
             },
             {
-              "key": "from-any-thread-broadcast-push",
+              "id": "from-any-thread-broadcast-push",
               "text": "From any thread: `broadcast`, `push`, `pushToAllPlayers`, `playerCount`, `playerNames`: the player table is a `ConcurrentHashMap` and WebTools' socket takes a send from any thread."
             },
             {
-              "key": "confined-world-is-single-threaded",
+              "id": "confined-world-is-single-threaded",
               "text": "Confined: `World` is single-threaded (its KDoc), so `applyTo` belongs on the thread that drives the World, not inside `onCommand` unless that is the same thread."
             },
-            {"key": "clientcommandcodec-s-thread-contract-is", "text": "{gap|`ClientCommandCodec`'s thread contract is not documented.}"}
+            {"id": "clientcommandcodec-s-thread-contract-is", "text": "{gap|`ClientCommandCodec`'s thread contract is not documented.}"}
           ]
         }
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "gameserver-shutdown-forgets-players-then",
+              "id": "gameserver-shutdown-forgets-players-then",
               "text": "`GameServer.shutDown()`: forgets the players, then WebTools' `stop` frees port 9998, the listener thread and the dispatch executor. Single-use; not `AutoCloseable`."
             },
-            {"key": "prefer-it-to-inherited-stop", "text": "Prefer it to the inherited `stop`, which leaves the player table full."},
+            {"id": "prefer-it-to-inherited-stop", "text": "Prefer it to the inherited `stop`, which leaves the player table full."},
             {
-              "key": "skipped-port-stays-bound-next",
+              "id": "skipped-port-stays-bound-next",
               "text": "Skipped, the port stays bound and the next `GameServer` in that JVM fails to bind. WebTools' threads are daemons and do not keep the JVM alive."
             },
-            {"key": "disconnect-playername-unbinds-one-player", "text": "`disconnect(playerName)` unbinds one player; WebTools 2.0.0c keeps its registration."}
+            {"id": "disconnect-playername-unbinds-one-player", "text": "`disconnect(playerName)` unbinds one player; WebTools 2.0.0c keeps its registration."}
           ]
         }
       ]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "io-github-spartanlabsgaming-gametools-core",
+              "id": "io-github-spartanlabsgaming-gametools-core",
               "text": "`io.github.spartanlabsgaming:gametools-core:5.1.0`: the `World`, `EntityId` and snapshot types its API takes."
             },
             {
-              "key": "io-github-spartanlaboratories-webtools-2",
+              "id": "io-github-spartanlaboratories-webtools-2",
               "text": "`io.github.spartanlaboratories:WebTools:2.0.0c`: `GameServer`'s superclass and `Connection`; its own build declares `GeneralTools:2.0.1` and `slf4j-api:2.0.13` as api."
             },
             {
-              "key": "from-shared-convention-plugin-generaltools",
+              "id": "from-shared-convention-plugin-generaltools",
               "text": "From the shared convention plugin: `GeneralTools:2.2.0`, `kotlinx-serialization-json:1.7.3`, `slf4j-api:2.0.16`; no logging backend ships."
             },
-            {"key": "audience-this-organization-s-repositories", "text": "Audience: this organization's repositories only (internal · org)."}
+            {"id": "audience-this-organization-s-repositories", "text": "Audience: this organization's repositories only (internal · org)."}
           ]
         }
       ]
@@ -1195,103 +1192,103 @@
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "3 items · the tracking issues and the roadmap document · 2026-11-30",
       "body": [
         {
-          "key": "roadmap",
+          "id": "roadmap",
           "kind": "roadmap",
           "rows": [
             {
-              "key": "mygametools-96",
+              "id": "mygametools-96",
               "issue": 96,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 3: Authoritative networking (tracking)",
               "board": true,
               "note": "tracking issue · 1 of 8 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-31",
+                      "id": "mygametools-31",
                       "issue": 31,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Typed, library-owned client->server command protocol (ClientCommand)",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-97",
+                      "id": "mygametools-97",
                       "issue": 97,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: SnapshotCodec seam",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-98",
+                      "id": "mygametools-98",
                       "issue": 98,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: stable-ID delta protocol",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-99",
+                      "id": "mygametools-99",
                       "issue": 99,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: action-map input",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-100",
+                      "id": "mygametools-100",
                       "issue": 100,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: authoritative input application",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-101",
+                      "id": "mygametools-101",
                       "issue": 101,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: per-player interest filtering",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-103",
+                      "id": "mygametools-103",
                       "issue": 103,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 3: GameServer rework",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-132",
+                      "id": "mygametools-132",
                       "issue": 132,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Client-side session in gametools-net: a counterpart to GameServer",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-124",
+                      "id": "mygametools-124",
                       "issue": 124,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Adopt webtools-udp 2.0.0 in gametools-net",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "seven-items-snapshotcodec-seam-with",
+                  "id": "seven-items-snapshotcodec-seam-with",
                   "kind": "text",
                   "text": "Seven items: a `SnapshotCodec` seam with a compact binary codec; a stable-id delta protocol; action-map input; optional authoritative input application; per-player interest filtering; `gametools-session` (auth, player ids, reconnect grace); and a `GameServer` rework on all of them. A pending client event feed is a draft beside it. Planning waits on WebTools' transport changes; a minimal `GameClient`, [#132](issue:132), with the webtools-udp 2.0.0 adoption, [#124](issue:124), comes first: the roadmap document names both, which are not sub-issues. It ships as a Major release. 1 more of its issues, [#102](issue:102), is the new gametools-session module, not built.",
                   "role": "more"
@@ -1299,12 +1296,12 @@
               ]
             },
             {
-              "key": "webtools-transport-boundary-upstream-in",
+              "id": "webtools-transport-boundary-upstream-in",
               "lead": "§7",
               "text": "[WebTools / transport boundary](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/framework-vision-and-roadmap.md) {small|upstream in WebTools}",
               "holds": [
                 {
-                  "key": "transport-generic-gaps-roadmap-places",
+                  "id": "transport-generic-gaps-roadmap-places",
                   "kind": "text",
                   "text": "The transport-generic gaps the roadmap places in WebTools, filed there as WebTools issues 8 to 14: a bytes path, a configurable receive buffer, liveness and a disconnect hook, handshake refusal with a credential, a built-in keepalive, RTT and loss, and a reliable channel. GameTools consumes them once released.",
                   "role": "more"
@@ -1312,30 +1309,30 @@
               ]
             },
             {
-              "key": "mygametools-119",
+              "id": "mygametools-119",
               "issue": 119,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 7: Scale hardening (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 3 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-121",
+                      "id": "mygametools-121",
                       "issue": 121,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 7: binary codec and delta-compression tuning",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "binary-codec-delta-compression-tuning",
+                  "id": "binary-codec-delta-compression-tuning",
                   "kind": "text",
                   "text": "Binary codec and delta-compression tuning, and nonfunctional tests at 200 players, 10k entities and 20 Hz. 2 more of its issues, [#120](issue:120) and [#122](issue:122), name no system: the roadmap document names no module for the phase.",
                   "role": "more"
@@ -1347,34 +1344,34 @@
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "2 open · 2026-11-30",
       "body": [
         {
-          "key": "issues",
+          "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "key": "mygametools-67",
+              "id": "mygametools-67",
               "issue": 67,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Add IntentSource abstraction for pluggable actor behavior (input/network/AI)",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             },
             {
-              "key": "mygametools-146",
+              "id": "mygametools-146",
               "issue": 146,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Log through kotlin-logging instead of slf4j directly",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         },
         {
-          "key": "both-touch-gametools-core-too",
+          "id": "both-touch-gametools-core-too",
           "kind": "text",
           "text": "Both touch gametools-core too, and [#146](issue:146) the Gradle build.",
           "role": "more"
@@ -1382,37 +1379,37 @@
       ]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "readme-md-networking-standing-up",
+              "id": "readme-md-networking-standing-up",
               "text": "[README.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/README.md) — Networking, and Standing up a server"
             },
             {
-              "key": "framework-vision-roadmap-md-phase",
+              "id": "framework-vision-roadmap-md-phase",
               "text": "[framework-vision-and-roadmap.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/framework-vision-and-roadmap.md) — Phase 3 and §7, the WebTools / transport boundary"
             },
-            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
-              "key": "plans-that-shaped-system-31",
+              "id": "plans-that-shaped-system-31",
               "text": "Plans that shaped the system: [#31](issue:31) [the typed client command protocol](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/96-phase-3-authoritative-networking/31-client-command-protocol/plan.md) · [#18](issue:18) [the WebTools 2.0.0c upgrade](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/18-webtools-2.0.0c-upgrade/plan.md) · [#14](issue:14) [the WebTools 2.0.0b upgrade](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/14-webtools-2.0.0b-upgrade/plan.md)"
             },
             {
-              "key": "draft-not-planned-client-event",
+              "id": "draft-not-planned-client-event",
               "text": "A draft, not planned: [the client event feed](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/96-phase-3-authoritative-networking/client-event-feed-plan-draft.md) over an `EVENT` verb"
             },
             {
-              "key": "changelog-md-wire-breaks-2",
+              "id": "changelog-md-wire-breaks-2",
               "text": "[CHANGELOG.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/CHANGELOG.md) — the wire breaks of 2.0.0 and 3.0.0, the command protocol of 5.0.0"
             },
-            {"key": "no-issue-board-has-amended", "text": "No issue board has amended gametools-net yet."},
+            {"id": "no-issue-board-has-amended", "text": "No issue board has amended gametools-net yet."},
             {
-              "key": "repository-work-board-every-planning",
+              "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
           ]

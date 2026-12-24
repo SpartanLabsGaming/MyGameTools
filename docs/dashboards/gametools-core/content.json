@@ -1,28 +1,28 @@
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "system",
-  "key": "gametools-core",
+  "slug": "gametools-core",
   "header": {
     "trail": "[MyGameTools](at:docs/dashboards) › gametools-core",
     "name": "gametools-core",
     "function": "The engine's object model and simulation: game objects that move, fight and carry stats and buffs, and a World that owns them, numbers them and ticks them in a fixed, seeded order, with a typed event bus, pluggable spatial indexes, an opt-in fixed-timestep loop and an opt-in registry of installed systems.",
     "chips": [
       {"from": "version"},
-      {"key": "artifact", "label": "artifact", "value": "**io.github.spartanlabsgaming:gametools-core**"},
-      {"key": "platform", "label": "platform", "value": "**Kotlin/JVM · toolchain 23**"},
-      {"key": "visibility", "label": "visibility", "value": "**internal · org**"},
+      {"id": "artifact", "label": "artifact", "value": "**io.github.spartanlabsgaming:gametools-core**"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin/JVM · toolchain 23**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · org**"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
     ]
   },
   "figures": [
-    {"key": "source", "label": "Source", "value": "37 files", "note": "4,230 lines · 6 packages"},
-    {"key": "types", "label": "Types", "value": "54 public", "note": "1 internal · top level"},
-    {"key": "threads", "label": "Threads", "value": "1 named", "note": "gametools-sim-loop · daemon · opt-in"},
-    {"key": "seams", "label": "Seams", "value": "16", "note": "8 interfaces · 8 open or abstract classes · 2 opt-in gated"},
-    {"key": "tests", "label": "Tests", "value": "81 classes", "note": "451 tests across 5 test sets"},
-    {"key": "open-issues", "label": "Open issues", "value": "8", "note": "3 on the roadmap · 5 unscheduled · tracking issues apart · read 2026-11-30"}
+    {"id": "source", "label": "Source", "value": "37 files", "note": "4,230 lines · 6 packages"},
+    {"id": "types", "label": "Types", "value": "54 public", "note": "1 internal · top level"},
+    {"id": "threads", "label": "Threads", "value": "1 named", "note": "gametools-sim-loop · daemon · opt-in"},
+    {"id": "seams", "label": "Seams", "value": "16", "note": "8 interfaces · 8 open or abstract classes · 2 opt-in gated"},
+    {"id": "tests", "label": "Tests", "value": "81 classes", "note": "451 tests across 5 test sets"},
+    {"id": "open-issues", "label": "Open issues", "value": "8", "note": "3 on the roadmap · 5 unscheduled · tracking issues apart · read 2026-11-30"}
   ],
   "sides": {
     "server": "the World and its drivers",
@@ -33,7 +33,7 @@
   },
   "tabs": [
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "Component map",
       "lede": "Nesting is ownership. Click a box for its role, files and threads, and its place in the C4 model.",
@@ -41,13 +41,13 @@
       "map": {
         "h": 700,
         "lanes": [
-          {"key": "world-its-drivers", "text": "THE WORLD AND ITS DRIVERS", "at": {"x": 40, "y": 44}, "align": "start"},
-          {"key": "object-model", "text": "THE OBJECT MODEL", "at": {"x": 520, "y": 44}, "align": "start"},
-          {"key": "ports-indexes-values", "text": "PORTS, INDEXES AND VALUES", "at": {"x": 40, "y": 500}, "align": "start"}
+          {"id": "world-its-drivers", "text": "THE WORLD AND ITS DRIVERS", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "object-model", "text": "THE OBJECT MODEL", "at": {"x": 520, "y": 44}, "align": "start"},
+          {"id": "ports-indexes-values", "text": "PORTS, INDEXES AND VALUES", "at": {"x": 40, "y": 500}, "align": "start"}
         ],
         "notes": [
           {
-            "key": "world-tick-never-steps-installed",
+            "id": "world-tick-never-steps-installed",
             "at": {"x": 40, "y": 406},
             "lines": ["World.tick() never steps an installed system: the driver", "calls stepSystems(), for example from SimulationLoop's onTick."]
           }
@@ -495,18 +495,18 @@
         ]
       },
       "legend": [
-        {"key": "public-world-its-drivers", "mark": {"side": "server", "visibility": "public"}, "text": "public · the World and its drivers"},
-        {"key": "internal-world-its-drivers", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the World and its drivers"},
-        {"key": "public-object-model", "mark": {"side": "client", "visibility": "public"}, "text": "public · the object model"},
-        {"key": "internal-object-model", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the object model"},
-        {"key": "public-ports-indexes-values", "mark": {"side": "wire", "visibility": "public"}, "text": "public · ports, indexes and values"},
-        {"key": "internal-ports-indexes-values", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · ports, indexes and values"},
-        {"key": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
-        {"key": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+        {"id": "public-world-its-drivers", "mark": {"side": "server", "visibility": "public"}, "text": "public · the World and its drivers"},
+        {"id": "internal-world-its-drivers", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the World and its drivers"},
+        {"id": "public-object-model", "mark": {"side": "client", "visibility": "public"}, "text": "public · the object model"},
+        {"id": "internal-object-model", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the object model"},
+        {"id": "public-ports-indexes-values", "mark": {"side": "wire", "visibility": "public"}, "text": "public · ports, indexes and values"},
+        {"id": "internal-ports-indexes-values", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · ports, indexes and values"},
+        {"id": "standalone-outside-stack", "mark": {"shape": "standalone"}, "text": "standalone, outside the stack"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
       ]
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
       "elements": {
@@ -539,18 +539,18 @@
       }
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Threads",
       "title": "Thread inventory",
       "lede": "One thread of its own, and only after SimulationLoop.start(); everything else runs on the thread that drives the World.",
       "groups": [
-        {"key": "world-s-driver-opt-in", "title": "The World's driver · opt-in", "threads": ["gametools-sim-loop"]},
+        {"id": "world-s-driver-opt-in", "title": "The World's driver · opt-in", "threads": ["gametools-sim-loop"]},
         {
-          "key": "object-model-no-thread-its",
+          "id": "object-model-no-thread-its",
           "title": "The object model · no thread of its own",
           "body": [
             {
-              "key": "game-objects-buffs-stats-event",
+              "id": "game-objects-buffs-stats-event",
               "kind": "note",
               "text": "Game objects, buffs, stats, the event bus, the spatial indexes and every `WorldSystem` hook run on whichever thread calls `World.tick()` or `World.stepSystems()`: the caller's own, or `gametools-sim-loop`. Nothing in the module synchronises them."
             }
@@ -571,41 +571,41 @@
       ],
       "after": [
         {
-          "key": "who-runs-what",
+          "id": "who-runs-what",
           "title": "Who runs what",
           "lede": "The loop thread does only what the caller's thread would do in its place.",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "matrix",
               "wide": true,
               "columns": [
-                {"key": "work", "text": "Work"},
-                {"key": "thread-driving-world", "text": "The thread driving the World"},
-                {"key": "gametools-sim-loop", "text": "gametools-sim-loop"},
-                {"key": "any-thread", "text": "Any thread"}
+                {"id": "work", "text": "Work"},
+                {"id": "thread-driving-world", "text": "The thread driving the World"},
+                {"id": "gametools-sim-loop", "text": "gametools-sim-loop"},
+                {"id": "any-thread", "text": "Any thread"}
               ],
               "rows": [
                 {
-                  "key": "world-tick-every-gameobject-tick",
+                  "id": "world-tick-every-gameobject-tick",
                   "cells": ["`World.tick()`, every `GameObject.tick()` and the buff and combat hooks inside it", "{dot}", "{dot}", ""]
                 },
                 {
-                  "key": "delivering-gameevent-to-every-listener",
+                  "id": "delivering-gameevent-to-every-listener",
                   "cells": ["Delivering a `GameEvent` to every listener, on the publishing thread", "{dot}", "{dot}", ""]
                 },
                 {
-                  "key": "world-stepsystems-every-worldsystem-hook",
+                  "id": "world-stepsystems-every-worldsystem-hook",
                   "cells": ["`World.stepSystems()` and every `WorldSystem` hook, from the loop through `onTick`", "{dot}", "{dot}", ""]
                 },
-                {"key": "installsystem-uninstallsystem-systemof", "cells": ["`installSystem` / `uninstallSystem` / `systemOf`", "{dot}", "", ""]},
+                {"id": "installsystem-uninstallsystem-systemof", "cells": ["`installSystem` / `uninstallSystem` / `systemOf`", "{dot}", "", ""]},
                 {
-                  "key": "ontick-callback-on-loop-thread",
+                  "id": "ontick-callback-on-loop-thread",
                   "cells": ["The `onTick` callback: on the loop thread, or on the caller of `advance()`", "{dot}", "{dot}", ""]
                 },
                 {
-                  "key": "reading-or-writing-loopsettings-tickratehz",
+                  "id": "reading-or-writing-loopsettings-tickratehz",
                   "cells": ["Reading or writing `LoopSettings.tickRateHz` and `maxCatchUpTicks` (`@Volatile`; takes effect from the next frame)", "", "", "{dot}"]
                 }
               ]
@@ -614,44 +614,44 @@
         }
       ],
       "legend": [
-        {"key": "world-its-drivers", "mark": {"thread": "server"}, "text": "the World and its drivers"},
-        {"key": "object-model", "mark": {"thread": "client"}, "text": "the object model"},
-        {"key": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
-        {"key": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
-        {"key": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
-        {"key": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"},
-        {"key": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
+        {"id": "world-its-drivers", "mark": {"thread": "server"}, "text": "the World and its drivers"},
+        {"id": "object-model", "mark": {"thread": "client"}, "text": "the object model"},
+        {"id": "created-at-start-up", "mark": {"start": "eager", "word": "eager"}, "text": "created at start-up"},
+        {"id": "created-on-first-use", "mark": {"start": "lazy", "word": "lazy"}, "text": "created on first use"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "planned-not-built", "mark": {"start": "planned", "word": "planned"}, "text": "planned, not built"},
+        {"id": "does-work-table-below", "mark": {"shape": "dot"}, "text": "does the work (table below)"}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Install and publish paths",
       "title": "Installing a system, publishing an event",
       "lede": "Two decisions the module makes on the World's thread: whether a WorldSystem is installed, and where a published event goes.",
       "alt": "Install and publish decision paths",
       "flows": [
         {
-          "key": "install",
+          "id": "install",
           "label": "install",
           "kicker": "DECISION PATH",
           "runsOn": "the thread driving the World",
           "foot": "World.installSystem(system) · runs on the thread driving the World · each check reads only, so a rejection changes nothing",
           "controls": [
-            {"key": "dup", "label": "Same instance installed", "def": "no", "options": [["no", "no"], ["yes", "yes"]]},
+            {"id": "dup", "label": "Same instance installed", "def": "no", "options": [["no", "no"], ["yes", "yes"]]},
             {
-              "key": "bind",
+              "id": "bind",
               "label": "Binding",
               "def": "ok",
               "options": [["ok", "unbound or this World"], ["other", "another World"], ["throws", "getter throws"]]
             },
-            {"key": "slot", "label": "coreSlot", "def": "none", "options": [["none", "none"], ["free", "a free slot"], ["taken", "a claimed slot"]]},
+            {"id": "slot", "label": "coreSlot", "def": "none", "options": [["none", "none"], ["free", "a free slot"], ["taken", "a claimed slot"]]},
             {
-              "key": "role",
+              "id": "role",
               "label": "uniqueRole",
               "def": "none",
               "options": [["none", "none"], ["free", "a free role"], ["bad", "not a supertype"], ["taken", "a held role"]]
             },
-            {"key": "hook", "label": "onInstalled()", "def": "returns", "options": [["returns", "returns"], ["throws", "throws"]]}
+            {"id": "hook", "label": "onInstalled()", "def": "returns", "options": [["returns", "returns"], ["throws", "throws"]]}
           ],
           "names": {"no": "installSystem(system)", "yes": "installSystem(system), already installed"},
           "nodes": {
@@ -687,63 +687,63 @@
           ],
           "paths": [
             {
-              "key": "no-ok-none-none-free",
+              "id": "no-ok-none-none-free",
               "when": {"dup": "no", "bind": "ok", "slot": "none", "role": ["none", "free"], "hook": "returns"},
               "path": ["IN", "DUP", "BIND", "SLOT", "ROLE", "REC", "HOOK", "OK"],
               "outcome": "Installed in tier 2: it steps after every tier-1 system, in install order. One INFO line; it steps from the next stepSystems() call.",
               "irrelevant": []
             },
             {
-              "key": "no-ok-none-free-none",
+              "id": "no-ok-none-free-none",
               "when": {"dup": "no", "bind": "ok", "slot": ["none", "free"], "role": ["none", "free"], "hook": "throws"},
               "path": ["IN", "DUP", "BIND", "SLOT", "ROLE", "REC", "HOOK", "ROLL"],
               "outcome": "onInstalled() threw: this attempt's record is removed, so its slot and role are free again; onUninstalled() is not called; the binding is kept; one WARN line names the system, its slot, its role and the cause; the original exception is rethrown unchanged. Helper systems the hook installed stay installed.",
               "irrelevant": []
             },
             {
-              "key": "no-ok-none-free-bad",
+              "id": "no-ok-none-free-bad",
               "when": {"dup": "no", "bind": "ok", "slot": ["none", "free"], "role": "bad"},
               "path": ["IN", "DUP", "BIND", "SLOT", "ROLE", "RR"],
               "outcome": "Rejected: the declared uniqueRole is not a supertype of the system.",
               "irrelevant": ["hook"]
             },
             {
-              "key": "no-ok-none-free-taken",
+              "id": "no-ok-none-free-taken",
               "when": {"dup": "no", "bind": "ok", "slot": ["none", "free"], "role": "taken"},
               "path": ["IN", "DUP", "BIND", "SLOT", "ROLE", "RR"],
               "outcome": "Rejected: another installed system already declared an equal role (==); a second holder is rejected, never substituted.",
               "irrelevant": ["hook"]
             },
             {
-              "key": "no-ok-free-none-free",
+              "id": "no-ok-free-none-free",
               "when": {"dup": "no", "bind": "ok", "slot": "free", "role": ["none", "free"], "hook": "returns"},
               "path": ["IN", "DUP", "BIND", "SLOT", "ROLE", "REC", "HOOK", "OK"],
               "outcome": "Installed in tier 1: it steps by slot order (PHYSICS, then ZONE) before every other system, whatever the install order. One INFO line; it steps from the next stepSystems() call.",
               "irrelevant": []
             },
             {
-              "key": "no-ok-taken",
+              "id": "no-ok-taken",
               "when": {"dup": "no", "bind": "ok", "slot": "taken"},
               "path": ["IN", "DUP", "BIND", "SLOT", "RS"],
               "outcome": "Rejected: another installed system claims that slot. The slot is checked before the role, so this message wins even when the role is held too.",
               "irrelevant": ["role", "hook"]
             },
             {
-              "key": "no-other",
+              "id": "no-other",
               "when": {"dup": "no", "bind": "other"},
               "path": ["IN", "DUP", "BIND", "RB"],
               "outcome": "Rejected: an AbstractWorldSystem bound to another World, or a direct implementor whose world is not this one. A binding is for life, and survives an uninstall.",
               "irrelevant": ["slot", "role", "hook"]
             },
             {
-              "key": "no-throws",
+              "id": "no-throws",
               "when": {"dup": "no", "bind": "throws"},
               "path": ["IN", "DUP", "BIND", "GT"],
               "outcome": "A direct implementor's world getter threw: the exception propagates unchanged, nothing changed, and coreSlot and uniqueRole are never read.",
               "irrelevant": ["slot", "role", "hook"]
             },
             {
-              "key": "yes",
+              "id": "yes",
               "when": {"dup": "yes"},
               "path": ["IN", "DUP", "RD"],
               "outcome": "Rejected first: the same instance is already installed on this World, a re-entrant self-install from its own onInstalled() included. Identity only, never equals(). Nothing changed.",
@@ -752,14 +752,14 @@
           ]
         },
         {
-          "key": "publish",
+          "id": "publish",
           "label": "publish",
           "kicker": "DECISION PATH",
           "runsOn": "the publishing thread",
           "foot": "EventBus.publish(event) · runs on the publishing thread, for the built-in events the one running World.tick()",
           "controls": [
-            {"key": "during", "label": "Called during a delivery", "def": "no", "options": [["no", "no"], ["yes", "yes, from a listener"]]},
-            {"key": "listener", "label": "A listener", "def": "returns", "options": [["returns", "returns"], ["throws", "throws"]]}
+            {"id": "during", "label": "Called during a delivery", "def": "no", "options": [["no", "no"], ["yes", "yes, from a listener"]]},
+            {"id": "listener", "label": "A listener", "def": "returns", "options": [["returns", "returns"], ["throws", "throws"]]}
           ],
           "names": {"no": "publish(event)", "yes": "publish(event) from inside a listener"},
           "nodes": {
@@ -775,21 +775,21 @@
           "edges": [["IN", "Q"], ["Q", "DEL"], ["DEL", "QUE", "yes"], ["DEL", "LOOP", "no"], ["LOOP", "LT"], ["LT", "DLV", "no"], ["LT", "WARN", "yes"]],
           "paths": [
             {
-              "key": "no-returns",
+              "id": "no-returns",
               "when": {"during": "no", "listener": "returns"},
               "path": ["IN", "Q", "DEL", "LOOP", "LT", "DLV"],
               "outcome": "Delivered synchronously, on this thread, to every listener subscribed when the pass took its copy, in subscription order; events queued meanwhile follow in the same pass.",
               "irrelevant": []
             },
             {
-              "key": "no-throws",
+              "id": "no-throws",
               "when": {"during": "no", "listener": "throws"},
               "path": ["IN", "Q", "DEL", "LOOP", "LT", "WARN"],
               "outcome": "The throw is caught and logged at WARN with the event; the other listeners still get it, and the caller, typically World.tick(), never sees it.",
               "irrelevant": []
             },
             {
-              "key": "yes",
+              "id": "yes",
               "when": {"during": "yes"},
               "path": ["IN", "Q", "DEL", "QUE"],
               "outcome": "A pass is already running: the event only joins the queue, and that pass delivers it once the current event is done, so the order stays deterministic and the stack flat.",
@@ -800,7 +800,7 @@
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Tick sequence",
       "title": "One frame, driven by SimulationLoop",
       "lede": "World.tick() in its documented order, then the driver's onTick stepping the installed systems.",
@@ -808,53 +808,53 @@
       "sequence": {
         "kicker": "TICK SEQUENCE",
         "lifelines": [
-          {"key": "gametools-sim-loop", "n": "gametools-sim-loop", "side": "server"},
-          {"key": "world", "n": "World", "side": "server"},
-          {"key": "spatialindex", "n": "SpatialIndex", "side": "wire"},
-          {"key": "gameobject", "n": "GameObject", "side": "client"},
-          {"key": "eventbus", "n": "EventBus", "side": "server"},
-          {"key": "listener", "n": "listener", "side": "consumer"},
-          {"key": "worldsystem", "n": "WorldSystem", "side": "consumer"}
+          {"id": "gametools-sim-loop", "n": "gametools-sim-loop", "side": "server"},
+          {"id": "world", "n": "World", "side": "server"},
+          {"id": "spatialindex", "n": "SpatialIndex", "side": "wire"},
+          {"id": "gameobject", "n": "GameObject", "side": "client"},
+          {"id": "eventbus", "n": "EventBus", "side": "server"},
+          {"id": "listener", "n": "listener", "side": "consumer"},
+          {"id": "worldsystem", "n": "WorldSystem", "side": "consumer"}
         ],
         "steps": [
           {
-            "key": "tick",
+            "id": "tick",
             "from": "gametools-sim-loop",
             "to": "world",
             "label": "tick()",
             "n": "advance(elapsed) calls World.tick() once for each whole tick of real time owed, at most maxCatchUpTicks in one pass; owed time past the cap is dropped."
           },
-          {"key": "tickcount", "from": "world", "to": "world", "label": "tickCount++", "self": true, "n": "The tick is counted first."},
+          {"id": "tickcount", "from": "world", "to": "world", "label": "tickCount++", "self": true, "n": "The tick is counted first."},
           {
-            "key": "insert-or-move-reconcile",
+            "id": "insert-or-move-reconcile",
             "from": "world",
             "to": "spatialindex",
             "label": "insert or move (reconcile)",
             "n": "A first-seen VisibleObject is inserted, a moved one moved from the position it was last indexed at; an unmoved one costs nothing."
           },
           {
-            "key": "entityspawned-first-seen",
+            "id": "entityspawned-first-seen",
             "from": "world",
             "to": "eventbus",
             "label": "EntitySpawned (first seen)",
             "n": "byId is rebuilt from gameObjects; an object seen for the first time is announced, in list order. Sub-objects are indexed, not announced."
           },
           {
-            "key": "onevent-event",
+            "id": "onevent-event",
             "from": "eventbus",
             "to": "listener",
             "label": "onEvent(event)",
             "n": "Delivered synchronously on this thread, in subscription order; a throwing listener is logged at WARN and the rest still get the event."
           },
           {
-            "key": "tick-each-owned-object",
+            "id": "tick-each-owned-object",
             "from": "world",
             "to": "gameobject",
             "label": "tick(), each owned object",
             "n": "Over a snapshot of gameObjects taken before the pass, in insertion order: an object added mid-pass is numbered and ticked from the next frame."
           },
           {
-            "key": "buffs-onupdate-prune",
+            "id": "buffs-onupdate-prune",
             "from": "gameobject",
             "to": "gameobject",
             "label": "buffs · onUpdate() · prune",
@@ -862,28 +862,28 @@
             "n": "While active: each buff's onTick and count-down; onUpdate (an Actor moves while it can MOVE; an Alive handles its death, refreshes its health bar and attacks while it can ATTACK); then expired buffs are removed."
           },
           {
-            "key": "combat-death-events",
+            "id": "combat-death-events",
             "from": "gameobject",
             "to": "eventbus",
             "label": "combat and death events",
             "n": "An Alive publishes AttackIssued, AttackLanded, DamageDealt, EntityDied and the attack and intent events as they happen, on the same bus and thread; a REMOVAL death queues it in removeList."
           },
           {
-            "key": "remove-last-indexed-position",
+            "id": "remove-last-indexed-position",
             "from": "world",
             "to": "spatialindex",
             "label": "remove (last indexed position)",
             "n": "After the pass, everything in removeList is dropped: taken out of the index where step 3 placed it, out of byId, and announced."
           },
           {
-            "key": "entityremoved",
+            "id": "entityremoved",
             "from": "world",
             "to": "eventbus",
             "label": "EntityRemoved",
             "n": "One per dropped object. After it, byId no longer resolves the object."
           },
           {
-            "key": "returns",
+            "id": "returns",
             "from": "world",
             "to": "gametools-sim-loop",
             "label": "returns",
@@ -891,21 +891,21 @@
             "n": "tick() catches nothing: a throw from an object's tick reaches the caller, here the loop thread."
           },
           {
-            "key": "ontick-stepsystems",
+            "id": "ontick-stepsystems",
             "from": "gametools-sim-loop",
             "to": "world",
             "label": "onTick → stepSystems()",
             "n": "The loop calls onTick after each tick. Stepping installed systems is the driver's choice, as in SimulationLoop(world, onTick = { world.stepSystems() }): tick() never steps them."
           },
           {
-            "key": "step-tier-1-by-slot",
+            "id": "step-tier-1-by-slot",
             "from": "world",
             "to": "worldsystem",
             "label": "step(): tier 1 by slot, then tier 2",
             "n": "Over a snapshot of the registry: the PHYSICS and ZONE slots first, the rest in install order. A system uninstalled mid-pass is skipped, one installed mid-pass steps next time, and a throw ends the pass and reaches the caller."
           },
           {
-            "key": "its-own-gameevents",
+            "id": "its-own-gameevents",
             "from": "worldsystem",
             "to": "eventbus",
             "label": "its own GameEvents",
@@ -913,107 +913,107 @@
           }
         ],
         "phases": [
-          {"key": "tick-world-tick", "label": "TICK · World.tick()", "from": "tick", "to": "returns"},
-          {"key": "systems-driver-s-ontick", "label": "SYSTEMS · the driver's onTick", "from": "ontick-stepsystems", "to": "its-own-gameevents"}
+          {"id": "tick-world-tick", "label": "TICK · World.tick()", "from": "tick", "to": "returns"},
+          {"id": "systems-driver-s-ontick", "label": "SYSTEMS · the driver's onTick", "from": "ontick-stepsystems", "to": "its-own-gameevents"}
         ]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "Lifecycles and invariants",
       "lede": "The install order, one tick and one object's tick, the attack cycle, teardown, and the rules the code enforces.",
       "cards": [
         {
-          "key": "world-installsystem-in-order",
+          "id": "world-installsystem-in-order",
           "title": "`World.installSystem`, in order",
           "sub": "a rejected system leaves the World as it was",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "same-instance-already-installed-identity", "text": "same instance already installed? (identity, never `equals`)"},
-                {"key": "binding-bound-to-or-reporting", "text": "binding: bound to, or reporting, another World?"},
-                {"key": "coreslot-read-once-slot-already", "text": "`coreSlot`, read once: slot already claimed?"},
-                {"key": "uniquerole-read-once-supertype-not", "text": "`uniqueRole`, read once: a supertype, and not held?"},
-                {"key": "bind-unbound-abstractworldsystem-for-life", "text": "bind an unbound `AbstractWorldSystem`, for life"},
-                {"key": "record-in-step-order", "text": "record in step order"},
-                {"key": "oninstalled", "text": "`onInstalled()`"}
+                {"id": "same-instance-already-installed-identity", "text": "same instance already installed? (identity, never `equals`)"},
+                {"id": "binding-bound-to-or-reporting", "text": "binding: bound to, or reporting, another World?"},
+                {"id": "coreslot-read-once-slot-already", "text": "`coreSlot`, read once: slot already claimed?"},
+                {"id": "uniquerole-read-once-supertype-not", "text": "`uniqueRole`, read once: a supertype, and not held?"},
+                {"id": "bind-unbound-abstractworldsystem-for-life", "text": "bind an unbound `AbstractWorldSystem`, for life"},
+                {"id": "record-in-step-order", "text": "record in step order"},
+                {"id": "oninstalled", "text": "`onInstalled()`"}
               ]
             },
             {
-              "key": "throwing-oninstalled-is-rolled-back",
+              "id": "throwing-oninstalled-is-rolled-back",
               "kind": "note",
               "text": "**A throwing `onInstalled()` is rolled back:** this attempt's record is removed, its slot and role free again, `onUninstalled()` is not called, the binding is kept, one WARN line is logged and the original exception is rethrown unchanged."
             }
           ]
         },
         {
-          "key": "one-world-tick",
+          "id": "one-world-tick",
           "title": "One `World.tick()`",
           "sub": "never steps an installed system",
           "phase": "run",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "tickcount", "text": "`tickCount`++"},
-                {"key": "reconcile-spatial-index-insert-new", "text": "reconcile the spatial index: insert the new, move the moved"},
-                {"key": "rebuild-byid-entityspawned-for-each", "text": "rebuild `byId`; `EntitySpawned` for each object seen first"},
-                {"key": "tick-each-owned-object-in", "text": "tick each owned object, in insertion order, over a snapshot"},
-                {"key": "drop-removelist-entityremoved-for-each", "text": "drop `removeList`; `EntityRemoved` for each"}
+                {"id": "tickcount", "text": "`tickCount`++"},
+                {"id": "reconcile-spatial-index-insert-new", "text": "reconcile the spatial index: insert the new, move the moved"},
+                {"id": "rebuild-byid-entityspawned-for-each", "text": "rebuild `byId`; `EntitySpawned` for each object seen first"},
+                {"id": "tick-each-owned-object-in", "text": "tick each owned object, in insertion order, over a snapshot"},
+                {"id": "drop-removelist-entityremoved-for-each", "text": "drop `removeList`; `EntityRemoved` for each"}
               ]
             },
             {
-              "key": "reproducible-same-seed-same-sequence",
+              "id": "reproducible-same-seed-same-sequence",
               "kind": "note",
               "text": "**Reproducible:** the same seed and the same sequence of external calls, `installSystem`, `uninstallSystem` and `stepSystems` among them, give the same result. The seed is logged at INFO when the World is built."
             }
           ]
         },
         {
-          "key": "one-gameobject-tick",
+          "id": "one-gameobject-tick",
           "title": "One `GameObject.tick()`",
           "sub": "only while `active`",
           "phase": "run",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "each-buff-s-ontick-then", "text": "each buff's `onTick`, then its count-down"},
+                {"id": "each-buff-s-ontick-then", "text": "each buff's `onTick`, then its count-down"},
                 {
-                  "key": "onupdate-actor-moves-while-it",
+                  "id": "onupdate-actor-moves-while-it",
                   "text": "`onUpdate()`: an `Actor` moves while it can MOVE; an `Alive` handles its death, its health bar, and its attack while it can ATTACK"
                 },
-                {"key": "remove-each-expired-buff-reverting", "text": "remove each expired buff, reverting its mods"}
+                {"id": "remove-each-expired-buff-reverting", "text": "remove each expired buff, reverting its mods"}
               ]
             },
             {
-              "key": "buff-applied-for-n-ticks",
+              "id": "buff-applied-for-n-ticks",
               "kind": "note",
               "text": "**A buff applied for n ticks** is in force for exactly n updates; a negative duration never counts down. `removeMod` drops every mod of the same name, so two buffs sharing a mod name share fate."
             }
           ]
         },
         {
-          "key": "attack-cycle",
+          "id": "attack-cycle",
           "title": "The attack cycle",
           "sub": "`Alive.AttackState`",
           "phase": "run",
           "body": [
             {
-              "key": "states",
+              "id": "states",
               "kind": "states",
               "label": "Attack state transitions",
               "size": {"width": 640, "height": 200},
               "states": [
-                {"key": "none", "name": "NONE", "phase": "run", "at": {"x": 40, "y": 80}, "size": {"width": 140, "height": 40}, "text": {"x": 110, "y": 105}},
+                {"id": "none", "name": "NONE", "phase": "run", "at": {"x": 40, "y": 80}, "size": {"width": 140, "height": 40}, "text": {"x": 110, "y": 105}},
                 {
-                  "key": "issued",
+                  "id": "issued",
                   "name": "ISSUED",
                   "phase": "run",
                   "at": {"x": 250, "y": 80},
@@ -1021,7 +1021,7 @@
                   "text": {"x": 320, "y": 105}
                 },
                 {
-                  "key": "inprogress",
+                  "id": "inprogress",
                   "name": "INPROGRESS",
                   "phase": "run",
                   "at": {"x": 460, "y": 80},
@@ -1031,7 +1031,7 @@
               ],
               "moves": [
                 {
-                  "key": "cancelattack-target-died-or-left",
+                  "id": "cancelattack-target-died-or-left",
                   "from": "issued",
                   "to": "none",
                   "text": "cancelAttack() · target died or left the World",
@@ -1041,7 +1041,7 @@
                   "curve": true
                 },
                 {
-                  "key": "issueattack",
+                  "id": "issueattack",
                   "from": "none",
                   "to": "issued",
                   "text": "issueAttack",
@@ -1050,7 +1050,7 @@
                   "points": [{"x": 180, "y": 100}, {"x": 248, "y": 100}]
                 },
                 {
-                  "key": "in-range",
+                  "id": "in-range",
                   "from": "issued",
                   "to": "inprogress",
                   "text": "in range",
@@ -1059,7 +1059,7 @@
                   "points": [{"x": 390, "y": 100}, {"x": 458, "y": 100}]
                 },
                 {
-                  "key": "swing-lands-evasion-rolled-on",
+                  "id": "swing-lands-evasion-rolled-on",
                   "from": "inprogress",
                   "to": "issued",
                   "text": "a swing lands: evasion rolled on World.rng, then the hit",
@@ -1071,7 +1071,7 @@
               ],
               "notes": [
                 {
-                  "key": "issued-walks-toward-target-inprogress",
+                  "id": "issued-walks-toward-target-inprogress",
                   "text": "ISSUED walks toward the target; INPROGRESS stops and accrues attackSpeed / 10000 per tick",
                   "at": {"x": 320, "y": 194},
                   "align": "middle"
@@ -1081,55 +1081,55 @@
           ]
         },
         {
-          "key": "uninstall-stop",
+          "id": "uninstall-stop",
           "title": "Uninstall and stop",
           "sub": "what each frees and keeps",
           "phase": "stop",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
                 {
-                  "key": "uninstallsystem-removed-first-then-onuninstalled",
+                  "id": "uninstallsystem-removed-first-then-onuninstalled",
                   "text": "`uninstallSystem`: removed first, then `onUninstalled()`; a throw from it still leaves the system removed"
                 },
-                {"key": "binding-is-kept-re-install", "text": "the binding is kept: re-install it on the same World only"},
+                {"id": "binding-is-kept-re-install", "text": "the binding is kept: re-install it on the same World only"},
                 {
-                  "key": "simulationloop-stop-clears-handle-unparks",
+                  "id": "simulationloop-stop-clears-handle-unparks",
                   "text": "`SimulationLoop.stop()`: clears the handle, unparks the thread, joins it for up to 1 s; idempotent"
                 }
               ]
             },
             {
-              "key": "world-has-nothing-to-close",
+              "id": "world-has-nothing-to-close",
               "kind": "note",
               "text": "**World has nothing to close.** A bound `WorldSystem` keeps its World reachable even once uninstalled, and a listener stays subscribed until its `Subscription.cancel()`."
             }
           ]
         },
         {
-          "key": "rules",
+          "id": "rules",
           "title": "Rules",
           "phase": "run",
           "body": [
             {
-              "key": "one-thread-per-world-world",
+              "id": "one-thread-per-world-world",
               "kind": "note",
               "text": "**One thread per World.** World, its `EventBus`, its spatial index, its `RandomSource` and the objects it owns do no synchronisation of their own: drive them from the thread that ticks."
             },
             {
-              "key": "re-entrancy-publish-during-delivery",
+              "id": "re-entrancy-publish-during-delivery",
               "kind": "note",
               "text": "**Re-entrancy.** A publish during delivery is queued, never recursive. `stepSystems()` from inside a `step()` it is running throws `IllegalStateException`; `installSystem` mid-pass steps from the next pass, `uninstallSystem` mid-pass skips the rest of this one."
             },
             {
-              "key": "exact-key-systemof-role-finds",
+              "id": "exact-key-systemof-role-finds",
               "kind": "note",
               "text": "**Exact key.** `systemOf(role)` finds only the system that declared exactly that `uniqueRole`; a miss is a `Result.failure` carrying a stackless `MissingWorldSystemException`."
             },
             {
-              "key": "dead-quadtree-nodes-removed-element",
+              "id": "dead-quadtree-nodes-removed-element",
               "kind": "note",
               "text": "**Dead quadtree nodes.** A removed element's node stays as a routing waypoint until `clear()`; `World.reindexSpatial()` clears the index and re-inserts every object."
             }
@@ -1137,36 +1137,36 @@
         }
       ],
       "legend": [
-        {"key": "start-installing", "mark": {"phase": "start"}, "text": "start · installing"},
-        {"key": "run-tick-rules-that-hold", "mark": {"phase": "run"}, "text": "run · a tick and the rules that hold"},
-        {"key": "stop-uninstalling-stopping-loop", "mark": {"phase": "stop"}, "text": "stop · uninstalling and stopping the loop"},
-        {"key": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+        {"id": "start-installing", "mark": {"phase": "start"}, "text": "start · installing"},
+        {"id": "run-tick-rules-that-hold", "mark": {"phase": "run"}, "text": "run · a tick and the rules that hold"},
+        {"id": "stop-uninstalling-stopping-loop", "mark": {"phase": "stop"}, "text": "stop · uninstalling and stopping the loop"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "returned-as-kotlin-result-world",
+              "id": "returned-as-kotlin-result-world",
               "text": "Returned as `kotlin.Result`: `World.systemOf` (a miss carries a stackless `MissingWorldSystemException`), `SimulationLoop.start` and `stop`, `GameObject.distanceFrom` and `Actor.isOneStepAway` (a NaN coordinate). A movement step that fails is logged at ERROR and the actor is not moved that tick."
             },
             {
-              "key": "thrown-illegalargumentexception-from-installsystem-s",
+              "id": "thrown-illegalargumentexception-from-installsystem-s",
               "text": "Thrown: `IllegalArgumentException` from `installSystem`'s four checks and from bad construction (a non-positive tick rate, max health or projectile lifetime); `IllegalStateException` from a re-entrant `stepSystems()` and from reading an unbound `AbstractWorldSystem.world`."
             },
             {
-              "key": "rethrown-unchanged-throw-from-oninstalled",
+              "id": "rethrown-unchanged-throw-from-oninstalled",
               "text": "Rethrown unchanged: a throw from `onInstalled()` (after the roll-back), `onUninstalled()` or `step()` (ending that pass). `World.tick()` catches nothing. Only logged: a throwing listener (WARN, delivery goes on), a buff mod on a stat the object lacks, an angle outside 0..359 (normalised)."
             },
             {
-              "key": "nothing-is-retried-throw-from",
+              "id": "nothing-is-retried-throw-from",
               "text": "Nothing is retried. {gap|A throw from `tick()` or `onTick` on `gametools-sim-loop` ends the thread while `isRunning` still reads true; no KDoc states it.}"
             }
           ]
@@ -1174,27 +1174,27 @@
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "worldsystem-call-not-marked-implement",
+              "id": "worldsystem-call-not-marked-implement",
               "text": "`WorldSystem` {badge|call · ? not marked} {badge|implement · Experimental}; `AbstractWorldSystem` {badge|call · ? not marked} {badge|subclass · Experimental}: each gated by `@SubclassOptInRequired(ExperimentalGameToolsApi::class)`."
             },
             {
-              "key": "experimentalgametoolsapi-opt-in-at-error",
+              "id": "experimentalgametoolsapi-opt-in-at-error",
               "text": "`@ExperimentalGameToolsApi` (opt-in at ERROR level) also marks `World`'s six registry members, `coreSlot`, `uniqueRole`, `CoreSystemSlot`, `CoreWorldSystemSlot` and `MissingWorldSystemException`."
             },
             {
-              "key": "other-14-seams-carry-no",
+              "id": "other-14-seams-carry-no",
               "text": "The other 14 seams carry no tier mark, {badge|? not marked}: `GameObject`, `VisibleObject`, `Actor`, `Alive`, `Projectile`, `Buff`, `Intent`, `GameEvent`, `SpatialIndex`, `Space`, `RandomSource`, `Capability`, `Moddable`, `ExperienceReceiver`. The marker's own KDoc calls an untagged declaration Stable Core."
             },
             {
-              "key": "closed-world-eventbus-simulationloop-player",
+              "id": "closed-world-eventbus-simulationloop-player",
               "text": "{badge|closed} `World`, `EventBus`, `SimulationLoop`, `Player`, the three index classes (final); `Movement`, `DrawableSnapshot`, `CoreSystemSlot` (sealed). `@SupportedExtension` is declared and carried by nothing."
             }
           ]
@@ -1202,72 +1202,72 @@
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "81 classes",
       "body": [
         {
-          "key": "bars",
+          "id": "bars",
           "kind": "bars",
           "label": "Test classes per test set",
           "rows": [
-            {"key": "component", "name": "component", "count": 62, "text": "62"},
-            {"key": "deterministic", "name": "deterministic", "count": 11, "text": "11"},
-            {"key": "nonfunctional", "name": "nonfunctional", "count": 5, "text": "5"},
-            {"key": "integration", "name": "integration", "count": 2, "text": "2"},
-            {"key": "e2e", "name": "e2e", "count": 1, "text": "1"}
+            {"id": "component", "name": "component", "count": 62, "text": "62"},
+            {"id": "deterministic", "name": "deterministic", "count": 11, "text": "11"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 5, "text": "5"},
+            {"id": "integration", "name": "integration", "count": 2, "text": "2"},
+            {"id": "e2e", "name": "e2e", "count": 1, "text": "1"}
           ]
         },
         {
-          "key": "packages-com-spartanlabs-gaming-testing",
+          "id": "packages-com-spartanlabs-gaming-testing",
           "kind": "text",
           "text": "Packages `com.spartanlabs.gaming.testing.<set>`, 451 tests; `./gradlew componentTest`, `deterministicTest`, `integrationTest`, `e2eTest`, `nonfunctionalTest` run one set, `test` all. Gradle writes each task's report under `gametools-core/build/reports/tests/`, a build output. {gap|No gating or uat set in this module.}"
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "version-5-1-0-in",
+              "id": "version-5-1-0-in",
               "text": "Version `5.1.0` in the build; Maven Central's `5.1.0` predates everything the changelog lists as unreleased: the `WorldSystem` registry, `SpatialIndex` and its two indexes, `Space`, `Intent`, `ExperienceReceiver`, the stability markers."
             },
             {
-              "key": "major-feature-minorchange-trailing-letter",
+              "id": "major-feature-minorchange-trailing-letter",
               "text": "Major.Feature.MinorChange, a trailing letter for a bug fix; an incompatible change confined to `@ExperimentalGameToolsApi` surface is a Feature release, not a Major."
             },
             {
-              "key": "deprecate-don-t-break-world",
+              "id": "deprecate-don-t-break-world",
               "text": "Deprecate, don't break: `World.quadtree` is deprecated with `ReplaceWith(\"spatialIndex\")` and keeps working."
             },
-            {"key": "not-checked-no-abi-dump", "text": "{gap|Not checked: no ABI dump and no explicit-API mode.} Built on the Java 23 toolchain."}
+            {"id": "not-checked-no-abi-dump", "text": "{gap|Not checked: no ABI dump and no explicit-API mode.} Built on the Java 23 toolchain."}
           ]
         }
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "confined-to-one-thread-world",
+              "id": "confined-to-one-thread-world",
               "text": "Confined to one thread: `World` and every member, `EventBus`, the spatial indexes and `Quadtree`, `RandomSource` (not required to be thread-safe), every game object, stat and buff."
             },
             {
-              "key": "safe-from-any-thread-loopsettings",
+              "id": "safe-from-any-thread-loopsettings",
               "text": "Safe from any thread: `LoopSettings`, whose two settings are `@Volatile`. `SimulationLoop.advance()` must not race the running loop or itself."
             },
             {
-              "key": "callbacks-listeners-run-on-publishing",
+              "id": "callbacks-listeners-run-on-publishing",
               "text": "Callbacks: listeners run on the publishing thread, in subscription order; `WorldSystem` hooks and `onTick` on the thread driving the World. {gap|Racing `start()` and `stop()`: not documented.}"
             }
           ]
@@ -1275,23 +1275,23 @@
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "simulationloop-stop-ends-gametools-sim",
+              "id": "simulationloop-stop-ends-gametools-sim",
               "text": "`SimulationLoop.stop()` ends `gametools-sim-loop`, joining it for up to 1 s; idempotent; not `AutoCloseable`. Skipped, the daemon thread keeps ticking the World but does not hold the JVM open."
             },
             {
-              "key": "eventbus-subscription-cancel-listener-stays",
+              "id": "eventbus-subscription-cancel-listener-stays",
               "text": "`EventBus.Subscription.cancel()`: a listener stays registered, and what it captures stays reachable, until cancelled; `AttackIntent` cancels its own when cleared."
             },
             {
-              "key": "bound-worldsystem-pins-its-world",
+              "id": "bound-worldsystem-pins-its-world",
               "text": "A bound `WorldSystem` pins its World in memory, uninstalled or not. Nothing here opens a socket, a file or a process."
             }
           ]
@@ -1299,27 +1299,27 @@
       ]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "io-github-spartanlaboratories-generaltools-2",
+              "id": "io-github-spartanlaboratories-generaltools-2",
               "text": "`io.github.spartanlaboratories:GeneralTools:2.2.0`: `api`; `Point`, `Square`, `Dimensions` and `Color` are in the public API."
             },
             {
-              "key": "org-jetbrains-kotlinx-kotlinx-serialization",
+              "id": "org-jetbrains-kotlinx-kotlinx-serialization",
               "text": "`org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3`: `api`; the snapshots and `EntityId` are `@Serializable`."
             },
             {
-              "key": "org-slf4j-slf4j-api-2",
+              "id": "org-slf4j-slf4j-api-2",
               "text": "`org.slf4j:slf4j-api:2.0.16`: `api`, the facade only; logback is test-only, so bring a backend. The Kotlin standard library comes with the Kotlin 2.2.0 plugin."
             },
             {
-              "key": "consumed-only-by-organization-s",
+              "id": "consumed-only-by-organization-s",
               "text": "Consumed only by the organization's own repositories (internal · org). WebTools is not on this module's classpath."
             }
           ]
@@ -1329,79 +1329,79 @@
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "4 items · the tracking issues and the roadmap document · 2026-11-30",
       "body": [
         {
-          "key": "roadmap",
+          "id": "roadmap",
           "kind": "roadmap",
           "rows": [
             {
-              "key": "mygametools-90",
+              "id": "mygametools-90",
               "issue": 90,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 0: Foundations (tracking)",
               "board": true,
               "note": "tracking issue · 6 of 6 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-1",
+                      "id": "mygametools-1",
                       "issue": 1,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Add Alive.cancelAttack() to allow breaking off an in-progress attack",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-2",
+                      "id": "mygametools-2",
                       "issue": 2,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Alive keeps attacking a target that has died or been removed",
                       "board": true,
-                      "badges": [{"key": "bug", "text": "bug", "kind": "bug"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "bug", "text": "bug", "kind": "bug"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-3",
+                      "id": "mygametools-3",
                       "issue": 3,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Broadcast snapshots have no stable identity; clients must address objects by list position",
                       "board": true,
-                      "badges": [{"key": "bug", "text": "bug", "kind": "bug"}, {"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "bug", "text": "bug", "kind": "bug"}, {"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-21",
+                      "id": "mygametools-21",
                       "issue": 21,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Typed event bus for domain events (Phase 0)",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-22",
+                      "id": "mygametools-22",
                       "issue": 22,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Deterministic tick: seed the simulation RNG (Phase 0)",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-23",
+                      "id": "mygametools-23",
                       "issue": 23,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Opt-in fixed-timestep SimulationLoop (Phase 0)",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
                 {
-                  "key": "entity-identity-typed-event-bus",
+                  "id": "entity-identity-typed-event-bus",
                   "kind": "text",
                   "text": "Entity identity, the typed event bus, the deterministic tick, the fixed-timestep loop and the attack fixes, all in this module: `EntityId`, `EventBus`, the seeded `World`, `SimulationLoop`, `Alive.cancelAttack()`.",
                   "role": "more"
@@ -1409,30 +1409,30 @@
               ]
             },
             {
-              "key": "mygametools-86",
+              "id": "mygametools-86",
               "issue": 86,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 1: Map & space (tracking)",
               "board": true,
               "note": "tracking issue · 3 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-48",
+                      "id": "mygametools-48",
                       "issue": 48,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Phase 1: spatial-index rework — SpatialIndex interface, incremental update, uniform grid",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     }
                   ]
                 },
                 {
-                  "key": "built-in-this-module-spatialindex",
+                  "id": "built-in-this-module-spatialindex",
                   "kind": "text",
                   "text": "Built in this module: `SpatialIndex`, `UniformGrid`, `QuadtreeSpatialIndex` and the incremental reconcile. 4 more of its issues touch gametools-world: the map, the zones, physics and vision.",
                   "role": "more"
@@ -1440,54 +1440,54 @@
               ]
             },
             {
-              "key": "mygametools-87",
+              "id": "mygametools-87",
               "issue": 87,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "World Systems: opt-in per-World system registry (tracking)",
               "board": true,
               "note": "tracking issue · 3 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-76",
+                      "id": "mygametools-76",
                       "issue": 76,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 1: WorldSystem core mechanism (opt-in per-World system registry)",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-77",
+                      "id": "mygametools-77",
                       "issue": 77,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 2: wrap ZoneIndex as a WorldSystem",
                       "board": true,
-                      "badges": [{"key": "closed", "text": "closed"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
-                      "key": "mygametools-78",
+                      "id": "mygametools-78",
                       "issue": 78,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 3: ExperienceSystem (event-driven XP granting on death)",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     },
                     {
-                      "key": "mygametools-79",
+                      "id": "mygametools-79",
                       "issue": 79,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "World Systems Stage 4: graduate WorldSystem from Experimental to @SupportedExtension",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "77-bound-worldsystem-to-its",
+                  "id": "77-bound-worldsystem-to-its",
                   "kind": "text",
                   "text": "[#77](issue:77) bound a `WorldSystem` to its `World` here as well as making `ZoneIndex` the zone system. 1 more of its issues, [#80](issue:80), touches gametools-world only; [#77](issue:77) and [#79](issue:79) touch it as well.",
                   "role": "more"
@@ -1495,30 +1495,30 @@
               ]
             },
             {
-              "key": "mygametools-91",
+              "id": "mygametools-91",
               "issue": 91,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Phase 2: Rich combat (tracking)",
               "board": true,
               "note": "tracking issue · 0 of 5 closed",
-              "badges": [{"key": "open", "text": "open"}],
+              "badges": [{"id": "open", "text": "open"}],
               "holds": [
                 {
-                  "key": "issues",
+                  "id": "issues",
                   "kind": "issues",
                   "rows": [
                     {
-                      "key": "mygametools-71",
+                      "id": "mygametools-71",
                       "issue": 71,
                       "repo": "SpartanLabsGaming/MyGameTools",
                       "title": "Combat Package",
                       "board": true,
-                      "badges": [{"key": "open", "text": "open"}]
+                      "badges": [{"id": "open", "text": "open"}]
                     }
                   ]
                 },
                 {
-                  "key": "item-1-moves-alive-projectiles",
+                  "id": "item-1-moves-alive-projectiles",
                   "kind": "text",
                   "text": "Item 1 moves `Alive` and the projectiles out of this module into a combat module; item 5's experience hook, `ExperienceSystem` ([#78](issue:78)), is planned for this module's `gameobjects.combat` package ([#71](issue:71)); the accrual half, `ExperienceReceiver`, is built, not yet wired to `Alive` or `Player`. 4 more of its issues name no built system: the roadmap document places them in a new gametools-combat module.",
                   "role": "more"
@@ -1530,58 +1530,58 @@
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "5 open · 2026-11-30",
       "body": [
         {
-          "key": "issues",
+          "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "key": "mygametools-67",
+              "id": "mygametools-67",
               "issue": 67,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Add IntentSource abstraction for pluggable actor behavior (input/network/AI)",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             },
             {
-              "key": "mygametools-81",
+              "id": "mygametools-81",
               "issue": 81,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Projectile damage bypasses Alive.takeDamage, breaking kill credit",
               "board": true,
-              "badges": [{"key": "bug", "text": "bug", "kind": "bug"}, {"key": "open", "text": "open"}]
+              "badges": [{"id": "bug", "text": "bug", "kind": "bug"}, {"id": "open", "text": "open"}]
             },
             {
-              "key": "mygametools-82",
+              "id": "mygametools-82",
               "issue": 82,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Alive.die() relocates a RESPAWN actor before publishing EntityDied",
               "board": true,
-              "badges": [{"key": "bug", "text": "bug", "kind": "bug"}, {"key": "open", "text": "open"}]
+              "badges": [{"id": "bug", "text": "bug", "kind": "bug"}, {"id": "open", "text": "open"}]
             },
             {
-              "key": "mygametools-127",
+              "id": "mygametools-127",
               "issue": 127,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "docs(kdoc): fix pre-existing unresolved KDoc links in gametools-core",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             },
             {
-              "key": "mygametools-146",
+              "id": "mygametools-146",
               "issue": 146,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Log through kotlin-logging instead of slf4j directly",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         },
         {
-          "key": "67-146-touch-gametools-net",
+          "id": "67-146-touch-gametools-net",
           "kind": "text",
           "text": "[#67](issue:67) and [#146](issue:146) touch gametools-net too, and [#146](issue:146) the Gradle build.",
           "role": "more"
@@ -1589,36 +1589,36 @@
       ]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "readme-md-architecture-modules-features",
+              "id": "readme-md-architecture-modules-features",
               "text": "[README.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/README.md) — Architecture, Modules and Features: the layering this board draws"
             },
             {
-              "key": "framework-vision-roadmap-md-target",
+              "id": "framework-vision-roadmap-md-target",
               "text": "[framework-vision-and-roadmap.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/framework-vision-and-roadmap.md) — the target module layout (§2) and the phased roadmap (§3)"
             },
             {
-              "key": "api-openness-decisions-6-0",
+              "id": "api-openness-decisions-6-0",
               "text": "[api-openness-decisions-6.0.0.md](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/api-openness-decisions-6.0.0.md) — rulings for 6.0.0, decisions only: open `Movement` and `Player`, open `EventBus` by an interface, keep `World` and `SimulationLoop` final"
             },
-            {"key": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
             {
-              "key": "plans-that-shaped-system-phase",
+              "id": "plans-that-shaped-system-phase",
               "text": "Plans that shaped the system: [Phase 0 foundations](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/90-phase-0-foundations/plan.md) · [#42](issue:42) [actor intent](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/42-actor-intent/plan.md) · [#48](issue:48) [spatial-index rework](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/86-phase-1-map-and-space/48-spatial-index-rework/plan.md) · [#76](issue:76) [WorldSystem core](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/76-world-system-core/final-implementation.md) · [World Systems architecture](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/architecture.md)"
             },
             {
-              "key": "planned-not-built-67-intentsource",
+              "id": "planned-not-built-67-intentsource",
               "text": "Planned, not built: [#67](issue:67) [IntentSource](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/67-intent-source/plan.md) ·[#78](issue:78) [experience system](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/78-experience-system/plan.md) · [#79](issue:79) [graduating WorldSystem to @SupportedExtension](https://github.com/SpartanLabsGaming/MyGameTools/blob/master/docs/plans/87-world-systems/79-world-system-graduation/plan.md)"
             },
             {
-              "key": "repository-work-board-every-planning",
+              "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
           ]

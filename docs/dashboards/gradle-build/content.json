@@ -1,19 +1,19 @@
 {
-  "schema": "state-board/1",
+  "schema": "state-board/2",
   "kind": "system",
-  "key": "gradle-build",
+  "slug": "gradle-build",
   "header": {
     "trail": "[MyGameTools](at:docs/dashboards) › gradle-build",
     "name": "Gradle build",
     "function": "Builds, tests and publishes every GameTools module from one place: the wrapper and the settings, the root project that aggregates the modules' Dokka API reference into one publication, and the included `build-logic` build whose two convention plugins give each module its Kotlin setup on the Java 23 toolchain, its five package-selected set tasks with one shared lock on the game server's UDP port, and Maven Central publishing with a Dokka javadoc jar.",
     "chips": [
       {"from": "version"},
-      {"key": "gradle", "label": "Gradle", "value": "**9.7.1**"},
-      {"key": "kotlin-gradle-plugin", "label": "Kotlin Gradle plugin", "value": "**2.2.0**"},
-      {"key": "dokka", "label": "Dokka", "value": "**2.2.0** · V2 mode"},
-      {"key": "java-toolchain", "label": "Java toolchain", "value": "**23** · foojay 1.0.0"},
-      {"key": "visibility", "label": "visibility", "value": "**internal · repo**"},
-      {"key": "publishes", "label": "publishes", "value": "**nothing** of its own"},
+      {"id": "gradle", "label": "Gradle", "value": "**9.7.1**"},
+      {"id": "kotlin-gradle-plugin", "label": "Kotlin Gradle plugin", "value": "**2.2.0**"},
+      {"id": "dokka", "label": "Dokka", "value": "**2.2.0** · V2 mode"},
+      {"id": "java-toolchain", "label": "Java toolchain", "value": "**23** · foojay 1.0.0"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · repo**"},
+      {"id": "publishes", "label": "publishes", "value": "**nothing** of its own"},
       {"from": "asis"},
       {"from": "written"},
       {"from": "model"}
@@ -21,27 +21,27 @@
   },
   "figures": [
     {
-      "key": "build-scripts",
+      "id": "build-scripts",
       "label": "Build scripts",
       "value": "8 files",
       "note": "296 lines · settings, root, properties and build-logic's own; wrapper and tests apart"
     },
-    {"key": "plugins", "label": "Plugins", "value": "2 ids", "note": "gametools.kotlin-library · gametools.published-library · applied by id, with no version"},
+    {"id": "plugins", "label": "Plugins", "value": "2 ids", "note": "gametools.kotlin-library · gametools.published-library · applied by id, with no version"},
     {
-      "key": "set-tasks",
+      "id": "set-tasks",
       "label": "Set tasks",
       "value": "5 + test",
       "note": "selected by package · 3 of the 5 and test take the port lock · none of the 5 in check"
     },
     {
-      "key": "processes",
+      "id": "processes",
       "label": "Processes",
       "value": "4 kinds",
       "note": "Gradle daemon · module test JVM · build-logic test JVM · TestKit daemon · 1 one-permit lock"
     },
-    {"key": "tests", "label": "Tests", "value": "2 classes", "note": "9 tests · integration · build-logic's own, run only by :build-logic:integrationTest"},
-    {"key": "workflows", "label": "Workflows", "value": "3", "note": "9 jobs: ci.yml 5 · release.yml 2 · pages.yml 2 · 7 run ./gradlew on JDK 23"},
-    {"key": "open-issues", "label": "Open issues", "value": "3", "note": "none on the roadmap · 3 unscheduled · read 2026-11-30"}
+    {"id": "tests", "label": "Tests", "value": "2 classes", "note": "9 tests · integration · build-logic's own, run only by :build-logic:integrationTest"},
+    {"id": "workflows", "label": "Workflows", "value": "3", "note": "9 jobs: ci.yml 5 · release.yml 2 · pages.yml 2 · 7 run ./gradlew on JDK 23"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "none on the roadmap · 3 unscheduled · read 2026-11-30"}
   ],
   "sides": {
     "server": "build-logic",
@@ -52,7 +52,7 @@
   },
   "tabs": [
     {
-      "key": "structure",
+      "id": "structure",
       "label": "Structure",
       "title": "Component map",
       "lede": "Nesting is ownership; the modules' own build files, at the bottom left, apply the plugins. Click a box for its role and files.",
@@ -60,13 +60,13 @@
       "map": {
         "h": 530,
         "lanes": [
-          {"key": "repository-build-scripts", "text": "REPOSITORY BUILD SCRIPTS", "at": {"x": 40, "y": 44}, "align": "start"},
-          {"key": "included-build", "text": "INCLUDED BUILD", "at": {"x": 960, "y": 44}, "align": "end"},
-          {"key": "modules-own-build-files", "text": "THE MODULES' OWN BUILD FILES", "at": {"x": 40, "y": 330}, "align": "start"}
+          {"id": "repository-build-scripts", "text": "REPOSITORY BUILD SCRIPTS", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "included-build", "text": "INCLUDED BUILD", "at": {"x": 960, "y": 44}, "align": "end"},
+          {"id": "modules-own-build-files", "text": "THE MODULES' OWN BUILD FILES", "at": {"x": 40, "y": 330}, "align": "start"}
         ],
         "notes": [
           {
-            "key": "outside-this-system-ci-ci",
+            "id": "outside-this-system-ci-ci",
             "at": {"x": 40, "y": 482},
             "lines": [
               "Outside this system, CI: ci.yml's five jobs run the set tasks, the Dokka task, assemble with the umbrella's two guards and :build-logic:integrationTest;",
@@ -363,16 +363,16 @@
         ]
       },
       "legend": [
-        {"key": "used-by-maintainer-or-ci", "mark": {"side": "client", "visibility": "public"}, "text": "used by a maintainer or CI · repository build scripts"},
-        {"key": "internal-repository-build-scripts", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · repository build scripts"},
-        {"key": "applied-by-module-build-logic", "mark": {"side": "server", "visibility": "public"}, "text": "applied by a module · build-logic"},
-        {"key": "internal-build-logic", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · build-logic"},
-        {"key": "internal-build-logic-s-own", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · build-logic's own tests"},
-        {"key": "module-s-own-build-file", "mark": {"shape": "standalone"}, "text": "a module's own build file, outside this system"}
+        {"id": "used-by-maintainer-or-ci", "mark": {"side": "client", "visibility": "public"}, "text": "used by a maintainer or CI · repository build scripts"},
+        {"id": "internal-repository-build-scripts", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · repository build scripts"},
+        {"id": "applied-by-module-build-logic", "mark": {"side": "server", "visibility": "public"}, "text": "applied by a module · build-logic"},
+        {"id": "internal-build-logic", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · build-logic"},
+        {"id": "internal-build-logic-s-own", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · build-logic's own tests"},
+        {"id": "module-s-own-build-file", "mark": {"shape": "standalone"}, "text": "a module's own build file, outside this system"}
       ]
     },
     {
-      "key": "c4",
+      "id": "c4",
       "label": "C4 model",
       "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
       "elements": {
@@ -395,13 +395,13 @@
       }
     },
     {
-      "key": "threads",
+      "id": "threads",
       "label": "Processes",
       "title": "Processes and the port lock",
       "lede": "The build starts no thread at a consumer's runtime: these are a build run's processes and its one lock. Click one for details.",
       "groups": [
-        {"key": "repository-build-gradlew", "title": "Repository build · ./gradlew", "threads": ["Gradle daemon", "module test JVM", "gameServerPortsLock"]},
-        {"key": "build-logic-s-tests-nested", "title": "build-logic's tests · nested builds", "threads": ["build-logic test JVM", "TestKit daemon"]}
+        {"id": "repository-build-gradlew", "title": "Repository build · ./gradlew", "threads": ["Gradle daemon", "module test JVM", "gameServerPortsLock"]},
+        {"id": "build-logic-s-tests-nested", "title": "build-logic's tests · nested builds", "threads": ["build-logic test JVM", "TestKit daemon"]}
       ],
       "threads": [
         {
@@ -467,36 +467,36 @@
       ],
       "after": [
         {
-          "key": "which-process-runs-what",
+          "id": "which-process-runs-what",
           "title": "Which process runs what",
           "lede": "Read from the build scripts and build-logic's two test classes.",
           "body": [
             {
-              "key": "table",
+              "id": "table",
               "kind": "table",
               "use": "matrix",
               "wide": true,
               "columns": [
-                {"key": "work", "text": "Work"},
-                {"key": "gradle-daemon", "text": "Gradle daemon"},
-                {"key": "module-test-jvm", "text": "Module test JVM"},
-                {"key": "build-logic-test-jvm", "text": "build-logic test JVM"},
-                {"key": "testkit-daemon", "text": "TestKit daemon"}
+                {"id": "work", "text": "Work"},
+                {"id": "gradle-daemon", "text": "Gradle daemon"},
+                {"id": "module-test-jvm", "text": "Module test JVM"},
+                {"id": "build-logic-test-jvm", "text": "build-logic test JVM"},
+                {"id": "testkit-daemon", "text": "TestKit daemon"}
               ],
               "rows": [
-                {"key": "configuring-settings-build-logic-four", "cells": ["Configuring the settings, build-logic and the four modules", "{dot}", "", "", ""]},
-                {"key": "module-s-test-or-set", "cells": ["A module's `test` or set task: its test bodies", "", "{dot}", "", ""]},
-                {"key": "build-logic-integrationtest-two-testkit", "cells": ["`:build-logic:integrationTest`: the two TestKit classes", "", "", "{dot}", ""]},
+                {"id": "configuring-settings-build-logic-four", "cells": ["Configuring the settings, build-logic and the four modules", "{dot}", "", "", ""]},
+                {"id": "module-s-test-or-set", "cells": ["A module's `test` or set task: its test bodies", "", "{dot}", "", ""]},
+                {"id": "build-logic-integrationtest-two-testkit", "cells": ["`:build-logic:integrationTest`: the two TestKit classes", "", "", "{dot}", ""]},
                 {
-                  "key": "nested-builds-those-classes-start",
+                  "id": "nested-builds-those-classes-start",
                   "cells": ["The nested builds those classes start: the repository's umbrella and module jars, and the throwaway projects", "", "", "", "{dot}"]
                 },
                 {
-                  "key": "dokkageneratepublicationhtml-jars-umbrella-s-two",
+                  "id": "dokkageneratepublicationhtml-jars-umbrella-s-two",
                   "cells": ["`dokkaGeneratePublicationHtml`, the jars, the umbrella's two guards in `check`", "{dot}", "", "", ""]
                 },
                 {
-                  "key": "publishandreleasetomavencentral-signing-each-publication",
+                  "id": "publishandreleasetomavencentral-signing-each-publication",
                   "cells": ["`publishAndReleaseToMavenCentral` and the signing of each publication", "{dot}", "", "", ""]
                 }
               ]
@@ -505,36 +505,36 @@
         }
       ],
       "legend": [
-        {"key": "repository-build-scripts", "mark": {"thread": "client"}, "text": "repository build scripts"},
-        {"key": "build-logic", "mark": {"thread": "server"}, "text": "build-logic"},
-        {"key": "build-logic-s-own-tests", "mark": {"thread": "wire"}, "text": "build-logic's own tests"},
-        {"key": "started-by-every-run", "mark": {"start": "eager", "word": "./gradlew"}, "text": "started by every run"},
-        {"key": "started-when-task-needs-it", "mark": {"start": "lazy", "word": "per …"}, "text": "started when a task needs it"},
-        {"key": "only-under-condition", "mark": {"start": "cond", "word": "only …"}, "text": "only under a condition"},
-        {"key": "runs-that-work-table-below", "mark": {"shape": "dot"}, "text": "runs that work (table below)"}
+        {"id": "repository-build-scripts", "mark": {"thread": "client"}, "text": "repository build scripts"},
+        {"id": "build-logic", "mark": {"thread": "server"}, "text": "build-logic"},
+        {"id": "build-logic-s-own-tests", "mark": {"thread": "wire"}, "text": "build-logic's own tests"},
+        {"id": "started-by-every-run", "mark": {"start": "eager", "word": "./gradlew"}, "text": "started by every run"},
+        {"id": "started-when-task-needs-it", "mark": {"start": "lazy", "word": "per …"}, "text": "started when a task needs it"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "only …"}, "text": "only under a condition"},
+        {"id": "runs-that-work-table-below", "mark": {"shape": "dot"}, "text": "runs that work (table below)"}
       ]
     },
     {
-      "key": "datagrams",
+      "id": "datagrams",
       "label": "Test selection",
       "title": "Which tests a task runs",
       "lede": "Pick a task and a test class; the path Gradle takes lights up. Two variants: a module's tasks, and build-logic's own.",
       "alt": "Test selection decision path",
       "flows": [
         {
-          "key": "module",
+          "id": "module",
           "label": "a module's tasks",
           "kicker": "TEST SELECTION",
           "runsOn": "the Gradle daemon, then the module test JVM",
           "foot": "none of the five set tasks is part of check; ./gradlew build runs test, which runs every class",
           "controls": [
             {
-              "key": "task",
+              "id": "task",
               "label": "Task run",
               "def": "ports",
               "options": [["fast", "componentTest · deterministicTest"], ["ports", "integrationTest · e2eTest · nonfunctionalTest"], ["test", "test"]]
             },
-            {"key": "pkg", "label": "Test class package", "def": "own", "options": [["own", "the task's own set"], ["other", "another set"]]}
+            {"id": "pkg", "label": "Test class package", "def": "own", "options": [["own", "the task's own set"], ["other", "another set"]]}
           ],
           "names": {"fast": "a set task that binds no port", "ports": "a port-binding set task", "test": "test"},
           "nodes": {
@@ -562,28 +562,28 @@
           ],
           "paths": [
             {
-              "key": "fast-own",
+              "id": "fast-own",
               "when": {"task": "fast", "pkg": "own"},
               "path": ["IN", "T", "M", "B", "F"],
               "outcome": "componentTest and deterministicTest run their set with no lock: their tests start no GameServer.",
               "irrelevant": []
             },
             {
-              "key": "fast-ports-other",
+              "id": "fast-ports-other",
               "when": {"task": ["fast", "ports"], "pkg": "other"},
               "path": ["IN", "T", "M", "SKIP"],
               "outcome": "Each set task selects only com.spartanlabs.gaming.testing.<its set>.*, so this class does not run; the task passes even when it selects nothing (isFailOnNoMatchingTests = false).",
               "irrelevant": []
             },
             {
-              "key": "ports-own",
+              "id": "ports-own",
               "when": {"task": "ports", "pkg": "own"},
               "path": ["IN", "T", "M", "B", "L", "RUN"],
               "outcome": "integrationTest, e2eTest and nonfunctionalTest take the one permit of gameServerPortsLock, so no other port-binding task of any module runs meanwhile; then the class runs.",
               "irrelevant": []
             },
             {
-              "key": "test",
+              "id": "test",
               "when": {"task": "test"},
               "path": ["IN", "T", "TL", "TR"],
               "outcome": "test runs every class of the module's test source set, this one included, holding gameServerPortsLock; check depends on it, so ./gradlew build runs it.",
@@ -592,14 +592,14 @@
           ]
         },
         {
-          "key": "buildlogic",
+          "id": "buildlogic",
           "label": "build-logic's own tasks",
           "kicker": "TEST SELECTION",
           "runsOn": "the build-logic test JVM; nested builds on the TestKit daemon",
           "foot": "CI runs :build-logic:integrationTest in its build-logic job",
           "controls": [
             {
-              "key": "task",
+              "id": "task",
               "label": "Task run",
               "def": "it",
               "options": [["it", ":build-logic:integrationTest"], ["test", ":build-logic:test"], ["build", "./gradlew build from the root"]]
@@ -618,21 +618,21 @@
           "edges": [["IN", "Q"], ["Q", "K", "yes"], ["Q", "NR", "no"], ["K", "NEST"], ["K", "NONE", "test"], ["NEST", "RUN"]],
           "paths": [
             {
-              "key": "it",
+              "id": "it",
               "when": {"task": "it"},
               "path": ["IN", "Q", "K", "NEST", "RUN"],
               "outcome": "Both classes run, with a 15-minute timeout: UmbrellaArtifactAggregationTest's nested build of the real repository builds the umbrella's sources and javadoc jars and two modules' javadoc jars and runs the umbrella's two guards; UmbrellaVerifyTaskContractTest's throwaway projects prove the guards fail on empty jars and that their copied contract still matches the umbrella's build file.",
               "irrelevant": []
             },
             {
-              "key": "test",
+              "id": "test",
               "when": {"task": "test"},
               "path": ["IN", "Q", "K", "NONE"],
               "outcome": "build-logic's test excludes gametools.testing.integration.*, which holds both classes, and passes with nothing to run (isFailOnNoMatchingTests = false).",
               "irrelevant": []
             },
             {
-              "key": "build",
+              "id": "build",
               "when": {"task": "build"},
               "path": ["IN", "Q", "NR"],
               "outcome": "./gradlew build from the root runs the root build's own tasks; build-logic is an included build, so its tests run only when named, as :build-logic:integrationTest.",
@@ -643,7 +643,7 @@
       ]
     },
     {
-      "key": "reliable",
+      "id": "reliable",
       "label": "Set task run",
       "title": "How `./gradlew integrationTest` configures and runs a module's set task",
       "lede": "From the wrapper to gametools-net's integration tests, through the included build. Step through it, or click any message.",
@@ -651,65 +651,65 @@
       "sequence": {
         "kicker": "SEQUENCE · SET TASK RUN",
         "lifelines": [
-          {"key": "maintainer", "n": "maintainer", "side": "consumer"},
-          {"key": "gradle", "n": "Gradle", "side": "client"},
-          {"key": "settings", "n": "settings", "side": "client"},
-          {"key": "build-logic", "n": "build-logic", "side": "server"},
-          {"key": "gameserverportslock", "n": "gameServerPortsLock", "side": "server"},
-          {"key": "gametools-net", "n": "gametools-net", "side": "external"}
+          {"id": "maintainer", "n": "maintainer", "side": "consumer"},
+          {"id": "gradle", "n": "Gradle", "side": "client"},
+          {"id": "settings", "n": "settings", "side": "client"},
+          {"id": "build-logic", "n": "build-logic", "side": "server"},
+          {"id": "gameserverportslock", "n": "gameServerPortsLock", "side": "server"},
+          {"id": "gametools-net", "n": "gametools-net", "side": "external"}
         ],
         "steps": [
           {
-            "key": "gradlew-integrationtest",
+            "id": "gradlew-integrationtest",
             "from": "maintainer",
             "to": "gradle",
             "label": "./gradlew integrationTest",
             "n": "The wrapper starts Gradle 9.7.1. An unqualified task name runs in every module that has it: all four apply the plugin that registers it, and the umbrella has no tests, so its task has nothing to run."
           },
           {
-            "key": "evaluate-settings",
+            "id": "evaluate-settings",
             "from": "gradle",
             "to": "settings",
             "label": "evaluate settings",
             "n": "settings.gradle.kts: the plugin versions in pluginManagement, the foojay resolver 1.0.0, Maven Central for dependencies, the root project MyGameTools, the included build-logic and the four modules."
           },
           {
-            "key": "includebuild-build-logic",
+            "id": "includebuild-build-logic",
             "from": "settings",
             "to": "build-logic",
             "label": "includeBuild(build-logic)",
             "n": "build-logic is included; it compiles, with its four plugin markers on its classpath, when a module first requests one of its plugins, and is cached afterwards."
           },
           {
-            "key": "id-gametools-published-library",
+            "id": "id-gametools-published-library",
             "from": "gametools-net",
             "to": "build-logic",
             "label": "id(gametools.published-library)",
             "n": "gametools-net's plugins block applies the convention plugin by id, with no version."
           },
           {
-            "key": "kotlin-jvm-toolchain-23-shared",
+            "id": "kotlin-jvm-toolchain-23-shared",
             "from": "build-logic",
             "to": "gametools-net",
             "label": "Kotlin/JVM · toolchain 23 · shared api",
             "n": "gametools.published-library applies gametools.kotlin-library: java-library, Kotlin/JVM 2.2.0 and serialization on jvmToolchain(23), GeneralTools 2.2.0, kotlinx-serialization-json 1.7.3 and slf4j-api 2.0.16 as api, the test dependencies; then Dokka, vanniktech's publishing, the shared POM and the theme."
           },
           {
-            "key": "registerifabsent-lock",
+            "id": "registerifabsent-lock",
             "from": "build-logic",
             "to": "gameserverportslock",
             "label": "registerIfAbsent(lock)",
             "n": "One service per build: the first module to configure registers it with maxParallelUsages = 1, and every other module gets the same one."
           },
           {
-            "key": "registerleveltest-5",
+            "id": "registerleveltest-5",
             "from": "build-logic",
             "to": "gametools-net",
             "label": "registerLevelTest × 5",
             "n": "The five set tasks over the test source set, each selecting com.spartanlabs.gaming.testing.<set>.*; integrationTest, e2eTest and nonfunctionalTest declare usesService(gameServerPortsLock), and test does too."
           },
           {
-            "key": "api-core-webtools-2-0",
+            "id": "api-core-webtools-2-0",
             "from": "gametools-net",
             "to": "gametools-net",
             "label": "api core · WebTools 2.0.0c · 5.1.0",
@@ -717,14 +717,14 @@
             "n": "gametools-net's own lines: gametools-core and WebTools 2.0.0c as api, its coordinates at 5.1.0, its POM name and description, its Dokka source link."
           },
           {
-            "key": "integrationtest-asks-for-permit",
+            "id": "integrationtest-asks-for-permit",
             "from": "gradle",
             "to": "gameserverportslock",
             "label": "integrationTest asks for the permit",
             "n": "Before the task runs, Gradle takes the lock's one permit."
           },
           {
-            "key": "permit-held",
+            "id": "permit-held",
             "from": "gameserverportslock",
             "to": "gradle",
             "label": "permit held",
@@ -732,14 +732,14 @@
             "n": "While it is held, no other task that uses the lock runs, in this module or another."
           },
           {
-            "key": "testing-integration-on-test-jvm",
+            "id": "testing-integration-on-test-jvm",
             "from": "gradle",
             "to": "gametools-net",
             "label": "testing.integration.* on the test JVM",
             "n": "Gradle's test worker runs gametools-net's integration classes on the JUnit Platform; they start a GameServer on the common UDP port."
           },
           {
-            "key": "results",
+            "id": "results",
             "from": "gametools-net",
             "to": "gradle",
             "label": "results",
@@ -747,7 +747,7 @@
             "n": "A failing test fails the task and the build; nothing retries it."
           },
           {
-            "key": "permit-released",
+            "id": "permit-released",
             "from": "gradle",
             "to": "gameserverportslock",
             "label": "permit released",
@@ -755,113 +755,113 @@
           }
         ],
         "phases": [
-          {"key": "configure", "label": "CONFIGURE", "from": "gradlew-integrationtest", "to": "api-core-webtools-2-0"},
-          {"key": "run", "label": "RUN", "from": "integrationtest-asks-for-permit", "to": "permit-released"}
+          {"id": "configure", "label": "CONFIGURE", "from": "gradlew-integrationtest", "to": "api-core-webtools-2-0"},
+          {"id": "run", "label": "RUN", "from": "integrationtest-asks-for-permit", "to": "permit-released"}
         ]
       }
     },
     {
-      "key": "lifecycles",
+      "id": "lifecycles",
       "label": "Lifecycles",
       "title": "Lifecycles and rules",
       "lede": "The order a build configures in, the path from source to a release, and the rules the scripts hold to.",
       "cards": [
         {
-          "key": "configuration-order",
+          "id": "configuration-order",
           "title": "Configuration order",
           "sub": "every `./gradlew` run",
           "phase": "start",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "wrapper-starts-gradle-9-7", "text": "the wrapper starts Gradle 9.7.1"},
+                {"id": "wrapper-starts-gradle-9-7", "text": "the wrapper starts Gradle 9.7.1"},
                 {
-                  "key": "settings-pluginmanagement-resolves-from-plugin",
+                  "id": "settings-pluginmanagement-resolves-from-plugin",
                   "text": "settings: `pluginManagement` resolves from the Plugin Portal and Maven Central and names Kotlin 2.2.0, serialization 2.2.0 and Dokka 2.2.0"
                 },
-                {"key": "foojay-resolver-1-0-0", "text": "the foojay resolver 1.0.0 · dependencies from Maven Central · root project `MyGameTools`"},
-                {"key": "includebuild-build-logic-include-four", "text": "`includeBuild(\"build-logic\")` · include the four modules"},
+                {"id": "foojay-resolver-1-0-0", "text": "the foojay resolver 1.0.0 · dependencies from Maven Central · root project `MyGameTools`"},
+                {"id": "includebuild-build-logic-include-four", "text": "`includeBuild(\"build-logic\")` · include the four modules"},
                 {
-                  "key": "root-two-kotlin-plugins-apply",
+                  "id": "root-two-kotlin-plugins-apply",
                   "text": "root: the two Kotlin plugins `apply false`, Dokka, `dokka(project(…))` for core, net and world"
                 },
                 {
-                  "key": "module-requests-gametools-published-library",
+                  "id": "module-requests-gametools-published-library",
                   "text": "a module requests `gametools.published-library`: build-logic compiles, then is cached"
                 },
                 {
-                  "key": "plugin-applies-gametools-kotlin-library",
+                  "id": "plugin-applies-gametools-kotlin-library",
                   "text": "the plugin applies `gametools.kotlin-library`: Kotlin/JVM on toolchain 23, the shared api, the port lock, the five set tasks"
                 },
-                {"key": "then-dokka-vanniktech-s-publishing", "text": "then Dokka, vanniktech's publishing, the shared POM and theme"},
-                {"key": "module-s-own-lines-its", "text": "the module's own lines: its dependencies, coordinates and POM name, its Dokka source link"}
+                {"id": "then-dokka-vanniktech-s-publishing", "text": "then Dokka, vanniktech's publishing, the shared POM and theme"},
+                {"id": "module-s-own-lines-its", "text": "the module's own lines: its dependencies, coordinates and POM name, its Dokka source link"}
               ]
             },
             {
-              "key": "plugin-versions-live-in-two",
+              "id": "plugin-versions-live-in-two",
               "kind": "note",
               "text": "**Plugin versions live in two files.** `settings.gradle.kts` names Kotlin, serialization and Dokka at 2.2.0 for the root and the modules; `build-logic/build.gradle.kts` repeats them as plugin markers, with vanniktech 0.36.0. The settings' comment says the three stay on one version, matching the markers; {gap|no test or task checks that they agree.}"
             }
           ]
         },
         {
-          "key": "source-to-release",
+          "id": "source-to-release",
           "title": "Source to release",
           "sub": "the path every module takes",
           "body": [
             {
-              "key": "steps",
+              "id": "steps",
               "kind": "steps",
               "items": [
-                {"key": "compile-with-java-23-toolchain", "text": "compile with the Java 23 toolchain", "phase": "run"},
-                {"key": "test-in-check-every-class", "text": "`test`, in `check`: every class", "phase": "run"},
-                {"key": "five-set-tasks-on-demand", "text": "the five set tasks, on demand and in CI", "phase": "run"},
+                {"id": "compile-with-java-23-toolchain", "text": "compile with the Java 23 toolchain", "phase": "run"},
+                {"id": "test-in-check-every-class", "text": "`test`, in `check`: every class", "phase": "run"},
+                {"id": "five-set-tasks-on-demand", "text": "the five set tasks, on demand and in CI", "phase": "run"},
                 {
-                  "key": "dokkageneratepublicationhtml-each-module-s-javadoc",
+                  "id": "dokkageneratepublicationhtml-each-module-s-javadoc",
                   "text": "`dokkaGeneratePublicationHtml`: each module's javadoc jar; the root's aggregated reference",
                   "phase": "run"
                 },
-                {"key": "umbrella-s-check-its-two", "text": "the umbrella's `check`: its two jar guards", "phase": "run"},
-                {"key": "v-tag-release-yml-runs", "text": "a `v*` tag: `release.yml` runs `./gradlew build`, then cuts the GitHub Release", "phase": "stop"},
-                {"key": "publishandreleasetomavencentral-by-hand-signed", "text": "`publishAndReleaseToMavenCentral`, by hand: signed", "phase": "stop"}
+                {"id": "umbrella-s-check-its-two", "text": "the umbrella's `check`: its two jar guards", "phase": "run"},
+                {"id": "v-tag-release-yml-runs", "text": "a `v*` tag: `release.yml` runs `./gradlew build`, then cuts the GitHub Release", "phase": "stop"},
+                {"id": "publishandreleasetomavencentral-by-hand-signed", "text": "`publishAndReleaseToMavenCentral`, by hand: signed", "phase": "stop"}
               ]
             },
             {
-              "key": "ci-checks-release-publishes-nothing",
+              "id": "ci-checks-release-publishes-nothing",
               "kind": "note",
               "text": "**CI checks, release publishes nothing.** `ci.yml` runs five jobs on a push or pull request to master: the component and deterministic sets, the three port-binding sets, the Dokka task, `assemble` with the umbrella's two guards, and `:build-logic:integrationTest`. `release.yml`'s comment says publishing to Maven Central is run by hand; `pages.yml` deploys the project site with the aggregated reference at `/api/`."
             }
           ]
         },
         {
-          "key": "rules-scripts-hold-to",
+          "id": "rules-scripts-hold-to",
           "title": "Rules the scripts hold to",
           "phase": "run",
           "body": [
             {
-              "key": "set-tasks-select-by-package",
+              "id": "set-tasks-select-by-package",
               "kind": "note",
               "text": "**Set tasks select by package** `com.spartanlabs.gaming.testing.<set>.*` over the module's test source set; none is part of `check`, and each passes when nothing matches (`isFailOnNoMatchingTests = false`). `test` runs every class."
             },
             {
-              "key": "one-permit-for-game-server",
+              "id": "one-permit-for-game-server",
               "kind": "note",
               "text": "**One permit for the game server's port.** `gameServerPortsLock` is registered once per build (`registerIfAbsent`, `maxParallelUsages = 1`); `test`, `integrationTest`, `e2eTest` and `nonfunctionalTest` use it, in every module, so no two of them run at once. `componentTest` and `deterministicTest` do not take it."
             },
             {
-              "key": "one-plugin-classloader-for-dokka",
+              "id": "one-plugin-classloader-for-dokka",
               "kind": "note",
               "text": "**One plugin classloader for Dokka.** The root applies the Kotlin and serialization plugins with `apply false`, so every module shares one plugin classloader with Dokka; the root's comment says Dokka otherwise renders an empty site."
             },
             {
-              "key": "build-logic-s-testkit-classes",
+              "id": "build-logic-s-testkit-classes",
               "kind": "note",
               "text": "**build-logic's TestKit classes run only when named.** Its `test` task excludes `gametools.testing.integration.*`, which holds both classes, and passes with nothing left; `:build-logic:integrationTest` runs them with a 15-minute timeout and the repository root as a system property. `./gradlew build` runs neither."
             },
             {
-              "key": "version-lives-in-each-module",
+              "id": "version-lives-in-each-module",
               "kind": "note",
               "text": "**The version lives in each module's `coordinates(…)`,** 5.1.0 in all four: no root, `gradle.properties` or plugin sets one, and every module releases together on one version."
             }
@@ -869,36 +869,36 @@
         }
       ],
       "legend": [
-        {"key": "configure-creation", "mark": {"phase": "start"}, "text": "configure · creation"},
-        {"key": "build-verify-rules-that-hold", "mark": {"phase": "run"}, "text": "build and verify · the rules that hold"},
-        {"key": "release", "mark": {"phase": "stop"}, "text": "release"}
+        {"id": "configure-creation", "mark": {"phase": "start"}, "text": "configure · creation"},
+        {"id": "build-verify-rules-that-hold", "mark": {"phase": "run"}, "text": "build and verify · the rules that hold"},
+        {"id": "release", "mark": {"phase": "stop"}, "text": "release"}
       ]
     }
   ],
   "guarantees": [
     {
-      "key": "failure-model",
+      "id": "failure-model",
       "title": "Failure model",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "failing-compile-or-test-fails", "text": "A failing compile or test fails its task and the build; nothing in the build retries a test."},
+            {"id": "failing-compile-or-test-fails", "text": "A failing compile or test fails its task and the build; nothing in the build retries a test."},
             {
-              "key": "set-task-passes-when-it",
+              "id": "set-task-passes-when-it",
               "text": "A set task passes when it selects nothing; so does build-logic's `test`, which has nothing left after its exclusion. `:build-logic:integrationTest` fails after 15 minutes."
             },
             {
-              "key": "umbrella-s-two-guards-in",
+              "id": "umbrella-s-two-guards-in",
               "text": "The umbrella's two guards, in its `check`, fail the build when its sources or javadoc jar has regressed to empty."
             },
             {
-              "key": "port-binding-tests-fail-with",
+              "id": "port-binding-tests-fail-with",
               "text": "The port-binding tests fail with `java.net.BindException` when another process holds the common UDP port: an environment problem, as `CONTRIBUTING.md` says."
             },
             {
-              "key": "wrapper-does-not-retry-its",
+              "id": "wrapper-does-not-retry-its",
               "text": "The wrapper does not retry its download (`retries=0`). {gap|Whether a broken KDoc link fails the Dokka task is not set in the build: no `failOnWarning` is configured.}"
             }
           ]
@@ -906,27 +906,27 @@
       ]
     },
     {
-      "key": "extension-points",
+      "id": "extension-points",
       "title": "Extension points",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "for-module-s-build-file",
+              "id": "for-module-s-build-file",
               "text": "For a module's build file: the plugin ids `gametools.published-library` (all four modules) and `gametools.kotlin-library` (for a module that is not published; none applies it alone)."
             },
             {
-              "key": "module-adds-its-own-dependencies",
+              "id": "module-adds-its-own-dependencies",
               "text": "A module adds its own dependencies, `coordinates(…)`, POM name and description, and Dokka source link; gametools-core and gametools-world opt their test compilation into `ExperimentalGameToolsApi`."
             },
             {
-              "key": "gameserverportslock-abstract-build-service-in",
+              "id": "gameserverportslock-abstract-build-service-in",
               "text": "`GameServerPortsLock`, an abstract build service in the default package; a task takes it with `usesService(…)` on the registered `gameServerPortsLock`."
             },
             {
-              "key": "unpublished-used-only-inside-this",
+              "id": "unpublished-used-only-inside-this",
               "text": "Unpublished, used only inside this repository: no stability tier or opt-in marker is marked on any of it."
             }
           ]
@@ -934,40 +934,40 @@
       ]
     },
     {
-      "key": "test-sets",
+      "id": "test-sets",
       "title": "Test sets",
       "sub": "2 classes · build-logic",
       "body": [
-        {"key": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"key": "integration", "name": "integration", "count": 2, "text": "2"}]},
+        {"id": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"id": "integration", "name": "integration", "count": 2, "text": "2"}]},
         {
-          "key": "9-tests-in-gametools-testing",
+          "id": "9-tests-in-gametools-testing",
           "kind": "text",
           "text": "9 tests in `gametools.testing.integration`: `UmbrellaArtifactAggregationTest` (6) and `UmbrellaVerifyTaskContractTest` (3), run only by `./gradlew :build-logic:integrationTest` and CI's build-logic job; the report is written under `build-logic/build/reports/tests/`, which CI uploads on a failure. The modules' own tests run through the five set tasks this build registers and are counted on their boards. {gap|build-logic has no test in any other set: its plugins are exercised only by the nested build of the real repository's documentation jars, and no test covers the set tasks' selection or the port lock.}"
         }
       ]
     },
     {
-      "key": "compatibility-versioning",
+      "id": "compatibility-versioning",
       "title": "Compatibility & versioning",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "build-has-no-version-it",
+              "id": "build-has-no-version-it",
               "text": "The build has no version; it publishes nothing of its own. Each module's version lives only in its `coordinates(…)`: 5.1.0 in all four, released together."
             },
             {
-              "key": "every-module-compiles-on-java",
+              "id": "every-module-compiles-on-java",
               "text": "Every module compiles on the Java 23 toolchain, which foojay 1.0.0 resolves; no other JVM target is set. `CONTRIBUTING.md` says the build requires JDK 23."
             },
             {
-              "key": "checked-nothing-modules-binary-surface",
+              "id": "checked-nothing-modules-binary-surface",
               "text": "Checked: nothing of the modules' binary surface. No ABI dump and no explicit-API mode is configured."
             },
             {
-              "key": "gradle-9-7-1-kotlin",
+              "id": "gradle-9-7-1-kotlin",
               "text": "Gradle 9.7.1 · Kotlin Gradle plugin 2.2.0 · Dokka 2.2.0 · vanniktech 0.36.0 · foojay 1.0.0; build-logic's tests take JUnit 5.11.4. Dependabot proposes Gradle and Actions updates weekly."
             }
           ]
@@ -975,38 +975,38 @@
       ]
     },
     {
-      "key": "thread-safety",
+      "id": "thread-safety",
       "title": "Thread safety",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "no-runtime-threads-build-logic", "text": "No runtime threads: build-logic is never on a module's runtime classpath."},
+            {"id": "no-runtime-threads-build-logic", "text": "No runtime threads: build-logic is never on a module's runtime classpath."},
             {
-              "key": "gameserverportslock-one-permit-runs-every",
+              "id": "gameserverportslock-one-permit-runs-every",
               "text": "`gameServerPortsLock` (one permit) runs every module's `test`, `integrationTest`, `e2eTest` and `nonfunctionalTest` one at a time, so no two bind the common UDP port at once."
             },
-            {"key": "componenttest-deterministictest-bind-no-port", "text": "`componentTest` and `deterministicTest` bind no port and take no lock."}
+            {"id": "componenttest-deterministictest-bind-no-port", "text": "`componentTest` and `deterministicTest` bind no port and take no lock."}
           ]
         }
       ]
     },
     {
-      "key": "resources-to-close",
+      "id": "resources-to-close",
       "title": "Resources to close",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "nothing-module-or-consumer-holds", "text": "Nothing a module or a consumer holds."},
+            {"id": "nothing-module-or-consumer-holds", "text": "Nothing a module or a consumer holds."},
             {
-              "key": "stray-game-server-or-earlier",
+              "id": "stray-game-server-or-earlier",
               "text": "A stray game server or an earlier test run that still holds the common UDP port must be stopped before the port-binding sets are run again."
             },
             {
-              "key": "aggregation-test-leaves-jars-it",
+              "id": "aggregation-test-leaves-jars-it",
               "text": "The aggregation test leaves the jars it builds under each module's `build/libs`; the contract test's throwaway projects sit in JUnit temporary directories. {gap|No TestKit directory is configured, so the nested builds use GradleRunner's default.}"
             }
           ]
@@ -1014,21 +1014,21 @@
       ]
     },
     {
-      "key": "on-your-classpath",
+      "id": "on-your-classpath",
       "title": "On your classpath",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
-            {"key": "who-consumes-it-this-repository", "text": "Who consumes it: this repository only (visibility internal · repo)."},
-            {"key": "nothing-from-build-itself-build", "text": "Nothing from the build itself: build-logic is never published."},
+            {"id": "who-consumes-it-this-repository", "text": "Who consumes it: this repository only (visibility internal · repo)."},
+            {"id": "nothing-from-build-itself-build", "text": "Nothing from the build itself: build-logic is never published."},
             {
-              "key": "through-gametools-kotlin-library-every",
+              "id": "through-gametools-kotlin-library-every",
               "text": "Through `gametools.kotlin-library`, every module's api carries `io.github.spartanlaboratories:GeneralTools:2.2.0`, `kotlinx-serialization-json:1.7.3` and `slf4j-api:2.0.16`, and the Kotlin standard library of the 2.2.0 plugin."
             },
             {
-              "key": "test-only-from-plugin-kotlin",
+              "id": "test-only-from-plugin-kotlin",
               "text": "Test-only, from the plugin: `kotlin-test` and `logback-classic:1.5.18`. A module's own api (gametools-core, WebTools 2.0.0c) is its own build file's."
             }
           ]
@@ -1036,27 +1036,27 @@
       ]
     },
     {
-      "key": "releasing",
+      "id": "releasing",
       "title": "Releasing",
       "body": [
         {
-          "key": "list",
+          "id": "list",
           "kind": "list",
           "items": [
             {
-              "key": "publishtomavencentral-with-signallpublications-every-publication",
+              "id": "publishtomavencentral-with-signallpublications-every-publication",
               "text": "`publishToMavenCentral()` with `signAllPublications()`: every publication is signed."
             },
             {
-              "key": "each-module-ships-sources-jar",
+              "id": "each-module-ships-sources-jar",
               "text": "Each module ships a sources jar and a javadoc jar built from its own Dokka output; the umbrella's fold in the three modules'."
             },
             {
-              "key": "publishing-runs-by-hand-gradlew",
+              "id": "publishing-runs-by-hand-gradlew",
               "text": "Publishing runs by hand, `./gradlew publishAndReleaseToMavenCentral`, as `release.yml`'s comment says; on a `v*` tag that workflow only runs `./gradlew build` and cuts the GitHub Release."
             },
             {
-              "key": "no-maven-central-credentials-or",
+              "id": "no-maven-central-credentials-or",
               "text": "No Maven Central credentials or signing key are in the repository. gametools-world, at 5.1.0, is not published yet."
             }
           ]
@@ -1066,12 +1066,12 @@
   ],
   "context": [
     {
-      "key": "roadmap",
+      "id": "roadmap",
       "title": "Roadmap",
       "sub": "no item · the tracking issues and the roadmap document · 2026-11-30",
       "body": [
         {
-          "key": "no-roadmap-item-claims-issue",
+          "id": "no-roadmap-item-claims-issue",
           "kind": "text",
           "text": "No roadmap item claims an issue that touches the build. The modules the roadmap document's Phases 2 to 6 name (gametools-combat, gametools-session and gametools-protocol, gametools-ai, gametools-persistence, gametools-abilities and gametools-items) would join this build as gametools-world did: an `include` in the settings and a build file that applies a convention plugin (`CONTRIBUTING.md`, Module layout).",
           "role": "more"
@@ -1079,42 +1079,42 @@
       ]
     },
     {
-      "key": "unscheduled-issues",
+      "id": "unscheduled-issues",
       "title": "Unscheduled issues",
       "sub": "3 open · 2026-11-30",
       "body": [
         {
-          "key": "issues",
+          "id": "issues",
           "kind": "issues",
           "rows": [
             {
-              "key": "mygametools-133",
+              "id": "mygametools-133",
               "issue": 133,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Define test Level 1 as process-only and add a selective Level-5 testing.uat level",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             },
             {
-              "key": "mygametools-146",
+              "id": "mygametools-146",
               "issue": 146,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Log through kotlin-logging instead of slf4j directly",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             },
             {
-              "key": "mygametools-147",
+              "id": "mygametools-147",
               "issue": 147,
               "repo": "SpartanLabsGaming/MyGameTools",
               "title": "Set a Java floor apart from the toolchain",
               "board": true,
-              "badges": [{"key": "open", "text": "open"}]
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         },
         {
-          "key": "146-touches-gametools-core-gametools",
+          "id": "146-touches-gametools-core-gametools",
           "kind": "text",
           "text": "[#146](issue:146) touches gametools-core and gametools-net too. Two open issues on the CI workflows, which are no system of the registry, are on the [repository state board](at:docs/dashboards).",
           "role": "more"
@@ -1122,39 +1122,36 @@
       ]
     },
     {
-      "key": "plans-documents",
+      "id": "plans-documents",
       "title": "Plans and documents",
       "body": [
         {
-          "key": "documents",
+          "id": "documents",
           "kind": "documents",
           "items": [
             {
-              "key": "module-split-plan-2-2",
+              "id": "module-split-plan-2-2",
               "text": "[Module split plan](file:docs/plans/32-module-split/plan.md) — §2.2, the Gradle structure: build-logic's convention plugins in place of a root `subprojects` block; §2.4, the Dokka multi-module aggregation"
             },
             {
-              "key": "umbrella-documentation-jars-plan-40",
+              "id": "umbrella-documentation-jars-plan-40",
               "text": "[Umbrella documentation jars plan](file:docs/plans/40-umbrella-empty-sources-jar/plan.md) ([#40](issue:40)) — §2.0, the one plugin classloader for Dokka; the umbrella's two guards and build-logic's TestKit coverage"
             },
             {
-              "key": "contributing-md-module-layout-running",
+              "id": "contributing-md-module-layout-running",
               "text": "[CONTRIBUTING.md](file:CONTRIBUTING.md) — \"Module layout\", \"Running the build and tests\" and \"Versioning\": the commands, the port lock, one version for every module"
             },
             {
-              "key": "readme-testing-building-documentation-tech",
+              "id": "readme-testing-building-documentation-tech",
               "text": "[README](file:README.md) — \"Testing\", \"Building & Documentation\" and \"Tech Stack\""
             },
+            {"id": "roadmap-2-1-target-module", "text": "[Roadmap](file:docs/framework-vision-and-roadmap.md) — §2.1, the target module layout; §3, the phases"},
             {
-              "key": "roadmap-2-1-target-module",
-              "text": "[Roadmap](file:docs/framework-vision-and-roadmap.md) — §2.1, the target module layout; §3, the phases"
-            },
-            {
-              "key": "workspace-dsl-c4-model-beside",
+              "id": "workspace-dsl-c4-model-beside",
               "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it · the modules it builds: [gametools-core](at:docs/dashboards/gametools-core), [gametools-net](at:docs/dashboards/gametools-net), [gametools-world](at:docs/dashboards/gametools-world), and the umbrella on the [repository state board](at:docs/dashboards)"
             },
             {
-              "key": "repository-work-board-every-planning",
+              "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
             }
           ]
